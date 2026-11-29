@@ -2,7 +2,7 @@ import type { Scavio } from "../client.js";
 
 // MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor) search, category,
 // product, clearance and locations endpoints; United States, prices in USD with the per-quantity
-// price, unit price, minimum and order multiple, 1 credit each. Generated from the backend routes:
+// price, unit price, minimum and order multiple, 5 credits each. Generated from the backend routes:
 // every option and its doc mirrors the API's own request schema. The server enforces the value
 // rules and the one-of rules (send one of an id or a link). Every call raises the request timeout
 // to the constant below and never lowers a longer client timeout. Failed upstream calls and refused
@@ -96,8 +96,8 @@ export class MscNamespace {
    * Search MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor). Scavio
    * fetches the public MSC page on request. By keyword, manufacturer part number or MSC#, 24 per
    * page, up to page 400, in MSC's 6 sorts: the Web Price as MSC shows it, the quantity it is for
-   * (each or per 100), the unit price, the minimum order quantity and the order multiple. Costs 1
-   * credit.
+   * (each or per 100), the unit price, the minimum order quantity and the order multiple. Costs 5
+   * credits.
    */
   async search(options: MscSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options, MSC_SLOW_TIMEOUT);
@@ -106,7 +106,7 @@ export class MscNamespace {
   /**
    * One category of MSC Industrial Supply (mscdirect.com) by navid or category link, 24 per page,
    * up to page 400, in MSC's 6 sorts, with its breadcrumbs. Scavio fetches the public MSC page on
-   * request. Costs 1 credit.
+   * request. Costs 5 credits.
    */
   async category(options: MscCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options, MSC_SLOW_TIMEOUT);
@@ -116,7 +116,7 @@ export class MscNamespace {
    * One product of MSC Industrial Supply (mscdirect.com) by MSC# or link: price per quantity, unit
    * price, minimum and multiple, availability, specifications, documents, compliance notices and
    * the alternates MSC lists. Scavio fetches the public MSC page on request. Review text, account
-   * pricing and per-branch stock are not returned. Costs 1 credit.
+   * pricing and per-branch stock are not returned. Costs 5 credits.
    */
   async product(options: MscProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options, MSC_SLOW_TIMEOUT);
@@ -125,7 +125,7 @@ export class MscNamespace {
   /**
    * The Clearance Specials list (default) or the Web Specials list of MSC Industrial Supply
    * (mscdirect.com), as MSC publishes them (about 60 items each) with the sale price. Scavio
-   * fetches the public MSC page on request. Costs 1 credit.
+   * fetches the public MSC page on request. Costs 5 credits.
    */
   async clearance(options: MscClearanceOptions = {}): Promise<Record<string, unknown>> {
     return this.post("clearance", options);
@@ -134,7 +134,7 @@ export class MscNamespace {
   /**
    * The locations of MSC Industrial Supply (mscdirect.com): distribution, inventory, service and
    * office locations (not pickup stores) with their published business phone numbers, narrowed by
-   * type, state and country. Scavio fetches the public MSC page on request. Costs 1 credit.
+   * type, state and country. Scavio fetches the public MSC page on request. Costs 5 credits.
    */
   async locations(options: MscLocationsOptions = {}): Promise<Record<string, unknown>> {
     return this.post("locations", options);
