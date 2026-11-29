@@ -13,7 +13,8 @@ import type { Scavio } from "../client.js";
 //
 // Most endpoints cost 1 credit; US search, category, deals and clearance cost 2.
 // The multi-warehouse ones scale with the body:
-// product with include_online_stock (1 per 5 lookups counting the product call),
+// product with include_online_stock (1 per 5 lookups counting the product call)
+// and include_storefront_status (+2 per item),
 // prices (2 credits at 10 warehouses), availability (1 per 5 warehouses),
 // warehouses (2 with country "ca") and gas (2 by location on ca; by
 // warehouse_ids, 1 per 5 on us and 2 per warehouse on ca).
@@ -110,6 +111,14 @@ export interface CostcoProductOptions {
    * Canadian postal code with country "ca". Defaults to 98101 / M5V 2T6.
    */
   zip?: string;
+  /**
+   * Add whether each item's costco.com / costco.ca page can be shopped right
+   * now as `storefront_status`: open, waiting_room, event_ended,
+   * page_unavailable or unknown (us and ca only). online_stock is
+   * distribution-center stock, so for restock alerts require in_stock and
+   * open together. Adds 2 credits per item.
+   */
+  include_storefront_status?: boolean;
   [key: string]: unknown;
 }
 
@@ -254,9 +263,13 @@ export class CostcoNamespace {
    * `include_online_stock`, each item adds `online_stock`: the live
    * ship-to-home status (in_stock, low_stock, out_of_stock, back_order,
    * presell, ship_restricted, or no_record) and estimated_delivery_date.
+   * With `include_storefront_status`, each item adds `storefront_status`
+   * read from the product page itself (a limited drop can be in stock while
+   * its page is closed).
    *
    * Costs 1 credit; with `include_online_stock`, 1 credit per 5 lookups
-   * counting the product call (1-4 ids = 1, 20 = 5).
+   * counting the product call (1-4 ids = 1, 20 = 5);
+   * `include_storefront_status` adds 2 credits per item.
    */
   async product(options: CostcoProductOptions): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/costco/product", options);
