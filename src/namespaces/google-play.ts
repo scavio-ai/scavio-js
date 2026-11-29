@@ -4,7 +4,7 @@ import type { Scavio } from "../client.js";
 // platform and is NOT priced like the `google` namespace, which
 // is part of why it is a separate namespace.
 //
-// SEARCH HAS NO PAGINATION - Play serves one shelf of ~30 apps and there is no
+// SEARCH HAS NO PAGINATION - Play serves one shelf of ~19-22 apps and there is no
 // page or cursor to ask for more.
 //
 // `hl` changes the STOREFRONT, not just the strings: at hl=pt-BR the title,
@@ -93,7 +93,7 @@ export class GooglePlayNamespace {
    * returns the hero card as result 1 projected to the same row shape, plus
    * Play's related-query rail.
    *
-   * NO PAGINATION - one shelf of ~30 apps, with no page or cursor param.
+   * NO PAGINATION - one shelf of ~19-22 apps, with no page or cursor param.
    * `hl` moves the whole storefront, not just the language of the strings.
    *
    * Costs 2 credits.

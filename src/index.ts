@@ -1364,6 +1364,21 @@ export type {
   MeijerCouponsOptions,
   MeijerReviewsOptions,
 } from "./namespaces/meijer.js";
+export {
+  AliexpressNamespace,
+  ALIEXPRESS_TIMEOUT,
+  ALIEXPRESS_DETAIL_TIMEOUT,
+} from "./namespaces/aliexpress.js";
+export type {
+  AliexpressSort,
+  AliexpressReviewFilter,
+  AliexpressSearchOptions,
+  AliexpressCategoryOptions,
+  AliexpressReviewsOptions,
+  AliexpressProductOptions,
+  AliexpressSellerOptions,
+  AliexpressSellerProductsOptions,
+} from "./namespaces/aliexpress.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,

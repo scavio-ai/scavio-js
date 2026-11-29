@@ -314,7 +314,10 @@ export interface GoogleNewsOptions {
 }
 
 export interface GoogleTrendsOptions {
-  /** Search term(s); comma-separated for comparisons. */
+  /**
+   * Search term(s); up to 5 comma-separated terms to compare them. Comparing 2-5 terms costs 3
+   * credits.
+   */
   query: string;
   /** Location code (e.g. 'US', 'GB', 'US-CA'). */
   geo?: string;
@@ -556,7 +559,10 @@ export class GoogleNamespace {
     return this.client._post("/api/v2/google/news", options);
   }
 
-  /** Google Trends data. */
+  /**
+   * Google Trends data. Costs 1 credit for one term, 3 credits when query compares 2-5
+   * comma-separated terms.
+   */
   async trends(options: GoogleTrendsOptions): Promise<Record<string, unknown>> {
     return this.client._post("/api/v2/google/trends", options);
   }
