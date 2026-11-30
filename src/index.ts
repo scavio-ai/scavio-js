@@ -1379,6 +1379,42 @@ export type {
   AliexpressSellerOptions,
   AliexpressSellerProductsOptions,
 } from "./namespaces/aliexpress.js";
+export { MetroNamespace, METRO_TIMEOUT } from "./namespaces/metro.js";
+export type {
+  MetroCountry,
+  MetroStoreId,
+  MetroSort,
+  MetroSearchOptions,
+  MetroProductOptions,
+  MetroCategoryOptions,
+  MetroCategoriesOptions,
+  MetroDealsOptions,
+  MetroStoresOptions,
+  MetroStoreOptions,
+  MetroRecommendationsOptions,
+} from "./namespaces/metro.js";
+export {
+  AnkorstoreNamespace,
+  ANKORSTORE_TIMEOUT,
+  ANKORSTORE_LISTING_TIMEOUT,
+} from "./namespaces/ankorstore.js";
+export type {
+  AnkorstoreLanguage,
+  AnkorstoreCountry,
+  AnkorstoreSearchOptions,
+  AnkorstoreProductOptions,
+  AnkorstoreBrandOptions,
+  AnkorstoreCategoriesOptions,
+  AnkorstoreCategoryOptions,
+} from "./namespaces/ankorstore.js";
+export { VeepeeNamespace, VEEPEE_TIMEOUT } from "./namespaces/veepee.js";
+export type {
+  VeepeeSort,
+  VeepeeCategoriesOptions,
+  VeepeeCategoryOptions,
+  VeepeeProductOptions,
+  VeepeeBrandOptions,
+} from "./namespaces/veepee.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,

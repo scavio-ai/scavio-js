@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 201 platforms on one API key, plus `extract()` to read
+data across 204 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -9,7 +9,7 @@ Structured JSON in, structured JSON out. No per-site parsers to maintain.
 
 - **Search and SERP** — Google (organic, news, maps, shopping, flights, hotels, trends, AI Mode)
 - **AI assistants** — ChatGPT and Gemini answers with the sources they cite and the products they recommend
-- **E-commerce** — Amazon, Walmart, Costco, Lowe's, Sam's Club, BJ's Wholesale Club (US, coupons and the club directory), Canadian Tire, SportChek and Mark's (Canada, prices with the was price and sale end date, units at the assigned store; Mark's also in French via L'Equipeur), RONA (Canada, store prices for up to 60 articles at one store with exact units, stores, stock near a store), Dollar General, Dollar Tree (US case prices next to unit prices, units at a store and its nearby stores), Discount Tire (US tire prices by store, tires that fit a vehicle, exact units at the stores near a ZIP), Vevor (tools and equipment prices on 13 storefronts in their own currencies, was price only during a deal, shipping by state), Sephora (US and Sephora Canada: CAD prices, sale prices, dated offers, stores), Ulta Beauty, Dermstore (US and Canada skincare prices, RRP and offer text per brand, offers with end times), Space NK (UK, Ireland, the Netherlands, Australia), Lookfantastic (10 country sites, 22 currencies), Cult Beauty, YesStyle (prices per shipping country), Notino (27 storefronts, 30-day lowest price), Douglas (15 storefronts, RRP and 30-day low), Boots (UK and Ireland, store availability), ALDI, Micro Center, Newegg (US, Canada and 9 Global storefronts, every seller's offer), Sweetwater (US, units on hand and serial-numbered instruments), Walgreens, CVS, Whole Foods, Kroger (with QFC, Fred Meyer and Jay C Food Stores), Publix, Meijer (Midwest grocery, store prices, aisles, weekly ad and mPerks coupons), AliExpress (search, category, product with SKU variants, translated reviews, sellers), IKEA (55 markets), Wayfair (US, Canada, UK, Ireland), Ashley Furniture (US, plus Canada, Mexico, the Philippines, Saudi Arabia and Turkey), Maisons du Monde (France, Belgium, Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal, Switzerland), Harbor Freight, AutoZone, O'Reilly Auto Parts (part-number cross-reference, store stock near a ZIP), RockAuto (parts by vehicle for every brand and tier, 15 display currencies), Ace Hardware (prices by store, units on hand, weekly ad), Tractor Supply (prices by store and price zone, store stock), Michaels (US and Canada, units at the stores near a ZIP), Nike (62 storefronts in 42 countries, sizes with GTIN, release calendar), Staples (US office supplies, price per unit and cost per page, units at the stores near a ZIP; Canada search and product), Instacart (US and Canada, prices by store at a ZIP), PC Express (Canada, the same product code priced at each Loblaw banner's default store: Real Canadian Superstore, No Frills, Loblaws, Maxi and 6 more; deal end dates, PC Optimum offers, pickup stores), PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy (US and Best Buy Canada: exact units per store, EHF by province), Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk (US, coupons and exact store units), Dick's Sporting Goods, Academy Sports + Outdoors (US, exact units per store), REI (US, store pickup status near a ZIP), L.L.Bean (US, Canada and 12 countries, exact store units), Foot Locker, Zappos and 6pm (exact warehouse units per size, width and color), Fanatics, Gap Inc. (Gap, Old Navy, Banana Republic, Athleta; US and Canada, store stock by size), Abercrombie & Fitch and Hollister (16 storefronts, exact store units), Bath & Body Works (US and Canada, offers and store pickup), Williams Sonoma, Pottery Barn, West Elm and the other Williams-Sonoma, Inc. brands (online stock ranges, delivery dates and store pickup), Bed Bath & Beyond (US, online stock and delivery dates), QVC and HSN (today's special, program guide and prices in 5 QVC markets), Argos (UK, store stock by postcode), Media Expert (Poland, Omnibus 30-day low and store stock), Action (19 storefronts in 16 countries, weekly deals), HEMA (the Netherlands, Belgium, France, Germany; store stock per store), Carrefour, Allegro, bol.com (the Netherlands and Belgium), Trendyol (Turkey plus 34 international storefronts), H&M (47 countries), Zara (102 storefronts), Uniqlo (41 markets), ASOS (235 countries), Fashion Nova (104 countries), Mercado Libre, KaBuM! (Brazil, card and Pix prices, offers with units left), Magazine Luiza (Brazil, Pix prices, coupons and deal end times), Casas Bahia with Extra and Ponto (Brazil, every seller's price), Buscape and Zoom (Brazil price comparison, store offers and daily price history), Drogasil and Droga Raia (Brazil pharmacy retail, store pickup), Leroy Merlin (Brazil regional prices and store units, plus Italy, Spain, Portugal, Poland, Romania and France), Natura (beauty prices and shades in Brazil, Argentina, Chile, Colombia, Mexico and Peru), O Boticario and Eudora (Brazil beauty, card and Pix prices, store pickup), Centauro (Brazil sporting goods, prices per size, freight and store pickup by CEP), Enjoei (Brazil second-hand fashion, shops, sold listings and buyer reviews), Atacadao (Brazil cash-and-carry, store prices with quantity tiers, stores and flyers), Carrefour Brasil (grocery prices by CEP and the marketplace, delivery and coupons), Terabyteshop (Brazil PC parts, card and Pix prices, coupons and the PC builder), Cobasi (Brazil pet supplies, prices per size, subscription prices, pickup and delivery by CEP), Netshoes (Brazil sporting goods, every seller's offer per size, online stock and shipping by CEP), Estante Virtual (Brazil used and new books, copies, ISBN lookup, sebos and shipping by CEP), C&A Brasil (Brazil fashion, prices per size, delivery quotes and pickup points by CEP), Lojas Renner (Brazil fashion, stock levels, store card installments and stores by CEP), Pichau (Brazil PC parts, card and Pix prices, deals with units left, benchmarks and coupons), Dafiti (Brazil fashion marketplace, units per size, delivery type and partner stores), Riachuelo (Brazil fashion, sold-out flags and units per size, campaign deals and reviews), Petz (Brazil pet store, subscription and Clubz member prices, stock units and stores), Global Industrial (US and Canada industrial equipment and MRO, pack and per-piece prices, quantity breaks, clearance), MSC Industrial Supply (US metalworking and MRO, prices per quantity, unit prices, clearance, distribution locations), Zoro (US industrial and business supply, unit and order-multiple prices, availability, review summaries), B-Stock (liquidation lots, current bids, retail value, manifest previews), McMaster-Carr (US industrial supply, pack and per-piece prices, specs), Sally Beauty and CosmoProf (US and Canada beauty supply, online units, exact store stock, reviews), Liquidation.com (US liquidation auctions, manifests, a seller's closed lots), Ferguson (US plumbing, HVAC and waterworks distributor, product prices, specs and documents), SupplyHouse.com (US plumbing, HVAC and electrical supply, unit and box prices, lead times per warehouse, reviews and Q&A), DigiKey (electronic components in the US, Canada and Germany, price breaks per packaging, stock, lead times), Mouser Electronics (electronic components in the US and UK, price tables, stock, on-order dates, factory lead times), RS Components (electronic and industrial components in the UK, Germany and Australia, unit and pack prices, stock per market with ship dates), eBay, Rakuten (cash back rates and coupons in the US, UK and Canada), Target, Home Depot (US and Home Depot Canada: prices and exact units per store), TikTok Shop
+- **E-commerce** — Amazon, Walmart, Costco, Lowe's, Sam's Club, BJ's Wholesale Club (US, coupons and the club directory), Canadian Tire, SportChek and Mark's (Canada, prices with the was price and sale end date, units at the assigned store; Mark's also in French via L'Equipeur), RONA (Canada, store prices for up to 60 articles at one store with exact units, stores, stock near a store), Dollar General, Dollar Tree (US case prices next to unit prices, units at a store and its nearby stores), Discount Tire (US tire prices by store, tires that fit a vehicle, exact units at the stores near a ZIP), Vevor (tools and equipment prices on 13 storefronts in their own currencies, was price only during a deal, shipping by state), Sephora (US and Sephora Canada: CAD prices, sale prices, dated offers, stores), Ulta Beauty, Dermstore (US and Canada skincare prices, RRP and offer text per brand, offers with end times), Space NK (UK, Ireland, the Netherlands, Australia), Lookfantastic (10 country sites, 22 currencies), Cult Beauty, YesStyle (prices per shipping country), Notino (27 storefronts, 30-day lowest price), Douglas (15 storefronts, RRP and 30-day low), Boots (UK and Ireland, store availability), ALDI, Micro Center, Newegg (US, Canada and 9 Global storefronts, every seller's offer), Sweetwater (US, units on hand and serial-numbered instruments), Walgreens, CVS, Whole Foods, Kroger (with QFC, Fred Meyer and Jay C Food Stores), Publix, Meijer (Midwest grocery, store prices, aisles, weekly ad and mPerks coupons), AliExpress (search, category, product with SKU variants, translated reviews, sellers), METRO / Makro (cash-and-carry wholesale in 19 European markets, net and gross prices per store and pack, quantity tiers and promotions), Ankorstore (European wholesale marketplace, retail prices, margin bands and brand terms; no wholesale prices), Veepee marketplace (France, the 30-day low or comparison price, sellers and delivery terms), IKEA (55 markets), Wayfair (US, Canada, UK, Ireland), Ashley Furniture (US, plus Canada, Mexico, the Philippines, Saudi Arabia and Turkey), Maisons du Monde (France, Belgium, Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal, Switzerland), Harbor Freight, AutoZone, O'Reilly Auto Parts (part-number cross-reference, store stock near a ZIP), RockAuto (parts by vehicle for every brand and tier, 15 display currencies), Ace Hardware (prices by store, units on hand, weekly ad), Tractor Supply (prices by store and price zone, store stock), Michaels (US and Canada, units at the stores near a ZIP), Nike (62 storefronts in 42 countries, sizes with GTIN, release calendar), Staples (US office supplies, price per unit and cost per page, units at the stores near a ZIP; Canada search and product), Instacart (US and Canada, prices by store at a ZIP), PC Express (Canada, the same product code priced at each Loblaw banner's default store: Real Canadian Superstore, No Frills, Loblaws, Maxi and 6 more; deal end dates, PC Optimum offers, pickup stores), PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy (US and Best Buy Canada: exact units per store, EHF by province), Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk (US, coupons and exact store units), Dick's Sporting Goods, Academy Sports + Outdoors (US, exact units per store), REI (US, store pickup status near a ZIP), L.L.Bean (US, Canada and 12 countries, exact store units), Foot Locker, Zappos and 6pm (exact warehouse units per size, width and color), Fanatics, Gap Inc. (Gap, Old Navy, Banana Republic, Athleta; US and Canada, store stock by size), Abercrombie & Fitch and Hollister (16 storefronts, exact store units), Bath & Body Works (US and Canada, offers and store pickup), Williams Sonoma, Pottery Barn, West Elm and the other Williams-Sonoma, Inc. brands (online stock ranges, delivery dates and store pickup), Bed Bath & Beyond (US, online stock and delivery dates), QVC and HSN (today's special, program guide and prices in 5 QVC markets), Argos (UK, store stock by postcode), Media Expert (Poland, Omnibus 30-day low and store stock), Action (19 storefronts in 16 countries, weekly deals), HEMA (the Netherlands, Belgium, France, Germany; store stock per store), Carrefour, Allegro, bol.com (the Netherlands and Belgium), Trendyol (Turkey plus 34 international storefronts), H&M (47 countries), Zara (102 storefronts), Uniqlo (41 markets), ASOS (235 countries), Fashion Nova (104 countries), Mercado Libre, KaBuM! (Brazil, card and Pix prices, offers with units left), Magazine Luiza (Brazil, Pix prices, coupons and deal end times), Casas Bahia with Extra and Ponto (Brazil, every seller's price), Buscape and Zoom (Brazil price comparison, store offers and daily price history), Drogasil and Droga Raia (Brazil pharmacy retail, store pickup), Leroy Merlin (Brazil regional prices and store units, plus Italy, Spain, Portugal, Poland, Romania and France), Natura (beauty prices and shades in Brazil, Argentina, Chile, Colombia, Mexico and Peru), O Boticario and Eudora (Brazil beauty, card and Pix prices, store pickup), Centauro (Brazil sporting goods, prices per size, freight and store pickup by CEP), Enjoei (Brazil second-hand fashion, shops, sold listings and buyer reviews), Atacadao (Brazil cash-and-carry, store prices with quantity tiers, stores and flyers), Carrefour Brasil (grocery prices by CEP and the marketplace, delivery and coupons), Terabyteshop (Brazil PC parts, card and Pix prices, coupons and the PC builder), Cobasi (Brazil pet supplies, prices per size, subscription prices, pickup and delivery by CEP), Netshoes (Brazil sporting goods, every seller's offer per size, online stock and shipping by CEP), Estante Virtual (Brazil used and new books, copies, ISBN lookup, sebos and shipping by CEP), C&A Brasil (Brazil fashion, prices per size, delivery quotes and pickup points by CEP), Lojas Renner (Brazil fashion, stock levels, store card installments and stores by CEP), Pichau (Brazil PC parts, card and Pix prices, deals with units left, benchmarks and coupons), Dafiti (Brazil fashion marketplace, units per size, delivery type and partner stores), Riachuelo (Brazil fashion, sold-out flags and units per size, campaign deals and reviews), Petz (Brazil pet store, subscription and Clubz member prices, stock units and stores), Global Industrial (US and Canada industrial equipment and MRO, pack and per-piece prices, quantity breaks, clearance), MSC Industrial Supply (US metalworking and MRO, prices per quantity, unit prices, clearance, distribution locations), Zoro (US industrial and business supply, unit and order-multiple prices, availability, review summaries), B-Stock (liquidation lots, current bids, retail value, manifest previews), McMaster-Carr (US industrial supply, pack and per-piece prices, specs), Sally Beauty and CosmoProf (US and Canada beauty supply, online units, exact store stock, reviews), Liquidation.com (US liquidation auctions, manifests, a seller's closed lots), Ferguson (US plumbing, HVAC and waterworks distributor, product prices, specs and documents), SupplyHouse.com (US plumbing, HVAC and electrical supply, unit and box prices, lead times per warehouse, reviews and Q&A), DigiKey (electronic components in the US, Canada and Germany, price breaks per packaging, stock, lead times), Mouser Electronics (electronic components in the US and UK, price tables, stock, on-order dates, factory lead times), RS Components (electronic and industrial components in the UK, Germany and Australia, unit and pack prices, stock per market with ship dates), eBay, Rakuten (cash back rates and coupons in the US, UK and Canada), Target, Home Depot (US and Home Depot Canada: prices and exact units per store), TikTok Shop
 - **Trading cards** — TCGplayer (Pokemon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana and 60+ more games)
 - **Video games** — Nintendo eShop (one game's price, sale price and sale end date in 46 countries, deals, releases and DLC)
 - **Second-hand marketplaces and classifieds** — Vinted (27 country sites, local currency and language), Mercari (US and Japan, sold prices), Depop (9 storefronts, shop sold prices), Poshmark (US and Canada, sold prices, closets), OfferUp (US local listings around a ZIP, asking prices by city, cars and trucks), thredUP (US store, estimated retail, sold listings), OLX (7 OLX Europe sites)
@@ -6752,6 +6752,120 @@ variants and 532 reviews. Product 1005006677984952 had 4,629 reviews averaging
 `ALIEXPRESS_TIMEOUT` (90s); `product`, `seller` and `sellerProducts` typically
 answer in 20-60 seconds and raise it to `ALIEXPRESS_DETAIL_TIMEOUT` (240s).
 Neither lowers a longer client timeout.
+
+### [METRO / Makro](https://scavio.dev/metro-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+METRO / Makro (METRO AG's cash-and-carry wholesale online shops across Europe;
+pick the national shop with `country`, 19 markets). Search, one article with
+its variants and packs, category listings, the category tree, the articles on
+promotion at a store, every store of a market, one store's address and hours,
+and the shop's "frequently bought together" articles. Prices are per store
+(`store_id` from `stores`; default: the shop's own default store), net and
+gross with the VAT rate, per pack (`bundles`), with quantity tiers,
+promotions with dates, strike-through prices, deposits and the comparison
+price per kg or litre, in the market's currency. Prices are shown in 10
+markets (nl, es, bg, hu, kz, md, pl, ro, rs, ua) and for non-food only in
+France; the other 8 shops (de, at, hr, cz, it, pt, sk, tr) show prices to
+logged-in business customers only, so there every price is null
+(`price_hidden_reason` login_required) and the product data is returned.
+Stock is a status per pack, not a unit count. Not covered: reviews (the shops
+have none), search suggestions, leaflets and the METRO Markets marketplace. 8
+endpoints on `client.metro` (new in 0.117.0): `search`, `product`,
+`category`, `categories`, `deals`, `stores`, `store`,
+`recommendations`. See the [docs](https://scavio.dev/docs/metro-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.metro.search({ query: "koffie", country: "nl", store_id: "00001" })) as any;
+console.log(res.data.store_brand, res.data.currency, res.data.total, res.data.total_pages);
+for (const it of res.data.items.slice(0, 5))
+  for (const b of it.bundles) console.log(it.article_id, b.label, it.name, b.price?.net, b.price?.gross);
+const art = (await client.metro.product({ country: "nl", article_id: "BTY-X13731" })) as any;
+const pack = art.data.variants[0].bundles[0];
+console.log(art.data.name, pack.ean, pack.availability, pack.price.promotions);
+const stores = (await client.metro.stores({ country: "es" })) as any;
+console.log(stores.data.count, stores.data.stores.slice(0, 3).map((s: any) => [s.store_id, s.city]));
+```
+
+Captured 2026-11-30: on Makro Netherlands (store 00001) "koffie" matched 806
+articles; Douwe EGBERTS Excellent Gold 500 g (BTY-X13731) was 8.47 EUR net /
+9.23 gross (9% VAT) under a 25% promotion ending 2026-12-01, list price 12.31
+gross, and the 4 PAK was 36.92 gross. Makro Spain lists 37 stores; Makro
+Poland had 1,246 articles on promotion at store 00095. Every call raises the
+request timeout to `METRO_TIMEOUT` (120s) and never lowers a longer client
+timeout; failed calls and refused inputs are not charged, a not-found is
+charged.
+
+### [Ankorstore](https://scavio.dev/ankorstore-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Ankorstore (ankorstore.com, the European wholesale marketplace where
+independent shops buy from brands; storefronts in English, French, German,
+Spanish and Italian). Keyword search and category listings for one visitor
+country (GB, FR, DE, ES, IT: prices and the brands shown follow it, up to 100
+products a page), one product with its attributes and its brand's terms, a
+brand's public profile (minimum first order and reorder, lead time, location,
+countries it ships to) and the category tree. This is the public view a
+visitor without an account sees: the retail price (MSRP), Ankorstore's
+retail-to-wholesale margin band, the pack multiple and a stock flag.
+Wholesale prices are not returned: Ankorstore shows them to signed-in
+retailers only, so `wholesale_price` is always null. 5 endpoints on
+`client.ankorstore` (new in 0.117.0): `search`, `product`, `brand`,
+`categories`, `category`. See the [docs](https://scavio.dev/docs/ankorstore-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: `search` and `category` 5, `product`, `brand` and `categories` 1. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.ankorstore.search({ query: "candle", language: "en", country: "GB" })) as any;
+console.log(res.data.market.currency, res.data.total, res.data.count);
+for (const p of res.data.products.slice(0, 5)) console.log(p.name, p.retail_price.amount, p.margin.label, p.brand.name);
+const brand = (await client.ankorstore.brand({ brand: "small-foot-12652" })) as any;
+console.log(brand.data.name, brand.data.minimum_order.first_order, brand.data.lead_time_days);
+```
+
+Captured 2026-11-30: "candle" for a UK visitor hit Ankorstore's 10,000-result
+cap; the first product (LC Flower Bike, by Home Fashion) listed an MSRP of
+10.85 GBP in the 2.0_2.5 margin band. The brand small foot (Bremen, Germany)
+asked 150 EUR for a first order and 100 EUR for a reorder, with a 3-5 day lead
+time. `search` and `category` typically take 20-45 seconds and raise the
+request timeout to `ANKORSTORE_LISTING_TIMEOUT` (180s); the other calls raise
+it to `ANKORSTORE_TIMEOUT` (120s). Neither lowers a longer client timeout.
+
+### [Veepee](https://scavio.dev/veepee-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Veepee marketplace (veepee.fr's public marketplace catalogue: home, leisure
+and beauty products from partner sellers; France only, EUR). The category
+tree, a category's products (48 a page, sorted by relevance or price,
+filtered by brand, colour, gender, product type and price), one product with
+its variants, seller, delivery and return terms, and a brand's products (24 a
+page). The struck-through reference price comes back under the page's own
+label, `lowest_price_30_days` or `comparison_price`. Veepee's flash sales and
+keyword search are reserved for signed-in members and are not covered. 4
+endpoints on `client.veepee` (new in 0.117.0): `categories`, `category`,
+`product`, `brand`. See the [docs](https://scavio.dev/docs/veepee-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.veepee.category({
+  category: "maison/petit-electromenager-11228/aspirateur-11281",
+  brand: "Dyson",
+  price_min: 200,
+  price_max: 600,
+})) as any;
+for (const it of res.data.items.slice(0, 5)) console.log(it.name, it.price, it.lowest_price_30_days, it.comparison_price);
+const item = (await client.veepee.product({ item_id: "bppf98101260", category: "maison/art-de-la-table-11291" })) as any;
+console.log(item.data.name, item.data.price, item.data.variants.map((v: any) => [v.name, v.price]));
+console.log(item.data.seller.name, item.data.delivery.price, item.data.delivery.free_from);
+```
+
+Captured 2026-11-30: Dyson vacuums between 200 and 600 EUR returned 28 items;
+the V15 Detect Absolute was 469 EUR against a 30-day lowest price of 799
+(-41%). Cuisinox's "Gourmet - Poêle" started at 59.90 EUR (24 cm; 28 cm
+69.90, 32 cm 79.90) against a comparison price of 85.60, with delivery at
+4.50 EUR, free from 70 EUR. Every call raises the request timeout to
+`VEEPEE_TIMEOUT` (120s) and never lowers a longer client timeout; failed
+calls and refused inputs are not charged, a not-found is charged.
 
 ### YouTube
 
