@@ -1415,6 +1415,46 @@ export type {
   VeepeeProductOptions,
   VeepeeBrandOptions,
 } from "./namespaces/veepee.js";
+export { AlibabaNamespace, ALIBABA_TIMEOUT } from "./namespaces/alibaba.js";
+export type {
+  AlibabaLanguage,
+  AlibabaCurrency,
+  AlibabaSort,
+  AlibabaSearchOptions,
+  AlibabaProductOptions,
+  AlibabaSuppliersOptions,
+  AlibabaSupplierOptions,
+  AlibabaSupplierProductsOptions,
+  AlibabaCategoryOptions,
+  AlibabaSuggestionsOptions,
+} from "./namespaces/alibaba.js";
+export { Alibaba1688Namespace, ALIBABA1688_TIMEOUT } from "./namespaces/alibaba1688.js";
+export type {
+  Alibaba1688Language,
+  Alibaba1688Sort,
+  Alibaba1688SearchOptions,
+  Alibaba1688OfferOptions,
+} from "./namespaces/alibaba1688.js";
+export {
+  MercatoNamespace,
+  MERCATO_TIMEOUT,
+  MERCATO_PRODUCT_GLOBAL_TIMEOUT,
+} from "./namespaces/mercato.js";
+export type {
+  MercatoZip,
+  MercatoSort,
+  MercatoSearchOptions,
+  MercatoStoresOptions,
+  MercatoStoreOptions,
+  MercatoStoreProductsOptions,
+  MercatoDealsOptions,
+  MercatoProductOptions,
+  MercatoProductGlobalOptions,
+  MercatoCategoriesOptions,
+  MercatoStoreReviewsOptions,
+  MercatoStoreInfoOptions,
+  MercatoDeliverySlotsOptions,
+} from "./namespaces/mercato.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
