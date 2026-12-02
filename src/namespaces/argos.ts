@@ -36,10 +36,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product(), reviews() and
 // questions() take one of product_id or url; stores() one of postcode or
 // store; deals() top_100 takes page only. Every call raises the request
-// timeout to ARGOS_TIMEOUT. Failed upstream calls are not charged; a not-found
+// timeout to ARGOS_TIMEOUT. Failed calls are not charged; a not-found
 // is charged.
 
-/** Minimum request timeout (ms) for every argos call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every argos call: calls can queue behind the server's concurrency limit. */
 export const ARGOS_TIMEOUT = 240_000;
 
 /** relevance (default: Argos's Most Popular), price_low, price_high, rating. */

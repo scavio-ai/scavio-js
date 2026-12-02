@@ -29,7 +29,7 @@ import type { Scavio } from "../client.js";
 // sorts and filters are per region (Americas search: relevance and newest, no
 // filters) and an unsupported one answers 400, never silently dropped; sale is
 // Americas only. Every call raises the request timeout to NINTENDO_TIMEOUT
-// (Americas searches take about 8 to 13 s). Failed upstream calls are not
+// (Americas searches take about 8 to 13 s). Failed calls are not
 // charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every nintendo call. */

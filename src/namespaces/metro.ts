@@ -9,7 +9,7 @@ import type { Scavio } from "../client.js";
 // (price_visible false, price_hidden_reason login_required) and the product data is returned. The
 // server enforces the value rules and the one-of rule (product and recommendations take
 // article_id or url). Every call raises the request timeout to METRO_TIMEOUT and never lowers a
-// longer client timeout. Failed upstream calls and refused inputs are not charged; a not-found is
+// longer client timeout. Failed calls and refused inputs are not charged; a not-found is
 // charged.
 
 /** Minimum request timeout (ms) for every metro call. */

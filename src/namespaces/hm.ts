@@ -29,7 +29,7 @@ import type { Scavio } from "../client.js";
 // article_code or product_code; lat and lng go together; facet filter values
 // must come from the same market's facets. Every call raises the request
 // timeout to HM_TIMEOUT (product() can take up to about a minute). Failed
-// upstream calls are not charged; a not-found is charged.
+// fetches are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every hm call. */
 export const HM_TIMEOUT = 120_000;

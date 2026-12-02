@@ -43,10 +43,10 @@ import type { Scavio } from "../client.js";
 // zip; stores() takes one of zip, city or latitude + longitude; wheels() takes
 // diameter + width + bolt_pattern or the three vehicle ids; browse() takes one
 // of category, brand or q. Every call raises the request timeout to
-// DISCOUNTTIRE_TIMEOUT. Failed upstream calls and refused inputs are not
+// DISCOUNTTIRE_TIMEOUT. Failed calls and refused inputs are not
 // charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every discounttire call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every discounttire call: calls can queue behind the server's concurrency limit. */
 export const DISCOUNTTIRE_TIMEOUT = 240_000;
 
 /** A Discount Tire item number (items[].item_number, the number after /p/ in a discounttire.com product link; e.g. "108547"). */

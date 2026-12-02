@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // request schema; an input the API only accepts to refuse (a 400 that says 'not offered') is left
 // out. The server enforces the value rules and the one-of rules (send one of an id or a link).
 // Every call raises the request timeout to BEDBATHBEYOND_TIMEOUT and never lowers a longer client
-// timeout. Failed upstream calls and refused inputs are not charged; a not-found is charged
+// timeout. Failed calls and refused inputs are not charged; a not-found is charged
 // (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every bedbathbeyond call. */

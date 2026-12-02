@@ -29,7 +29,7 @@ import type { Scavio } from "../client.js";
 // of item_number or url; sold() needs brand or category; deals() new_arrivals
 // and price_drops take no sort and under_10 takes no price range; brands()
 // takes query or letter, not both. Every call raises the request timeout to
-// THREDUP_TIMEOUT. Failed upstream calls are not charged; a not-found is
+// THREDUP_TIMEOUT. Failed calls are not charged; a not-found is
 // charged.
 
 /** Minimum request timeout (ms) for every thredup call: list pages take 15 to 45 s and are retried server-side. */

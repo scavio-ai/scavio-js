@@ -11,7 +11,7 @@ import type { Scavio } from "../client.js";
 // (searchUsers). Nothing here searches posts.
 //
 // Error codes differ from most platforms: 404 when no user matches,
-// 422 when the identifier is missing or conflicting, 502 upstream. There is no
+// 422 when the identifier is missing or conflicting, 502 when the source site fails. There is no
 // 400 and no 503.
 
 /** A user reference: the cheap numeric id, or the handle at double the cost. */

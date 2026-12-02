@@ -42,7 +42,7 @@ export interface G2SearchOptions {
 export interface G2ProductOptions {
   /**
    * A G2 slug ("notion") or the numeric G2 id ("82623") AS A STRING - both
-   * resolve on the same upstream path. Required unless `url` is given.
+   * resolve on the same source page. Required unless `url` is given.
    */
   product_id?: string;
   /** Full g2.com product URL, as an alternative to `product_id`. */
@@ -149,7 +149,7 @@ export class G2Namespace {
    *
    * `rating` buckets are HALF-STAR-INCLUSIVE (1 returns 0, 0.5 and 1-star).
    * Every filter is a closed enum because an unrecognised value matches
-   * nothing upstream and comes back as an empty, plausible-looking result set.
+   * nothing on the source site and comes back as an empty, plausible-looking result set.
    *
    * Pass `product_id` or `url`.
    *

@@ -27,11 +27,11 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: item() takes id or url;
 // pickup_location must be a warehouse of the shopping location asked;
 // page_size x page stays within Nellis's 30,000 positions. Every call raises
-// the request timeout to NELLIS_TIMEOUT. Failed upstream calls and refused
+// the request timeout to NELLIS_TIMEOUT. Failed calls and refused
 // inputs are not charged; a not-found (an unknown id, or a category with no
 // open items) is charged.
 
-/** Minimum request timeout (ms) for every nellis call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every nellis call: calls can queue behind the server's concurrency limit. */
 export const NELLIS_TIMEOUT = 240_000;
 
 /** A Nellis shopping location (default las-vegas). */

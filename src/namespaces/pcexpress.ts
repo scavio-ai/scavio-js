@@ -21,7 +21,7 @@ import type { Scavio } from "../client.js";
 //
 // The server enforces the value rules: fr only on provigo and maxi; product() takes code or url;
 // latitude and longitude go together; at most 10 filter values in all. Every call raises the
-// request timeout to PCEXPRESS_TIMEOUT. Failed upstream calls and refused inputs are not charged;
+// request timeout to PCEXPRESS_TIMEOUT. Failed calls and refused inputs are not charged;
 // a not-found (an unknown code, category, collection or store) is charged.
 
 /** Minimum request timeout (ms) for every pcexpress call: product, store, stores and suggestions can take up to 2 minutes. */

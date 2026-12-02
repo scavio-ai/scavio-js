@@ -123,7 +123,7 @@ export class TikTokShopNamespace {
    * Two limits worth knowing before you build on this:
    *
    * 1. It resolves only about 44% of the product ids returned by tiktokShop.search().
-   *    Upstream has no detail data for the rest, so an HTTP 404 is a normal outcome,
+   *    The source site has no detail data for the rest, so an HTTP 404 is a normal outcome,
    *    not an error. Skip the item rather than retrying - retries do not help and no
    *    other region carries it. Search to product is not a reliable pipeline.
    *
@@ -138,7 +138,7 @@ export class TikTokShopNamespace {
    *      try {
    *        const detail = await client.tiktokShop.product({ product_id: productId });
    *      } catch (e) {
-   *        if (e instanceof NotFoundError) continue; // no detail upstream; skip
+   *        if (e instanceof NotFoundError) continue; // no detail on the source site; skip
    *        throw e;
    *      }
    *    }
@@ -147,7 +147,7 @@ export class TikTokShopNamespace {
    *    tiktokShop.productReviews() often works for ids product() cannot resolve: of
    *    8 such ids tested, 8 returned HTTP 200 and 7 carried at least one review, so
    *    it is a useful fallback source of product detail.
-   * 2. It does NOT return a price. Upstream masks the price on the product page.
+   * 2. It does NOT return a price. The source site masks the price on the product page.
    *    Exact prices come from tiktokShop.search(), tiktokShop.shopProducts(), and
    *    tiktokShop.categoryProducts().
    */
@@ -179,7 +179,7 @@ export class TikTokShopNamespace {
 
   /**
    * Products listed under a category id from tiktokShop.categories(), with exact
-   * prices. Page size is inconsistent upstream (15 to 20 per page), so always
+   * prices. Page size is inconsistent on the source site (15 to 20 per page), so always
    * paginate with next_cursor rather than assuming a fixed page size. Category
    * listings are shallow: after a few pages the source stops returning new products
    * and has_more turns false, which is the end of the listing rather than an error.

@@ -21,7 +21,7 @@ import type { Scavio } from "../client.js";
 // product() takes sku or url; category() takes category or family_id (family_id needs store_id
 // and no sort / filters / facets); latitude and longitude go together; stock() takes store_id or
 // latitude + longitude; a postal_code is a 400; deals() has no sort. Every call raises the
-// request timeout to RONA_TIMEOUT. Failed upstream calls and refused inputs are not charged; a
+// request timeout to RONA_TIMEOUT. Failed calls and refused inputs are not charged; a
 // not-found (an unknown article, category or store) is charged.
 
 /** Minimum request timeout (ms) for every rona call: answers can take up to about a minute. */

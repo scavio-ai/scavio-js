@@ -9,7 +9,7 @@ import type { Scavio } from "../client.js";
 // (a 400 on cz, sk and hu). The server enforces these. Titles, parameters and
 // labels come back in the site's language (Polish on pl). sk and hu calls can
 // take up to about a minute, so every call raises the request timeout to
-// ALLEGRO_TIMEOUT when the client's is shorter. Failed upstream calls are not
+// ALLEGRO_TIMEOUT when the client's is shorter. Failed calls are not
 // charged; a not-found is a charged 404.
 
 /** Minimum request timeout (ms) for every allegro call. */

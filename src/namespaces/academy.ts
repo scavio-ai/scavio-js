@@ -6,7 +6,7 @@ import type { Scavio } from "../client.js";
 // routes: every option and its doc mirrors the API's own request schema; an input the API only
 // accepts to refuse (a 400 that says 'not offered') is left out. The server enforces the value
 // rules and the one-of rules (send one of an id or a link). Every call raises the request timeout
-// to ACADEMY_TIMEOUT and never lowers a longer client timeout. Failed upstream calls and refused
+// to ACADEMY_TIMEOUT and never lowers a longer client timeout. Failed calls and refused
 // inputs are not charged; a not-found is charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every academy call. */
@@ -208,7 +208,7 @@ export class AcademyNamespace {
    * storefront, prices in US dollars; prices are national (the same at every store). By id, in the
    * order asked, with the same fields as stores (distance excepted) and not_found for ids Academy
    * does not know. When none is found it is a charged 404. 1 credit. A not-found is charged; failed
-   * upstream calls and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90
+   * fetches and refused inputs are not. Usually 2-20 s; set a client timeout of at least 90
    * s. Costs 1 credit.
    */
   async store(options: AcademyStoreOptions): Promise<Record<string, unknown>> {

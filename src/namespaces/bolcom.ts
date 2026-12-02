@@ -35,7 +35,7 @@ import type { Scavio } from "../client.js";
 // product_id, url or ean; offers() one of product_id or url; seller() and
 // sellerProducts() one of seller_id or url; brand() one of brand_id or url;
 // campaign() one of campaign_id or url. Every call raises the request timeout
-// to BOLCOM_TIMEOUT. Failed upstream calls are not charged; a not-found is
+// to BOLCOM_TIMEOUT. Failed calls are not charged; a not-found is
 // charged.
 
 /** Minimum request timeout (ms) for every bolcom call: pages take 2-16 s and are retried once server-side within 225 s. */

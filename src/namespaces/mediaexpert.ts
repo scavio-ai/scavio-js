@@ -43,10 +43,10 @@ import type { Scavio } from "../client.js";
 //
 // The server enforces the cross-field rules: product() takes one of
 // product_id or url; reviews() one of sku, product_id or url. Every call
-// raises the request timeout to MEDIAEXPERT_TIMEOUT. Failed upstream calls are
+// raises the request timeout to MEDIAEXPERT_TIMEOUT. Failed calls are
 // not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every mediaexpert call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every mediaexpert call: calls can queue behind the server's concurrency limit. */
 export const MEDIAEXPERT_TIMEOUT = 240_000;
 
 /**

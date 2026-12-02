@@ -13,7 +13,7 @@ import type { Scavio } from "../client.js";
 // history (up to 200 per call) with sort and filters.
 // availability() adds per-sku pickup and the stores that can do in-store
 // pickup; stores() finds Nordstrom stores near a ZIP or point.
-// The upstream page can take ~15 seconds and is retried once, so every call
+// The source page can take ~15 seconds and is retried once, so every call
 // raises the request timeout to NORDSTROM_TIMEOUT when the client's is shorter.
 // reviews() takes 20-60 s, up to about 100 s at max_reviews 200, so it uses
 // NORDSTROM_REVIEWS_TIMEOUT instead.

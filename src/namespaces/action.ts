@@ -30,10 +30,10 @@ import type { Scavio } from "../client.js";
 // product_code or url; stores() one of query or lat + lng; store() one of
 // store or store_id; webshopSearch() one of query or category;
 // webshopProduct() one of ean or url. Every call raises the request timeout to
-// ACTION_TIMEOUT. Failed upstream calls and refused inputs are not charged; a
+// ACTION_TIMEOUT. Failed calls and refused inputs are not charged; a
 // not-found is charged.
 
-/** Minimum request timeout (ms) for every action call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every action call: calls can queue behind the server's concurrency limit. */
 export const ACTION_TIMEOUT = 240_000;
 
 /** The Action storefront's country (default "nl"). */

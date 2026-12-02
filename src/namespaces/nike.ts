@@ -31,10 +31,10 @@ import type { Scavio } from "../client.js";
 // offers; product() and reviews() take url or style_color; release() takes
 // url, slug or style_color; category() takes path or url; a url sets the
 // storefront; search() takes one filter token, the list methods up to 6. Every
-// call raises the request timeout to NIKE_TIMEOUT. Failed upstream calls and
+// call raises the request timeout to NIKE_TIMEOUT. Failed calls and
 // refused inputs are not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every nike call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every nike call: calls can queue behind the server's concurrency limit. */
 export const NIKE_TIMEOUT = 240_000;
 
 /** A Nike storefront's two-letter country code (cn is www.nike.com.cn). */

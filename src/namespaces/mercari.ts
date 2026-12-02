@@ -30,7 +30,7 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: search() needs query,
 // category_id or brand_id; item() takes one of item_id or url; seller() and
 // sellerReviews() one of seller_id or url; shop() one of shop_id or url. Every
-// call raises the request timeout to MERCARI_TIMEOUT. Failed upstream calls
+// call raises the request timeout to MERCARI_TIMEOUT. Failed calls
 // are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every mercari call: jp calls take 10-60 s and are retried once server-side. */

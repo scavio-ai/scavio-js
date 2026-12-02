@@ -13,7 +13,7 @@
 // The server enforces the value rules: product, reviews and questions take code or url (not
 // both); list takes path or url (not both); deals (or a deals filter) on a deals page is a 400,
 // not charged. Answers take about 10-90 seconds, so every call raises the request timeout to
-// CTC_TIMEOUT (allow up to 2 minutes). Failed upstream calls and refused inputs are not
+// CTC_TIMEOUT (allow up to 2 minutes). Failed calls and refused inputs are not
 // charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every sportchek and marks call: answers take about 10-90 s. */

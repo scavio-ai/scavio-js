@@ -6,7 +6,7 @@ import type { Scavio } from "../client.js";
 // every option and its doc mirrors the API's own request schema. The server enforces the value rules
 // and the one-of rule (send product_id or url). Every call raises the request timeout to
 // SUPPLYHOUSE_TIMEOUT (categories to SUPPLYHOUSE_CATEGORIES_TIMEOUT) and never lowers a longer client
-// timeout. Failed upstream calls and refused inputs are not charged; a not-found is charged
+// timeout. Failed calls and refused inputs are not charged; a not-found is charged
 // (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every supplyhouse call except categories(). */

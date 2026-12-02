@@ -17,7 +17,7 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product() takes sku or url;
 // category() takes category_id or category_url; language fr is ca only; zip is
 // us and ca only. Every call raises the request timeout to WAYFAIR_TIMEOUT.
-// Failed upstream calls are not charged; an unknown SKU or category is a
+// Failed calls are not charged; an unknown SKU or category is a
 // charged 404.
 
 /** Minimum request timeout (ms) for every wayfair call. */

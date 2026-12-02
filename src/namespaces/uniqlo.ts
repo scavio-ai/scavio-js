@@ -42,7 +42,7 @@ import type { Scavio } from "../client.js";
 // product_id + color + size; stores() takes lat + lng or store_id; sort
 // best_selling is tw / hk / cn only and top_rated us / jp / kr only; flag
 // online_only is jp only. Every call raises the request timeout to
-// UNIQLO_TIMEOUT. Failed upstream calls are not charged; a not-found is
+// UNIQLO_TIMEOUT. Failed calls are not charged; a not-found is
 // charged.
 
 /** Minimum request timeout (ms) for every uniqlo call. */

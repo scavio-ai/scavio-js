@@ -1,7 +1,7 @@
 import type { Scavio } from "../client.js";
 
 // Kuaishou (China) - kuaishou.com. This is NOT Kwai international: kwai.com
-// ids and links are not served upstream and come back as an empty envelope,
+// ids and links are not served by the source site and come back as an empty envelope,
 // so keep kwai.com URLs out of every call here.
 //
 // CREDITS ARE PER-ENDPOINT, not a platform constant. profile costs 10,
@@ -12,7 +12,7 @@ import type { Scavio } from "../client.js";
 //
 // videosBatch is hard-capped at 20 photo ids for that reason.
 //
-// Errors: Kuaishou hides upstream failures inside HTTP 200 bodies; the API
+// Errors: Kuaishou hides failed calls inside HTTP 200 bodies; the API
 // detects those and surfaces them as 502. A missing or invalid identifier is
 // 422. There is no 400, no 404 and no 503 on this platform.
 

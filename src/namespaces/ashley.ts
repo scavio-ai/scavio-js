@@ -20,7 +20,7 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product() takes sku (us), handle
 // (licensee storefronts, with country) or url; page and sort on search() are us
 // only; category() takes path or category_url; store() takes store_id or url.
-// Every call raises the request timeout to ASHLEY_TIMEOUT. Failed upstream
+// Every call raises the request timeout to ASHLEY_TIMEOUT. Failed
 // calls are not charged; an unknown item number, category or store is a
 // charged 404.
 

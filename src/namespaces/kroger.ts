@@ -15,7 +15,7 @@ import type { Scavio } from "../client.js";
 // product() takes product_url or upc; stores() exactly one of zip, query or
 // store_id; category() url or taxonomy_id; coupons() store_id or zip. A call
 // can take up to about a minute, so every call raises the request timeout to
-// KROGER_TIMEOUT when the client's is shorter. Failed upstream calls are not
+// KROGER_TIMEOUT when the client's is shorter. Failed calls are not
 // charged; an unknown UPC or store id is a charged 404.
 
 /** Minimum request timeout (ms) for every kroger call. */

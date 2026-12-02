@@ -6,7 +6,7 @@ import type { Scavio } from "../client.js";
 // doc mirrors the API's own request schema; an input the API only accepts to refuse (a 400 that
 // says 'not offered') is left out. The server enforces the value rules and the one-of rules (send
 // one of an id or a link). Every call raises the request timeout to EXPEDIA_TIMEOUT and never
-// lowers a longer client timeout. Failed upstream calls and refused inputs are not charged; a
+// lowers a longer client timeout. Failed calls and refused inputs are not charged; a
 // not-found is charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every expedia call. */
@@ -133,7 +133,7 @@ export class ExpediaNamespace {
    * Expedia writes them; field names are English. By place name or region id, dates and adults (one
    * room), with Expedia's sorts and filters (star rating, amenity, guest rating). Costs 2 credits,
    * billed on actual cost (1 on some New Zealand, Korea and Indonesia pages); another market's page
-   * and failed upstream calls are not charged. credits_used in the response is the exact charge.
+   * and failed calls are not charged. credits_used in the response is the exact charge.
    */
   async search(options: ExpediaSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -142,7 +142,7 @@ export class ExpediaNamespace {
   /**
    * One Expedia property page by id or path, fetched without dates. Costs 2 credits, billed on
    * actual cost (1 on some New Zealand, Korea and Indonesia pages); another market's page and
-   * failed upstream calls are not charged. credits_used in the response is the exact charge.
+   * failed calls are not charged. credits_used in the response is the exact charge.
    */
   async property(options: ExpediaPropertyOptions): Promise<Record<string, unknown>> {
     return this.post("property", options);
@@ -150,7 +150,7 @@ export class ExpediaNamespace {
 
   /**
    * Expedia's price calendar for one property. Costs 2 credits, billed on actual cost (1 on some
-   * New Zealand, Korea and Indonesia pages); another market's page and failed upstream calls are
+   * New Zealand, Korea and Indonesia pages); another market's page and failed calls are
    * not charged. credits_used in the response is the exact charge.
    */
   async priceCalendar(options: ExpediaPriceCalendarOptions): Promise<Record<string, unknown>> {
@@ -160,7 +160,7 @@ export class ExpediaNamespace {
   /**
    * Expedia's destination suggestions for a partial place name. Costs 2 credits, billed on actual
    * cost (1 on some New Zealand, Korea and Indonesia pages); another market's page and failed
-   * upstream calls are not charged. credits_used in the response is the exact charge.
+   * fetches are not charged. credits_used in the response is the exact charge.
    */
   async suggestions(options: ExpediaSuggestionsOptions): Promise<Record<string, unknown>> {
     return this.post("suggestions", options);

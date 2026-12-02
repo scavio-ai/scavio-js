@@ -31,10 +31,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: language fr needs country ca;
 // product() takes item_id, url or (ca) handle; deals() needs q or category;
 // stores() needs zip or city. Every call raises the request timeout to
-// STAPLES_TIMEOUT. Failed upstream calls and refused inputs are not charged; a
+// STAPLES_TIMEOUT. Failed calls and refused inputs are not charged; a
 // not-found is charged.
 
-/** Minimum request timeout (ms) for every staples call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every staples call: calls can queue behind the server's concurrency limit. */
 export const STAPLES_TIMEOUT = 240_000;
 
 /** us (default: www.staples.com, USD) or ca (www.staples.ca, Staples Canada, CAD: search and product only). */

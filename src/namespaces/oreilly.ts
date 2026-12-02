@@ -35,10 +35,10 @@ import type { Scavio } from "../client.js";
 // + part_number; storeStock() zip or latitude + longitude; stores() one of zip,
 // latitude + longitude or state (+ city); store() store_id (us), url, or
 // store_number + state + city (mx). Every call raises the request timeout to
-// OREILLY_TIMEOUT. Failed upstream calls and refused inputs are not charged; a
+// OREILLY_TIMEOUT. Failed calls and refused inputs are not charged; a
 // not-found is charged.
 
-/** Minimum request timeout (ms) for every oreilly call: cross-reference chains up to 3 lookups and calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every oreilly call: cross-reference chains up to 3 lookups and calls can queue behind the server's concurrency limit. */
 export const OREILLY_TIMEOUT = 240_000;
 
 /** us (default) or mx (O'Reilly's Mexican store directory, in Spanish): stores() and store() only. */

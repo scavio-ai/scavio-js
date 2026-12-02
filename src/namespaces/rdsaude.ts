@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // API's own request schema; an input the API only accepts to refuse (a 400 that says 'not offered')
 // is left out. The server enforces the value rules and the one-of rules (send one of an id or a
 // link). Every call raises the request timeout to RDSAUDE_TIMEOUT and never lowers a longer client
-// timeout. Failed upstream calls and refused inputs are not charged; a not-found is charged
+// timeout. Failed calls and refused inputs are not charged; a not-found is charged
 // (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every rdsaude call. */
@@ -270,7 +270,7 @@ export class RdsaudeNamespace {
    * chains of RD Saude). Scavio fetches the public Drogasil / Droga Raia page on request; neither
    * has a public API. site picks the banner. department_count, category_count, categories [{id,
    * name, url, level, children}], three levels. Ids go to category. Category ids differ per banner.
-   * Usually 10-30 s. 1 credit. A not-found is charged; failed upstream calls and refused inputs are
+   * Usually 10-30 s. 1 credit. A not-found is charged; failed calls and refused inputs are
    * not. Usually 2-15 s; set a client timeout of at least 120 s. Costs 1 credit.
    */
   async categories(options: RdsaudeCategoriesOptions = {}): Promise<Record<string, unknown>> {

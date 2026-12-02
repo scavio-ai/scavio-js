@@ -5,7 +5,7 @@ import type { Scavio } from "../client.js";
 // from the backend routes: every option and its doc mirrors the API's own request schema; an input
 // the API only accepts to refuse (a 400 that says 'not offered') is left out. The server enforces
 // the value rules and the one-of rules (send one of an id or a link). Every call raises the request
-// timeout to EDMUNDS_TIMEOUT and never lowers a longer client timeout. Failed upstream calls and
+// timeout to EDMUNDS_TIMEOUT and never lowers a longer client timeout. Failed calls and
 // refused inputs are not charged; a not-found is charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every edmunds call. */
@@ -258,7 +258,7 @@ export class EdmundsNamespace {
    * N/A), edmunds_suggested, most_popular}], table_note, suggested_price_near {city, state, zip,
    * text} (Edmunds computes its suggested price for its own location and states it; always shown
    * with the price), sales_through, market, notes. Figures as Edmunds gives them. An unknown model
-   * year is a charged 404. 2 credits. Failed upstream calls and refused inputs are not charged; a
+   * year is a charged 404. 2 credits. Failed calls and refused inputs are not charged; a
    * not-found is charged. Costs 2 credits.
    */
   async price(options: EdmundsPriceOptions): Promise<Record<string, unknown>> {

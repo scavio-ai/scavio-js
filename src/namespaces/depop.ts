@@ -41,7 +41,7 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product() takes one of slug, url
 // or product_id; the shop endpoints one of username or shop_id; brands() one
 // of letter or slug. Every call raises the request timeout to DEPOP_TIMEOUT.
-// Failed upstream calls are not charged; a not-found is charged.
+// Failed calls are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every depop call: storefront pages can take up to about a minute and are retried server-side. */
 export const DEPOP_TIMEOUT = 240_000;

@@ -8,7 +8,7 @@ import type { Scavio } from "../client.js";
 // `cik` and `ticker` fields accept either spelling, which softens the problem
 // without removing it.
 //
-// XBRL concept tags are CASE-SENSITIVE: "netincomeloss" is a 404 upstream,
+// XBRL concept tags are CASE-SENSITIVE: "netincomeloss" is a 404 on the source site,
 // not a match. Call facts() to list what a filer actually reports, then
 // concept() to pull that tag's history.
 //
@@ -101,7 +101,7 @@ export interface SECConceptOptions {
   ticker?: string;
   /**
    * XBRL tag, e.g. "NetIncomeLoss" (1-120 characters, letters then
-   * alphanumerics). CASE-SENSITIVE - "netincomeloss" is a 404 upstream, not a
+   * alphanumerics). CASE-SENSITIVE - "netincomeloss" is a 404 on the source site, not a
    * match. Use facts() to discover the tags a filer actually reports.
    */
   concept: string;
@@ -245,7 +245,7 @@ export class SECNamespace {
    * twin using the SEC's comparability flag.
    *
    * Either `cik` or `ticker` is required. The `concept` tag is CASE-SENSITIVE
-   * - "netincomeloss" is a 404 upstream, not a match; call facts() to find
+   * - "netincomeloss" is a 404 on the source site, not a match; call facts() to find
    * the real tag. `form` is an EXACT match here, so "10-K" excludes 10-K/A.
    * `limit` sizes the response; there is no pagination.
    *

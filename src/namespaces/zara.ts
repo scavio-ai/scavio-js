@@ -31,7 +31,7 @@ import type { Scavio } from "../client.js";
 // serves; search() takes query or reference; product() takes url, product_id
 // + slug, or reference; storeStock() takes store_ids or lat + lng; color and
 // size values come from the same market's facets. Every call raises the
-// request timeout to ZARA_TIMEOUT. Failed upstream calls are not charged; a
+// request timeout to ZARA_TIMEOUT. Failed calls are not charged; a
 // not-found is charged.
 
 /** Minimum request timeout (ms) for every zara call. */

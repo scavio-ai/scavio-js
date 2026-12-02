@@ -44,7 +44,7 @@ import type { Scavio } from "../client.js";
 // and collection() take one of handle or url; language es only where the
 // storefront serves Spanish; search() page 1 to 18, or 1 to 6 under a sort.
 // Every call raises the request timeout to FASHIONNOVA_TIMEOUT. Failed
-// upstream calls are not charged; a not-found is charged.
+// fetches are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every fashionnova call: review pages take 20 to 60 s and are retried server-side. */
 export const FASHIONNOVA_TIMEOUT = 240_000;

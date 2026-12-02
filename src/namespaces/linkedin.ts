@@ -154,7 +154,7 @@ export class LinkedInNamespace {
   }
 
   /**
-   * Job search, 25 per page; advance with `next_cursor`. Upstream rotates its
+   * Job search, 25 per page; advance with `next_cursor`. The source site rotates its
    * result set, so pages overlap slightly - dedupe by job id.
    */
   async searchJobs(

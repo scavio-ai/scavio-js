@@ -31,10 +31,10 @@ import type { Scavio } from "../client.js";
 // province for ca (other storefronts take zip only); pickup is us only;
 // collections() type promotion takes url only, and category goes with
 // best_sellers only; prices() takes sku only (it asks every storefront). Every
-// call raises the request timeout to VEVOR_TIMEOUT. Failed upstream calls and
+// call raises the request timeout to VEVOR_TIMEOUT. Failed calls and
 // refused inputs are not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every vevor call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every vevor call: calls can queue behind the server's concurrency limit. */
 export const VEVOR_TIMEOUT = 240_000;
 
 /** A VEVOR storefront's two-letter code (eu is eur.vevor.com). */

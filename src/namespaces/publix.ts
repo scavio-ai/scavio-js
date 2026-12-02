@@ -11,7 +11,7 @@ import type { Scavio } from "../client.js";
 // the cross-field rules: category() takes category_url or category_id;
 // stores() takes zip, city with state, or store_id. Every call raises the
 // request timeout to PUBLIX_TIMEOUT when the client's is shorter. Failed
-// upstream calls are not charged; an unknown item code or store id is a
+// fetches are not charged; an unknown item code or store id is a
 // charged 404.
 
 /** Minimum request timeout (ms) for every publix call. */

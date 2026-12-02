@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // store; store_used names the store the page used, and without store_id Meijer picks a store by
 // location. The server enforces the value rules and the one-of rule (product and reviews take
 // meijer_id or upc, not both). Every call raises the request timeout to MEIJER_TIMEOUT and never
-// lowers a longer client timeout. Failed upstream calls and refused inputs are not charged; a
+// lowers a longer client timeout. Failed calls and refused inputs are not charged; a
 // not-found is charged.
 
 /** Minimum request timeout (ms) for every meijer call. */

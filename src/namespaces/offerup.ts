@@ -26,10 +26,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the value rules: radius and max_mileage take OfferUp's
 // steps only, year_min <= year_max, min_price <= max_price; listing() takes
 // listing_id or url. Every call raises the request timeout to
-// OFFERUP_TIMEOUT. Failed upstream calls and refused inputs are not charged;
+// OFFERUP_TIMEOUT. Failed calls and refused inputs are not charged;
 // a not-found (an unknown listing, category or seller) is charged.
 
-/** Minimum request timeout (ms) for every offerup call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every offerup call: calls can queue behind the server's concurrency limit. */
 export const OFFERUP_TIMEOUT = 240_000;
 
 /** best_match (search default), newest (category default), distance, price_low, price_high; vehicles also newest_year and lowest_mileage. */

@@ -30,9 +30,9 @@ import type { Scavio } from "../client.js";
 // url (not both); storeStock() store or stores (not both), nearby with one
 // store only; lists take at most 6 filters in all (brand, offer and filters).
 // Every call raises the request timeout to ACEHARDWARE_TIMEOUT. Failed
-// upstream calls and refused inputs are not charged; a not-found is charged.
+// fetches and refused inputs are not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every acehardware call: nearby stock and stores with details chain up to 27 lookups and calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every acehardware call: nearby stock and stores with details chain up to 27 lookups and calls can queue behind the server's concurrency limit. */
 export const ACEHARDWARE_TIMEOUT = 240_000;
 
 /** An Ace store number: 5 digits, as a string to keep leading zeros (e.g. "18250", "03085"). */

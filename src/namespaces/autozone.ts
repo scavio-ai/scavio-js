@@ -31,10 +31,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product(), reviews() and
 // storeStock() take one of id or url; store() one of slug or url; filters
 // take one facet. Every call raises the request timeout to AUTOZONE_TIMEOUT.
-// Failed upstream calls and refused inputs are not charged; a not-found is
+// Failed calls and refused inputs are not charged; a not-found is
 // charged.
 
-/** Minimum request timeout (ms) for every autozone call: br pages are slow and calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every autozone call: br pages are slow and calls can queue behind the server's concurrency limit. */
 export const AUTOZONE_TIMEOUT = 240_000;
 
 /** us (autozone.com, default), br (autozone.com.br) or mx (autozone.com.mx). */

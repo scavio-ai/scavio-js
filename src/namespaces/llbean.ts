@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // mirrors the API's own request schema; an input the API only accepts to refuse (a 400 that says
 // 'not offered') is left out. The server enforces the value rules and the one-of rules (send one of
 // an id or a link). Every call raises the request timeout to LLBEAN_TIMEOUT and never lowers a
-// longer client timeout. Failed upstream calls and refused inputs are not charged; a not-found is
+// longer client timeout. Failed calls and refused inputs are not charged; a not-found is
 // charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every llbean call. */
@@ -103,7 +103,7 @@ export interface LlbeanStoreStockOptions {
    */
   item_id: string | number;
   /**
-   * Optional, the item's product: labels each SKU with its color, size and price (one more upstream
+   * Optional, the item's product: labels each SKU with its color, size and price (one more
    * call, same 1 credit).
    */
   product_id?: string | number;
@@ -246,7 +246,7 @@ export class LlbeanNamespace {
    * fetches the public L.L.Bean page on request; L.L.Bean has no public API. US storefront
    * (www.llbean.com, USD). categories [{category_id, name, slug, url, children}] (11 departments,
    * about 570 nodes), or one department with category_id. 1 credit. A not-found is charged; failed
-   * upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout of at least 90
+   * fetches and refused inputs are not. Usually 2-15 s; set a client timeout of at least 90
    * s. Costs 1 credit.
    */
   async categories(options: LlbeanCategoriesOptions = {}): Promise<Record<string, unknown>> {
@@ -293,7 +293,7 @@ export class LlbeanNamespace {
    * L.L.Bean's own summary of the reviews of one product of L.L.Bean (llbean.com, the US outdoor
    * apparel and gear retailer). Scavio fetches the public L.L.Bean page on request; L.L.Bean has no
    * public API. US storefront (www.llbean.com, USD). summary, disclaimer and created_at as given. A
-   * product without one is a charged 404. 1 credit. A not-found is charged; failed upstream calls
+   * product without one is a charged 404. 1 credit. A not-found is charged; failed calls
    * and refused inputs are not. Usually 2-15 s; set a client timeout of at least 90 s. Costs 1
    * credit.
    */

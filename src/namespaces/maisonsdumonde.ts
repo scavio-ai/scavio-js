@@ -21,7 +21,7 @@ import type { Scavio } from "../client.js";
 // serves; product() takes id or url; category() takes category or
 // category_url; store() takes store_id or url; seller() takes seller_id or url.
 // Every call raises the request timeout to MAISONSDUMONDE_TIMEOUT. Failed
-// upstream calls are not charged; a not-found is charged.
+// fetches are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every maisonsdumonde call. */
 export const MAISONSDUMONDE_TIMEOUT = 120_000;

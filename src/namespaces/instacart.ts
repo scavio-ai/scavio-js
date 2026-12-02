@@ -29,10 +29,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: zip must match country; language
 // fr needs country ca; product() needs retailer unless the product link names
 // the store. Every call raises the request timeout to INSTACART_TIMEOUT.
-// Failed upstream calls and refused inputs are not charged; a not-found is
+// Failed calls and refused inputs are not charged; a not-found is
 // charged.
 
-/** Minimum request timeout (ms) for every instacart call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every instacart call: calls can queue behind the server's concurrency limit. */
 export const INSTACART_TIMEOUT = 240_000;
 
 /** us (instacart.com, USD, default) or ca (instacart.ca, CAD). */

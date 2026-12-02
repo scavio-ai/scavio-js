@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // comparison_price). Veepee's flash sales and keyword search are reserved for signed-in members and
 // are not covered. The server enforces the value rules and the one-of rule (product takes item_id
 // with category, or url). Every call raises the request timeout to VEEPEE_TIMEOUT and never lowers
-// a longer client timeout. Failed upstream calls and refused inputs are not charged; a not-found is
+// a longer client timeout. Failed calls and refused inputs are not charged; a not-found is
 // charged.
 
 /** Minimum request timeout (ms) for every veepee call (usually 1-10 s). */

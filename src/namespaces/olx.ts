@@ -12,7 +12,7 @@ import type { Scavio } from "../client.js";
 // these. Titles, params and labels come back in the site's language (Polish
 // on pl, Russian by default on kz and uz). A call can take up to about a
 // minute, so every call raises the request timeout to OLX_TIMEOUT when the
-// client's is shorter. Failed upstream calls are not charged; a not-found is
+// client's is shorter. Failed calls are not charged; a not-found is
 // a charged 404, and an ended ad answers the same 404 as a missing one.
 
 /** Minimum request timeout (ms) for every olx call. */

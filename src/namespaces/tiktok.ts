@@ -147,7 +147,7 @@ export interface TikTokMusicVideosOptions {
   music_id: string;
   /** Pagination cursor (default '0'). */
   cursor?: string;
-  /** Videos per page (1-30). Ignored upstream; pages hold about 14. */
+  /** Videos per page (1-30). Ignored by the source site; pages hold about 14. */
   count?: number;
   [key: string]: unknown;
 }
@@ -330,7 +330,7 @@ export class TikTokNamespace {
 
   /**
    * Videos that use a TikTok sound, about 14 per page (`count` is ignored
-   * upstream). Costs 1 credit.
+   * on the source site). Costs 1 credit.
    * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
    * numbers, so use the string forms (`id_str`, `sec_uid`).
    */

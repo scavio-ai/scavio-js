@@ -47,7 +47,7 @@ export interface YelpSearchOptions {
    * Raw Yelp filter aliases (RestaurantsDelivery, GoodForKids,
    * WheelchairAccessible), max 20. Deliberate PASSTHROUGH, not an enum -
    * Yelp's vocabulary runs ~117 values per vertical, and an alias it does not
-   * know is ignored upstream so results come back unfiltered.
+   * know is ignored by the source site so results come back unfiltered.
    */
   attributes?: string[];
   /**

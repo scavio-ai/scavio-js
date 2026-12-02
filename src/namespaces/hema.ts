@@ -29,10 +29,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product() takes one of sku or
 // url; stores() and storeStock() take query or lat + lng, not both (neither =
 // the whole country); language only for be. Every call raises the request
-// timeout to HEMA_TIMEOUT. Failed upstream calls and refused inputs are not
+// timeout to HEMA_TIMEOUT. Failed calls and refused inputs are not
 // charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every hema call: reviews take 15 to 70 s and calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every hema call: reviews take 15 to 70 s and calls can queue behind the server's concurrency limit. */
 export const HEMA_TIMEOUT = 240_000;
 
 /** The HEMA webshop (default "nl"): nl, be (language nl or fr), fr or de. */

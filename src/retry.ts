@@ -3,7 +3,7 @@
  * Mirrors the Python SDK's RetryConfig.
  */
 
-/** Statuses that are safe to retry: rate limiting plus transient upstream errors. */
+/** Statuses that are safe to retry: rate limiting plus transient source-site errors. */
 export const DEFAULT_RETRY_STATUSES: ReadonlySet<number> = new Set([
   429, 500, 502, 503, 504,
 ]);

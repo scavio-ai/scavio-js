@@ -16,7 +16,7 @@ import type { Scavio } from "../client.js";
 // item_no or url; category() takes category_id or url; es_islands needs
 // island. product() and reviews() raise the request timeout to
 // IKEA_PRODUCT_TIMEOUT (a product page can take up to about 100 s), the rest to
-// IKEA_TIMEOUT. Failed upstream calls are not charged; an unknown article
+// IKEA_TIMEOUT. Failed calls are not charged; an unknown article
 // number, category or store id is a charged 404.
 
 /** Minimum request timeout (ms) for every ikea call except product() and reviews(). */

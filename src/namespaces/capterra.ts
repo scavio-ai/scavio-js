@@ -9,7 +9,7 @@ import type { Scavio } from "../client.js";
 // `slug` behaves differently on the two product-keyed endpoints: it is
 // COSMETIC on product() (/p/186596/Zzzjunk/ returns Notion's profile
 // byte-for-byte) but LOAD-BEARING on reviews(), where it is case-sensitive
-// upstream and a wrong one silently serves PAGE ONE under a billed 200. Pass
+// on the source site and a wrong one silently serves PAGE ONE under a billed 200. Pass
 // back the `slug` or `reviews_url` you got from search() or product().
 //
 // `product_id` must be a STRING everywhere - a JSON number is rejected.
@@ -51,7 +51,7 @@ export interface CapterraReviewsOptions {
   product_id?: string;
   /**
    * Product slug. LOAD-BEARING here, unlike on product(): it is case-sensitive
-   * upstream and a wrong one silently serves PAGE ONE under a billed 200.
+   * on the source site and a wrong one silently serves PAGE ONE under a billed 200.
    * Pass back the slug from search() or product().
    */
   slug?: string;
@@ -128,7 +128,7 @@ export class CapterraNamespace {
    * use this to page past it.
    *
    * Pass `product_id` or `url`. `slug` is load-bearing here and case-sensitive
-   * upstream - a wrong one silently serves page one.
+   * on the source site - a wrong one silently serves page one.
    *
    * Costs 2 credits.
    */

@@ -29,10 +29,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: language fr needs country ca; zip
 // is a US ZIP for us and a Canadian postal code for ca; product() takes sku or
 // url; deals() needs q or category; pickup needs store. Every call raises the
-// request timeout to MICHAELS_TIMEOUT. Failed upstream calls and refused inputs
+// request timeout to MICHAELS_TIMEOUT. Failed calls and refused inputs
 // are not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every michaels call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every michaels call: calls can queue behind the server's concurrency limit. */
 export const MICHAELS_TIMEOUT = 240_000;
 
 /** us (default: www.michaels.com, USD) or ca (canada.michaels.com, CAD). */

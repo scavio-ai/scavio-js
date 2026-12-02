@@ -9,7 +9,7 @@ import type { Scavio } from "../client.js";
 // signed-in retailers only). The server enforces the value rules and the one-of rules (product
 // takes url or brand + product; brand takes brand or url). Listings typically take 20-45 s and
 // raise the request timeout to ANKORSTORE_LISTING_TIMEOUT, the other calls to ANKORSTORE_TIMEOUT;
-// neither lowers a longer client timeout. Failed upstream calls and refused inputs are not
+// neither lowers a longer client timeout. Failed calls and refused inputs are not
 // charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for product, brand and categories. */

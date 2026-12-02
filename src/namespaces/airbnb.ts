@@ -129,7 +129,7 @@ export interface AirbnbReviewsOptions {
   /** ISO 4217 currency (default "USD"). */
   currency?: string;
   /**
-   * Reviews per response, 1-50 (default 30). Send it explicitly - upstream
+   * Reviews per response, 1-50 (default 30). Send it explicitly - the site
    * falls back to a fixed 7 rows when no limit is given.
    */
   limit?: number;
@@ -192,7 +192,7 @@ export class AirbnbNamespace {
    * photo and location.
    *
    * Paged with `limit` (1-50, default 30) + `offset`. Send `limit`
-   * explicitly - upstream returns a fixed 7 rows when none is given.
+   * explicitly - the source site returns a fixed 7 rows when none is given.
    *
    * `count` is the listing's TOTAL review count; `returned` is how many rows
    * this page holds. The rating breakdown is NOT here - it lives on

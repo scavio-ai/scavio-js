@@ -16,7 +16,7 @@ import type { Scavio } from "../client.js";
 // (arrivaldate) is deliberately absent: it works on category pages and is
 // rejected on keyword search. `top_sellers` is US only (400 for "ca").
 //
-// Unknown item ids and out-of-range pages come back upstream as billed 200
+// Unknown item ids and out-of-range pages come back from the site as billed 200
 // shells; the API restates them as 404.
 
 /** "us" (default, homedepot.com) or "ca" (Home Depot Canada, homedepot.ca, CAD). */

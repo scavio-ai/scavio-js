@@ -37,10 +37,10 @@ import type { Scavio } from "../client.js";
 // or slug; deals() takes category with type sale or clearance only. Every call
 // raises the request timeout to DOLLARTREE_TIMEOUT, and storeStock(), stores()
 // and reviews() (slow: usually 10-35 s, up to about 2.5 minutes) to
-// DOLLARTREE_SLOW_TIMEOUT. Failed upstream calls and refused inputs are not
+// DOLLARTREE_SLOW_TIMEOUT. Failed calls and refused inputs are not
 // charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every dollartree call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every dollartree call: calls can queue behind the server's concurrency limit. */
 export const DOLLARTREE_TIMEOUT = 240_000;
 /** Minimum request timeout (ms) for storeStock(), stores() and reviews(), the slow pages (up to about 2.5 minutes). */
 export const DOLLARTREE_SLOW_TIMEOUT = 300_000;

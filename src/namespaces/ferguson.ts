@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // the backend routes: every option and its doc mirrors the API's own request schema. The server
 // enforces the value rules and the one-of rule (product takes item or url). Every call raises the
 // request timeout to FERGUSON_TIMEOUT (product to FERGUSON_PRODUCT_TIMEOUT) and never lowers a longer
-// client timeout. Failed upstream calls and refused inputs are not charged; a not-found is charged
+// client timeout. Failed calls and refused inputs are not charged; a not-found is charged
 // (2 credits; credits_used is what was charged).
 
 /** Minimum request timeout (ms) for ferguson.search() and ferguson.category(). */

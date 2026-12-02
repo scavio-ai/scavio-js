@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // own request schema; an input the API only accepts to refuse (a 400 that says 'not offered') is
 // left out. The server enforces the value rules and the one-of rules (send one of an id or a link).
 // Every call raises the request timeout to BELK_TIMEOUT and never lowers a longer client timeout.
-// Failed upstream calls and refused inputs are not charged; a not-found is charged (credits_used is
+// Failed calls and refused inputs are not charged; a not-found is charged (credits_used is
 // what was charged).
 
 /** Minimum request timeout (ms) for every belk call. */
@@ -290,7 +290,7 @@ export class BelkNamespace {
    * One Belk store by id: store_id, name, address, phone, latitude, longitude, this_week_hours
    * [{day, hours, differs_from_regular}], pickup_location (where in the store orders are picked up)
    * and events. An unknown store is a charged 404. 2 credits. A not-found is charged; failed
-   * upstream calls and refused inputs are not. Usually 2-15 s; set a client timeout of at least 90
+   * fetches and refused inputs are not. Usually 2-15 s; set a client timeout of at least 90
    * s. Costs 2 credits.
    */
   async store(options: BelkStoreOptions): Promise<Record<string, unknown>> {

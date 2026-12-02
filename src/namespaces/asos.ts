@@ -34,7 +34,7 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: product() takes one of
 // product_id, group_id or url; currency must be one ASOS offers the country;
 // facet values come from an earlier answer. Every call raises the request
-// timeout to ASOS_TIMEOUT. Failed upstream calls are not charged; a not-found
+// timeout to ASOS_TIMEOUT. Failed calls are not charged; a not-found
 // is charged.
 
 /** Minimum request timeout (ms) for every asos call. */

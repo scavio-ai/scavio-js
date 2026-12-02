@@ -5,7 +5,7 @@ import type { Scavio } from "../client.js";
 // `radius` and `max_age_days` are CLOSED sets. Indeed IGNORES any other value
 // and answers the unfiltered set, so a request for a 7-mile radius is billed
 // as a search covering fifty. The unions here are the whole accepted
-// vocabulary: radius 0/5/10/15/25/35/50/100 (upstream default 50) and
+// vocabulary: radius 0/5/10/15/25/35/50/100 (the site's default 50) and
 // max_age_days 1/3/7/14.
 //
 // `min_salary` filters on INDEED'S OWN ESTIMATE for the role, not a posted
@@ -31,7 +31,7 @@ export interface IndeedSearchOptions {
   /** Result page, 1-indexed. 10 postings per page. */
   page?: number;
   /**
-   * Search radius in miles. A CLOSED set (upstream default 50) - Indeed
+   * Search radius in miles. A CLOSED set (the site's default 50) - Indeed
    * ignores anything else and bills a wider search than you asked for.
    */
   radius?: 0 | 5 | 10 | 15 | 25 | 35 | 50 | 100;

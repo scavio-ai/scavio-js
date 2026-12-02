@@ -25,7 +25,7 @@ import type { Scavio } from "../client.js";
 // serves; product(), reviews(), questions(), coupons() and delivery() take
 // content_id or url; category() takes category_id or url; brand() brand_id or
 // url; seller() seller_id or url; district_id needs city_id. Every call raises
-// the request timeout to TRENDYOL_TIMEOUT. Failed upstream calls are not
+// the request timeout to TRENDYOL_TIMEOUT. Failed calls are not
 // charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every trendyol call. */

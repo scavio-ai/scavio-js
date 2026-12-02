@@ -6,7 +6,7 @@ import type { Scavio } from "../client.js";
 // request schema. The server enforces the value rules and the one-of rules (search takes query,
 // category or both; product takes mouser_part_number or url; manufacturer takes manufacturer or
 // url). Every call raises the request timeout to MOUSER_TIMEOUT and never lowers a longer client
-// timeout. Failed upstream calls and refused inputs are not charged; a not-found is charged
+// timeout. Failed calls and refused inputs are not charged; a not-found is charged
 // (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every mouser call. */

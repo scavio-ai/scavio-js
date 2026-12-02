@@ -30,7 +30,7 @@ import type { Scavio } from "../client.js";
 //
 // The server enforces the cross-field rules: product() takes one of
 // listing_id or url; category needs department, subcategory needs category.
-// Every call raises the request timeout to POSHMARK_TIMEOUT. Failed upstream
+// Every call raises the request timeout to POSHMARK_TIMEOUT. Failed
 // calls are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every poshmark call: listing pages can take up to about a minute and are retried server-side. */

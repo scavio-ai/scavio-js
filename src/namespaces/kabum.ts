@@ -6,7 +6,7 @@ import type { Scavio } from "../client.js";
 // its doc mirrors the API's own request schema; an input the API only accepts to refuse (a 400 that
 // says 'not offered') is left out. The server enforces the value rules and the one-of rules (send
 // one of an id or a link). Every call raises the request timeout to KABUM_TIMEOUT and never lowers
-// a longer client timeout. Failed upstream calls and refused inputs are not charged; a not-found is
+// a longer client timeout. Failed calls and refused inputs are not charged; a not-found is
 // charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every kabum call. */
@@ -166,7 +166,7 @@ export class KabumNamespace {
    * of Magalu). Scavio fetches the public KaBuM! page on request; KaBuM! has no public product API.
    * departments [{slug, path, url}] (about 30), or with department its category tree categories
    * [{slug, path, url, children}]. Paths go to the category endpoint. An unknown department is a
-   * charged 404. 1 credit. A not-found is charged; failed upstream calls and refused inputs are
+   * charged 404. 1 credit. A not-found is charged; failed calls and refused inputs are
    * not. Usually 2-15 s; set a client timeout of at least 90 s. Costs 1 credit.
    */
   async categories(options: KabumCategoriesOptions = {}): Promise<Record<string, unknown>> {

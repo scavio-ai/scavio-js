@@ -61,7 +61,7 @@ export interface GoogleAdsSearchOptions {
   /** Ad topic (default "all"). */
   topic?: "all" | "political";
   /**
-   * Rows per page (1-100, default 40). 100 is a HARD UPSTREAM CEILING, not our
+   * Rows per page (1-100, default 40). 100 is a HARD CEILING ON THE SOURCE SITE, not our
    * policy: Google answers a larger request with ZERO rows rather than an
    * error.
    */

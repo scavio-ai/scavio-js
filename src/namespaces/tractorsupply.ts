@@ -29,10 +29,10 @@ import type { Scavio } from "../client.js";
 // storePrices() and storeStock() take stores, store or zip (stores and zip not
 // both), limit only with zip; lists take at most 6 filters in all (brand,
 // on_sale, new, pickup, rating and filters). Every call raises the request
-// timeout to TRACTORSUPPLY_TIMEOUT. Failed upstream calls and refused inputs
+// timeout to TRACTORSUPPLY_TIMEOUT. Failed calls and refused inputs
 // are not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every tractorsupply call: storePrices() chains up to 51 lookups and calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every tractorsupply call: storePrices() chains up to 51 lookups and calls can queue behind the server's concurrency limit. */
 export const TRACTORSUPPLY_TIMEOUT = 240_000;
 
 /** A Tractor Supply store number (e.g. "1933" Glendive MT; stores() lists them). */

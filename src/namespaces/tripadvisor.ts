@@ -17,7 +17,7 @@ import type { Scavio } from "../client.js";
 // boundary - de-duplicate on review_id when concatenating.
 //
 // Search renders 30 locations per page and a page beyond the last is a 404,
-// not an empty result. An unknown location id is answered upstream with a 200
+// not an empty result. An unknown location id is answered by the source site with a 200
 // city listing (billed) that the transport restates as a 404.
 
 export interface TripadvisorLocationsOptions {
@@ -151,7 +151,7 @@ export class TripadvisorNamespace {
    * requires a geo when a bare d-id is sent.
    *
    * Page 1 of the reviews is already here - call reviews() only to page PAST
-   * it. An unknown location id is a 404 (upstream answers a billed city
+   * it. An unknown location id is a 404 (the source site answers a billed city
    * listing that the transport restates).
    *
    * Costs 2 credits.

@@ -13,7 +13,7 @@ export type RedditFeedSort =
 
 /**
  * Search takes only `query` and `cursor`. There is no result-type or sort
- * filter upstream: anything else is dropped server-side.
+ * filter on the source site: anything else is dropped server-side.
  */
 export interface RedditSearchOptions {
   /** Search query (1-500 characters). */

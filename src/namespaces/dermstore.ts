@@ -23,10 +23,10 @@ import type { Scavio } from "../client.js";
 // The server enforces the cross-field rules: list() takes path or url,
 // product() takes sku or url; page x page_size stays within 10,000
 // positions. Every call raises the request timeout to DERMSTORE_TIMEOUT.
-// Failed upstream calls and refused inputs are not charged; a not-found (an
+// Failed calls and refused inputs are not charged; a not-found (an
 // unknown SKU or list path) is charged.
 
-/** Minimum request timeout (ms) for every dermstore call: calls can queue behind the server's upstream limit. */
+/** Minimum request timeout (ms) for every dermstore call: calls can queue behind the server's concurrency limit. */
 export const DERMSTORE_TIMEOUT = 240_000;
 
 /** The market: us (USD, default) or ca (Dermstore's own CAD prices). */

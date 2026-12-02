@@ -7,7 +7,7 @@ import type { Scavio } from "../client.js";
 // mirrors the API's own request schema; an input the API only accepts to refuse (a 400 that says
 // 'not offered') is left out. The server enforces the value rules and the one-of rules (send one of
 // an id or a link). Every call raises the request timeout to UHAUL_TIMEOUT and never lowers a
-// longer client timeout. Failed upstream calls and refused inputs are not charged; a not-found is
+// longer client timeout. Failed calls and refused inputs are not charged; a not-found is
 // charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every uhaul call. */
@@ -222,7 +222,7 @@ export class UhaulNamespace {
    * free_in_store_pickup, next_day_delivery]; a product returns country, currency, kind,
    * product_id, name, url, category, description, brand, image, sku, price, as_low_as_price, bundle
    * {quantity, price, unit_price, text}, availability, rating, review_count, dimensions, sizes,
-   * notes. An unknown category or product is a charged 404. 1 credit. Failed upstream calls and
+   * notes. An unknown category or product is a charged 404. 1 credit. Failed calls and
    * refused inputs are not charged; a not-found is charged. Costs 1 credit.
    */
   async supplies(options: UhaulSuppliesOptions): Promise<Record<string, unknown>> {

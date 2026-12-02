@@ -24,7 +24,7 @@ import type { Scavio } from "../client.js";
 // absent.
 //
 // The transport's `attribute` param is deliberately not exposed:
-// softwareDeveloper is valid upstream but has no effect, and plain search
+// softwareDeveloper is valid on the site but has no effect, and plain search
 // already matches the developer field.
 
 export interface AppStoreSearchOptions {

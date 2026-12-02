@@ -6,7 +6,7 @@ import type { Scavio } from "../client.js";
 // mirrors the API's own request schema; an input the API only accepts to refuse (a 400 that says
 // 'not offered') is left out. The server enforces the value rules and the one-of rules (send one of
 // an id or a link). Every call raises the request timeout to CARMAX_TIMEOUT and never lowers a
-// longer client timeout. Failed upstream calls and refused inputs are not charged; a not-found is
+// longer client timeout. Failed calls and refused inputs are not charged; a not-found is
 // charged (credits_used is what was charged).
 
 /** Minimum request timeout (ms) for every carmax call. */
@@ -260,7 +260,7 @@ export class CarmaxNamespace {
    * todays_hours_label, alert, fee_disclaimer (CarMax's price and fee terms for that store's
    * state). An unknown id is a charged 404. CarMax (carmax.com, the largest US used-car retailer,
    * with 263 stores in 42 states and no-haggle prices). Scavio fetches the public CarMax page on
-   * request. 1 credit. Failed upstream calls and refused inputs are not charged; a not-found is
+   * request. 1 credit. Failed calls and refused inputs are not charged; a not-found is
    * charged. Costs 1 credit.
    */
   async store(options: CarmaxStoreOptions): Promise<Record<string, unknown>> {
@@ -296,7 +296,7 @@ export class CarmaxNamespace {
   /**
    * Every make CarMax lists: count, makes [{name, slug}]. CarMax (carmax.com, the largest US
    * used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio fetches the
-   * public CarMax page on request. 1 credit. Failed upstream calls and refused inputs are not
+   * public CarMax page on request. 1 credit. Failed calls and refused inputs are not
    * charged; a not-found is charged. Costs 1 credit.
    */
   async makes(options: CarmaxMakesOptions = {}): Promise<Record<string, unknown>> {
@@ -307,7 +307,7 @@ export class CarmaxNamespace {
    * One make's models on CarMax: make, make_slug, count, models [{name, slug (the model input of
    * search and car-value)}]. An unknown make is a charged 404. CarMax (carmax.com, the largest US
    * used-car retailer, with 263 stores in 42 states and no-haggle prices). Scavio fetches the
-   * public CarMax page on request. 1 credit. Failed upstream calls and refused inputs are not
+   * public CarMax page on request. 1 credit. Failed calls and refused inputs are not
    * charged; a not-found is charged. Costs 1 credit.
    */
   async models(options: CarmaxModelsOptions): Promise<Record<string, unknown>> {

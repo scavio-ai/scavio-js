@@ -893,7 +893,7 @@ unknown style id, sku id, category or brand is a 404. Every call raises the
 request timeout to `NORDSTROM_TIMEOUT` (120s), except `reviews`, which takes
 20-60s (up to about 100s at 200 reviews) and raises it to
 `NORDSTROM_REVIEWS_TIMEOUT` (150s). Neither ever lowers a longer client timeout.
-If the upstream page still fails after the API's own retries, the call is an
+If the source page still fails after the API's own retries, the call is an
 unbilled 502. For nordstromrack.com use `client.nordstromRack` (next section).
 
 ### [Nordstrom Rack](https://scavio.dev/docs/nordstromrack-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
