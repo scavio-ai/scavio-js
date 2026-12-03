@@ -304,6 +304,13 @@ await client.google.search({
   web_only: true,
 });
 
+// Real result URLs (new in 0.119.0): Google serves most organic links as
+// google.com/goto redirects. resolve_goto swaps them for the real page URLs (the
+// redirect moves to goto_link). It waits about 2 minutes, so the SDK raises this
+// request's timeout to 300s; 1 credit per link resolved, on top of the search.
+const exact = await client.google.search({ query: "python asyncio tutorial", resolve_goto: true });
+console.log(exact.goto_resolution); // { resolved: 6, unresolved: 0 }
+
 // Other Google surfaces
 await client.google.aiMode({ query: "how does rag work" });
 await client.google.mapsSearch({ query: "coffee near me" });

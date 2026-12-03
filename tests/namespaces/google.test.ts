@@ -22,6 +22,25 @@ describe("GoogleNamespace (v2)", () => {
     return calls[calls.length - 1]![0] as string;
   }
 
+  it("search with resolve_goto sends it and raises the timeout to 300 s only for that call", async () => {
+    const spy = vi.spyOn(globalThis, "setTimeout");
+    const delays = () => spy.mock.calls.map((c) => c[1]);
+
+    await client.google.search({ query: "python asyncio tutorial", resolve_goto: true });
+    const body = JSON.parse(vi.mocked(fetch).mock.calls.at(-1)![1]!.body as string);
+    expect(body.resolve_goto).toBe(true);
+    expect(delays()).toContain(300_000);
+
+    spy.mockClear();
+    await client.google.search({ query: "python asyncio tutorial" });
+    expect(delays()).not.toContain(300_000);
+
+    spy.mockClear();
+    await new Scavio({ apiKey: "sk_test", timeout: 400_000 }).google.search({ query: "x", resolve_goto: true });
+    expect(delays()).toContain(400_000);
+    expect(delays()).not.toContain(300_000);
+  });
+
   it("search posts to /api/v2/google with a passthrough body", async () => {
     await client.google.search({ query: "cold brew", gl: "us" });
     expect(fetch).toHaveBeenLastCalledWith(

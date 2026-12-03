@@ -54,8 +54,18 @@ export interface GoogleSearchOptions {
    * with no local pack, ads, related questions, knowledge graph or AI Overview.
    */
   web_only?: boolean;
+  /**
+   * Replace each organic google.com/goto redirect with the real page URL (the
+   * redirect moves to goto_link). The request waits for Google to release the
+   * redirects, about 2 minutes and at most about 4, so its timeout is raised to
+   * 300s. 1 credit per link resolved, on top of the search.
+   */
+  resolve_goto?: boolean;
   [key: string]: unknown;
 }
+
+/** search() with resolve_goto waits for Google's redirects: up to about 4 minutes. */
+const RESOLVE_GOTO_TIMEOUT = 300_000;
 
 export interface GoogleAiModeOptions {
   /** Question or prompt (1-500 characters). */
@@ -479,7 +489,8 @@ export class GoogleNamespace {
 
   /** Google SERP search (includes the AI Overview when Google returns one). */
   async search(options: GoogleSearchOptions): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/google", options);
+    const minTimeout = options.resolve_goto ? RESOLVE_GOTO_TIMEOUT : undefined;
+    return this.client._post("/api/v2/google", options, undefined, minTimeout);
   }
 
   /**
