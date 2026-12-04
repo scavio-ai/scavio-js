@@ -7973,6 +7973,7 @@ await client.booking.search({
   checkout: "2026-09-13",   // send both or neither
   adults: 2,
   currency: "USD",
+  market: "fr",             // visitor country, default "us"
 });
 await client.booking.hotel({ hotel: "the-independente" });
 await client.booking.reviews({ hotel: "the-independente" });
@@ -7982,7 +7983,10 @@ await client.booking.reviews({ hotel: "the-independente" });
 ignores a lone check-in and prices its own date range. `hotel` and `reviews`
 take dates for the same reason: Booking prices a stay, and the response echoes
 whichever dates were used. `currency` defaults to USD; without it Booking picks
-a currency itself and two identical requests can disagree. A search with neither
+a currency itself and two identical requests can disagree. `market` (all three
+endpoints) is the visitor country Booking prices for, a two-letter code, default
+`us`: Booking can show different rates, and shows taxes differently, by visitor
+country. 44 countries are supported; others are a 400. A search with neither
 `destination` nor `dest_id` returns Booking's homepage and still costs a credit.
 
 ### Airbnb

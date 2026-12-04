@@ -107,6 +107,18 @@ export interface BookingSearchOptions {
    * currency Booking picks a currency itself.
    */
   currency?: string;
+  /**
+   * Visitor country Booking prices for, two-letter code, case-insensitive
+   * (default "us"). Booking can show different rates, and shows taxes
+   * differently, by visitor country: "fr" returns what a visitor in France
+   * sees. The us default lists VAT and city tax separately in
+   * `excluded_charges`; `price_with_charges` is all-in either way. Supported:
+   * ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr,
+   * hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg,
+   * si, sk, th, tr, us, za; others are a 400. Search and hotel responses echo
+   * it as `market`.
+   */
+  market?: string;
   [key: string]: unknown;
 }
 
@@ -134,6 +146,18 @@ export interface BookingHotelOptions {
   rooms?: number;
   /** ISO 4217 currency, 3 letters (default "USD"). */
   currency?: string;
+  /**
+   * Visitor country Booking prices for, two-letter code, case-insensitive
+   * (default "us"). Booking can show different rates, and shows taxes
+   * differently, by visitor country: "fr" returns what a visitor in France
+   * sees. The us default lists VAT and city tax separately in
+   * `excluded_charges`; `price_with_charges` is all-in either way. Supported:
+   * ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr,
+   * hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg,
+   * si, sk, th, tr, us, za; others are a 400. Search and hotel responses echo
+   * it as `market`.
+   */
+  market?: string;
   [key: string]: unknown;
 }
 
@@ -160,6 +184,18 @@ export interface BookingReviewsOptions {
   rooms?: number;
   /** ISO 4217 currency, 3 letters (default "USD"). */
   currency?: string;
+  /**
+   * Visitor country Booking prices for, two-letter code, case-insensitive
+   * (default "us"). Booking can show different rates, and shows taxes
+   * differently, by visitor country: "fr" returns what a visitor in France
+   * sees. The us default lists VAT and city tax separately in
+   * `excluded_charges`; `price_with_charges` is all-in either way. Supported:
+   * ar, at, au, be, br, ca, ch, cl, cr, cy, cz, de, dk, ee, es, fi, fr, gb, gr,
+   * hr, hu, id, ie, in, it, jp, lt, lv, mt, mx, nl, no, pl, pt, ro, rs, se, sg,
+   * si, sk, th, tr, us, za; others are a 400. Search and hotel responses echo
+   * it as `market`.
+   */
+  market?: string;
   [key: string]: unknown;
 }
 
