@@ -1812,6 +1812,24 @@ export type {
   CurtsySuggestionsOptions,
   CurtsyTrendingOptions,
 } from "./namespaces/curtsy.js";
+export { ReverbNamespace, REVERB_TIMEOUT } from "./namespaces/reverb.js";
+export type {
+  ReverbSearchOptions,
+  ReverbListingOptions,
+  ReverbProductOptions,
+  ReverbProductListingsOptions,
+  ReverbPriceGuideSearchOptions,
+  ReverbPriceGuideOptions,
+  ReverbPriceGuideTransactionsOptions,
+  ReverbPriceGuideHistoryOptions,
+  ReverbShopOptions,
+  ReverbShopListingsOptions,
+  ReverbSellerFeedbackOptions,
+  ReverbProductReviewsOptions,
+  ReverbSuggestionsOptions,
+  ReverbBrandsOptions,
+  ReverbCategoriesOptions,
+} from "./namespaces/reverb.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,

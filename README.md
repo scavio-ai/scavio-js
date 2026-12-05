@@ -12,7 +12,7 @@ Structured JSON in, structured JSON out. No per-site parsers to maintain.
 - **E-commerce** — Amazon, Walmart, Costco, Lowe's, Sam's Club, BJ's Wholesale Club (US, coupons and the club directory), Canadian Tire, SportChek and Mark's (Canada, prices with the was price and sale end date, units at the assigned store; Mark's also in French via L'Equipeur), RONA (Canada, store prices for up to 60 articles at one store with exact units, stores, stock near a store), Dollar General, Dollar Tree (US case prices next to unit prices, units at a store and its nearby stores), Discount Tire (US tire prices by store, tires that fit a vehicle, exact units at the stores near a ZIP), Vevor (tools and equipment prices on 13 storefronts in their own currencies, was price only during a deal, shipping by state), Sephora (US and Sephora Canada: CAD prices, sale prices, dated offers, stores), Ulta Beauty, Dermstore (US and Canada skincare prices, RRP and offer text per brand, offers with end times), Space NK (UK, Ireland, the Netherlands, Australia), Lookfantastic (10 country sites, 22 currencies), Cult Beauty, YesStyle (prices per shipping country), Notino (27 storefronts, 30-day lowest price), Douglas (15 storefronts, RRP and 30-day low), Boots (UK and Ireland, store availability), ALDI, Micro Center, Newegg (US, Canada and 9 Global storefronts, every seller's offer), Sweetwater (US, units on hand and serial-numbered instruments), Walgreens, CVS, Whole Foods, Kroger (with QFC, Fred Meyer and Jay C Food Stores), Publix, Meijer (Midwest grocery, store prices, aisles, weekly ad and mPerks coupons), AliExpress (search, category, product with SKU variants, translated reviews, sellers), METRO / Makro (cash-and-carry wholesale in 19 European markets, net and gross prices per store and pack, quantity tiers and promotions), Ankorstore (European wholesale marketplace, retail prices, margin bands and brand terms; no wholesale prices), Veepee marketplace (France, the 30-day low or comparison price, sellers and delivery terms), Alibaba.com (B2B wholesale, quantity price tiers, MOQ, lead times, sample prices and supplier profiles), 1688.com (China domestic wholesale in CNY, price breaks by quantity, SKU stock and offer reviews), Mercato (US independent grocers and specialty food shops, store prices by ZIP, deals and delivery windows), Coles (Australia, prices, stock units and aisles per store, half price and multibuy specials), Woolworths Australia (national online prices with promotion tags, specials, in stock at the nearest stores, reviews), Bunnings (Australia and New Zealand hardware, prices by the store's pricing region, exact units with aisle and bay), Tesco (UK and Ireland, Clubcard Prices with their dates, offers, stores), Sainsbury's (UK, Nectar Prices with their dates, multibuy offers, reviews, stores), Asda (UK, Rollback and multibuy offers, Asda Rewards values, fuel prices per filling station), Cdiscount (France, marketplace offers and sellers, strike prices with Cdiscount's label), OTTO (Germany, UVP as shown, campaign deals, reviews, marketplace sellers), MediaMarkt, Saturn and MediaWorld (10 countries, deals, brand pages, stores), Fnac (France, Belgium, Portugal, Spain, Switzerland, marketplace offers, reviews, store stock), Darty (France, strike prices with Darty's label, offers, long-term reviews, click and collect), Currys (UK and Ireland, was prices with their date window, reviews, stores), PcComponentes (Spain and 5 more storefronts, offers, stock units, the site's 30, 60 and 90-day lows as shown), Albert Heijn (the Netherlands and Belgium, Bonus offers this week and next, stores), Jumbo Supermarkten (the Netherlands, offers, stores), JB Hi-Fi (Australia and New Zealand, in stock and on display flags per store, deals, catalogues, reviews), El Corte Ingles (Spain and Portugal, PVPR as shown, in stock and pickup flags per store, reviews), Big W (Australia, prices by state, up to 150 codes a call, deal listings, store stock), IKEA (55 markets), Wayfair (US, Canada, UK, Ireland), Ashley Furniture (US, plus Canada, Mexico, the Philippines, Saudi Arabia and Turkey), Maisons du Monde (France, Belgium, Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal, Switzerland), Harbor Freight, AutoZone, O'Reilly Auto Parts (part-number cross-reference, store stock near a ZIP), RockAuto (parts by vehicle for every brand and tier, 15 display currencies), Ace Hardware (prices by store, units on hand, weekly ad), Tractor Supply (prices by store and price zone, store stock), Michaels (US and Canada, units at the stores near a ZIP), Nike (62 storefronts in 42 countries, sizes with GTIN, release calendar), Staples (US office supplies, price per unit and cost per page, units at the stores near a ZIP; Canada search and product), Instacart (US and Canada, prices by store at a ZIP), PC Express (Canada, the same product code priced at each Loblaw banner's default store: Real Canadian Superstore, No Frills, Loblaws, Maxi and 6 more; deal end dates, PC Optimum offers, pickup stores), PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy (US and Best Buy Canada: exact units per store, EHF by province), Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk (US, coupons and exact store units), Dick's Sporting Goods, Academy Sports + Outdoors (US, exact units per store), REI (US, store pickup status near a ZIP), L.L.Bean (US, Canada and 12 countries, exact store units), Foot Locker, Zappos and 6pm (exact warehouse units per size, width and color), Fanatics, Gap Inc. (Gap, Old Navy, Banana Republic, Athleta; US and Canada, store stock by size), Abercrombie & Fitch and Hollister (16 storefronts, exact store units), Bath & Body Works (US and Canada, offers and store pickup), Williams Sonoma, Pottery Barn, West Elm and the other Williams-Sonoma, Inc. brands (online stock ranges, delivery dates and store pickup), Bed Bath & Beyond (US, online stock and delivery dates), QVC and HSN (today's special, program guide and prices in 5 QVC markets), Argos (UK, store stock by postcode), Media Expert (Poland, Omnibus 30-day low and store stock), Action (19 storefronts in 16 countries, weekly deals), HEMA (the Netherlands, Belgium, France, Germany; store stock per store), Carrefour, Allegro, bol.com (the Netherlands and Belgium), Trendyol (Turkey plus 34 international storefronts), H&M (47 countries), Zara (102 storefronts), Uniqlo (41 markets), ASOS (235 countries), Fashion Nova (104 countries), SSENSE (designer fashion, 36 countries), Mercado Libre, KaBuM! (Brazil, card and Pix prices, offers with units left), Magazine Luiza (Brazil, Pix prices, coupons and deal end times), Casas Bahia with Extra and Ponto (Brazil, every seller's price), Buscape and Zoom (Brazil price comparison, store offers and daily price history), Drogasil and Droga Raia (Brazil pharmacy retail, store pickup), Leroy Merlin (Brazil regional prices and store units, plus Italy, Spain, Portugal, Poland, Romania and France), Natura (beauty prices and shades in Brazil, Argentina, Chile, Colombia, Mexico and Peru), O Boticario and Eudora (Brazil beauty, card and Pix prices, store pickup), Centauro (Brazil sporting goods, prices per size, freight and store pickup by CEP), Enjoei (Brazil second-hand fashion, shops, sold listings and buyer reviews), Atacadao (Brazil cash-and-carry, store prices with quantity tiers, stores and flyers), Carrefour Brasil (grocery prices by CEP and the marketplace, delivery and coupons), Terabyteshop (Brazil PC parts, card and Pix prices, coupons and the PC builder), Cobasi (Brazil pet supplies, prices per size, subscription prices, pickup and delivery by CEP), Netshoes (Brazil sporting goods, every seller's offer per size, online stock and shipping by CEP), Estante Virtual (Brazil used and new books, copies, ISBN lookup, sebos and shipping by CEP), C&A Brasil (Brazil fashion, prices per size, delivery quotes and pickup points by CEP), Lojas Renner (Brazil fashion, stock levels, store card installments and stores by CEP), Pichau (Brazil PC parts, card and Pix prices, deals with units left, benchmarks and coupons), Dafiti (Brazil fashion marketplace, units per size, delivery type and partner stores), Riachuelo (Brazil fashion, sold-out flags and units per size, campaign deals and reviews), Petz (Brazil pet store, subscription and Clubz member prices, stock units and stores), Global Industrial (US and Canada industrial equipment and MRO, pack and per-piece prices, quantity breaks, clearance), MSC Industrial Supply (US metalworking and MRO, prices per quantity, unit prices, clearance, distribution locations), Zoro (US industrial and business supply, unit and order-multiple prices, availability, review summaries), B-Stock (liquidation lots, current bids, retail value, manifest previews), McMaster-Carr (US industrial supply, pack and per-piece prices, specs), Sally Beauty and CosmoProf (US and Canada beauty supply, online units, exact store stock, reviews), Liquidation.com (US liquidation auctions, manifests, a seller's closed lots), Ferguson (US plumbing, HVAC and waterworks distributor, product prices, specs and documents), SupplyHouse.com (US plumbing, HVAC and electrical supply, unit and box prices, lead times per warehouse, reviews and Q&A), DigiKey (electronic components in the US, Canada and Germany, price breaks per packaging, stock, lead times), Mouser Electronics (electronic components in the US and UK, price tables, stock, on-order dates, factory lead times), RS Components (electronic and industrial components in the UK, Germany and Australia, unit and pack prices, stock per market with ship dates), eBay, Rakuten (cash back rates and coupons in the US, UK and Canada), Target, Home Depot (US and Home Depot Canada: prices and exact units per store), TikTok Shop
 - **Trading cards** — TCGplayer (Pokemon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana and 60+ more games)
 - **Video games** — Nintendo eShop (one game's price, sale price and sale end date in 46 countries, deals, releases and DLC)
-- **Second-hand marketplaces and classifieds** — Vinted (27 country sites, local currency and language), Mercari (US and Japan, sold prices), Depop (9 storefronts, shop sold prices), Poshmark (US and Canada, sold prices, closets), OfferUp (US local listings around a ZIP, asking prices by city, cars and trucks), thredUP (US store, estimated retail, sold listings), OLX (7 OLX Europe sites), Marktplaats with 2dehands and 2ememain (the Netherlands and Belgium, asking prices and asking-price ranges), GOAT (sneakers and apparel: size prices by shoe and box condition and recent sales as shown by GOAT, 14 display currencies), StockX (US market: lowest ask, highest bid and last sale per size as shown by StockX, asks per shipping speed, annual and 72-hour sales counts), Vestiaire Collective (pre-owned luxury fashion: listings priced for the buyer country in 12 currencies, sold listings and public seller profiles as shown by Vestiaire Collective), eBid (online auctions and fixed-price listings on 23 country sites: live and ended listings, bid times and amounts, member feedback and stores as shown by eBid), Bonanza (US fixed-price marketplace: listings, listings sold in the last year without sale dates, seller booths, feedback and coupons as shown by Bonanza, prices in USD with Bonanza's own display conversion), Discogs (music database and record marketplace: releases with the Statistics box as shown by Discogs, masters, artists, labels, marketplace offers in the seller's currency, sellers and feedback), Whatnot (live-shopping marketplace: listings in the seller's currency as shown by Whatnot, live and upcoming shows, categories, sellers and seller reviews; first page only), Grailed (menswear and womenswear resale marketplace: listings in USD with sold prices as shown by Grailed, a seller's rated sales, sellers, designers and categories), Curtsy (US women's clothing resale app: listings in USD with the price with Curtsy's buyer fee as shown by Curtsy, brands, categories, collections, closets and seller reviews; sellers by id only)
+- **Second-hand marketplaces and classifieds** — Vinted (27 country sites, local currency and language), Mercari (US and Japan, sold prices), Depop (9 storefronts, shop sold prices), Poshmark (US and Canada, sold prices, closets), OfferUp (US local listings around a ZIP, asking prices by city, cars and trucks), thredUP (US store, estimated retail, sold listings), OLX (7 OLX Europe sites), Marktplaats with 2dehands and 2ememain (the Netherlands and Belgium, asking prices and asking-price ranges), GOAT (sneakers and apparel: size prices by shoe and box condition and recent sales as shown by GOAT, 14 display currencies), StockX (US market: lowest ask, highest bid and last sale per size as shown by StockX, asks per shipping speed, annual and 72-hour sales counts), Vestiaire Collective (pre-owned luxury fashion: listings priced for the buyer country in 12 currencies, sold listings and public seller profiles as shown by Vestiaire Collective), eBid (online auctions and fixed-price listings on 23 country sites: live and ended listings, bid times and amounts, member feedback and stores as shown by eBid), Bonanza (US fixed-price marketplace: listings, listings sold in the last year without sale dates, seller booths, feedback and coupons as shown by Bonanza, prices in USD with Bonanza's own display conversion), Discogs (music database and record marketplace: releases with the Statistics box as shown by Discogs, masters, artists, labels, marketplace offers in the seller's currency, sellers and feedback), Whatnot (live-shopping marketplace: listings in the seller's currency as shown by Whatnot, live and upcoming shows, categories, sellers and seller reviews; first page only), Grailed (menswear and womenswear resale marketplace: listings in USD with sold prices as shown by Grailed, a seller's rated sales, sellers, designers and categories), Curtsy (US women's clothing resale app: listings in USD with the price with Curtsy's buyer fee as shown by Curtsy, brands, categories, collections, closets and seller reviews; sellers by id only), Reverb (music gear marketplace: new, used and vintage listings priced for the buyer's currency and shipping region, catalog products, Reverb's Price Guide estimated values and completed sales as shown by Reverb, shops, seller feedback and product reviews; private shops by id only)
 - **Cars** — Cars.com, Autotrader (KBB fair price range), CarGurus (expected price and deal rating; US, Canada, UK), CarMax (no-haggle prices, recent offers per model year), Carvana (prices, KBB values, shipping costs), TrueCar (price rating, dealer fees, national price stats), Edmunds (deal rating, Edmunds Suggested Price per trim, appraisal values), Kelley Blue Book (car values at a ZIP, 17 price types)
 - **Collector-car auctions** — Bring a Trailer (results, sale prices and model price history)
 - **Liquidation auctions** — Nellis Auction (open lots in 6 US shopping locations with the current bid and Nellis's own Estimated Retail Price, a sold lot's final price by id, bid history without bidder names), EstateSales.net (estate sales near a ZIP with their dates, the companies running them and marketplace items)
@@ -8393,6 +8393,121 @@ them. The letter f held 176 of 5,086 brands, the category tree 14
 top-level categories and 498 in all, "lulu" returned 10 suggestions led
 by the brands lulus and lulu, and Curtsy showed 10 trending searches.
 Every call raises the request timeout to `CURTSY_TIMEOUT` (180s) and
+never lowers a longer client timeout; failed calls and refused inputs are
+not charged, a not-found is charged.
+
+### [Reverb](https://scavio.dev/reverb-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Reverb (reverb.com, the music gear marketplace for guitars, pedals,
+synths and pro audio; new, used and vintage). One global store priced
+for the buyer: `currency` USD (default), GBP, EUR, JPY, AUD or CAD,
+`shipping_region` the buyer's country as a 2-letter code (default the
+Continental U.S.; a multi-country region is refused) and `language` en,
+de, fr, es, it or ja (Reverb's condition names and filter labels only;
+listing titles stay as the seller wrote them). Prices, shipping and
+totals are Reverb's own for that buyer, and the market is echoed back.
+Search listings by keywords or filters (condition, `make`,
+`product_type` and `category`, price and year range, `item_region`,
+`country_of_origin`, deals, on sale, free shipping, accepts offers, local
+pickup, Preferred Sellers, handmade and the facet filter tokens; sorts
+best_match, newest, price_low, price_high), 60 a page up to 166 pages
+(about 9,960 results per search, as on Reverb), with facets. Listings a
+seller promoted are flagged `bumped`; Reverb mixes them into each page,
+so a page can hold more rows than `total` counts. `sold: true` lists the
+listings Reverb shows as sold, with the list price as shown and no sale
+date. One listing (by `id` or `url`) with the price in the buyer
+currency, condition, specs, shipping, views and watchers, the seller's
+description and the shop; a sold or ended listing answers `live` false.
+A catalog product (by `slug` or `url`) with its Price Guide ids, and the
+live listings of that product (30 a page, sorted in Reverb's own order).
+Reverb's Price Guide: products by name, the estimated value (low,
+middle and high, now and 30 days ago) per used condition, completed
+sales (date, condition and price, no buyer or seller) and monthly
+averages, always Reverb's estimated value as shown by Reverb, never
+Scavio's. A shop by storefront `slug` (business shops also name, city,
+region and description), its listings (`status` live, sold or all; sold
+returns sold and ended listings together, as the shop page mixes them,
+with the list price as shown and no sale date), the feedback its owner
+received (rating, message, date, item title, role) and the reviews of a
+catalog product (title, text, rating, date, helpful votes, verified
+purchase). Search suggestions, Reverb's brand directory (A to Z, about
+995 makes; `slug` is the `make` filter) and the category tree with
+listing counts for the shipping region. Private shops are returned by
+shop id and storefront slug only: never a shop name, city or
+description, and never an avatar or who left feedback or a review. Not
+available: the nearest sort (it needs the buyer's location), feedback by
+shop id and the Price Guide by product slug (`product` returns the Price
+Guide ids). Reverb's API needs developer registration and an API key. 15 endpoints on `client.reverb` (new in 0.123.0): `search`,
+`listing`, `product`, `productListings`, `priceGuideSearch`,
+`priceGuide`, `priceGuideTransactions`, `priceGuideHistory`, `shop`,
+`shopListings`, `sellerFeedback`, `productReviews`, `suggestions`,
+`brands`, `categories`. See the
+[docs](https://scavio.dev/docs/reverb-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `listing` 2 (1 for a sold or ended listing), `shop` 2, `sellerFeedback` 2, `productReviews` 2 by `slug` or `url` (1 by `product_id`). `credits_used` in the response is what was charged.
+
+```typescript
+const rv = client.reverb;
+const res = ((await rv.search({ query: "fender stratocaster", condition: "used", sort: "price_low" })) as any).data;
+console.log(res.total, res.total_pages, res.count, res.has_more, res.currency);
+for (const it of res.listings.slice(0, 2)) console.log(it.listing_id, it.price, it.condition.label, it.bumped, it.shop.business);
+const item = ((await rv.listing({ id: 95766244 })) as any).data;
+console.log(item.live, item.title, item.condition.label, item.price, item.original_price);
+console.log(item.price_ribbon, item.shipping[0].price, item.price_guide_id);
+console.log(item.shop.name, item.shop.business, item.shop.rating_percent);
+const product = ((await rv.product({ slug: "boss-ds-1-distortion" })) as any).data;
+console.log(product.product_id, product.title, product.year, product.price_guide_ids, product.reviews);
+const offers = ((await rv.productListings({ slug: "boss-ds-1-distortion", condition: "used" })) as any).data;
+console.log(offers.total, offers.count, offers.condition_counts.slice(0, 3).map((c: any) => [c.condition, c.count]));
+const pg = ((await rv.priceGuideSearch({ query: "boss ds-1" })) as any).data;
+console.log(pg.total, pg.products.slice(0, 1).map((p: any) => [p.title, p.price_guide_ids, p.estimated_value]));
+const est = ((await rv.priceGuide({ price_guide_id: 881 })) as any).data;
+for (const e of est.estimates.slice(0, 2)) console.log(e.condition, e.low, e.middle, e.high, e.middle_30_days_ago, e.currency);
+const tx = ((await rv.priceGuideTransactions({ price_guide_id: 881 })) as any).data;
+console.log(tx.total, tx.transactions.slice(0, 3).map((t: any) => [t.date.slice(0, 10), t.condition, t.price]));
+const hist = ((await rv.priceGuideHistory({ price_guide_id: 881 })) as any).data;
+console.log(hist.since, hist.count, hist.months[0], hist.months[hist.months.length - 1]);
+const shop = ((await rv.shop({ slug: "guitarpedalshoppe" })) as any).data;
+console.log(shop.name, shop.city, shop.business, shop.feedback_count, shop.rating_percent, shop.live_listings);
+const listed = ((await rv.shopListings({ slug: "guitarpedalshoppe" })) as any).data;
+console.log(listed.status, listed.total, listed.count, listed.has_more);
+const fb = ((await rv.sellerFeedback({ slug: "guitarpedalshoppe" })) as any).data;
+console.log(fb.total, fb.rating_percent, fb.feedback.slice(0, 2).map((f: any) => [f.rating, f.date.slice(0, 10), f.received_as]));
+const reviews = ((await rv.productReviews({ product_id: 61 })) as any).data;
+console.log(reviews.review_count, reviews.average_rating, reviews.ratings[reviews.ratings.length - 1]);
+for (const r of reviews.reviews.slice(0, 2)) console.log(r.title, r.rating, r.helpful_votes, r.verified_purchase);
+const sug = ((await rv.suggestions({ query: "fender jazz" })) as any).data;
+console.log(sug.suggestions.slice(0, 3).map((s: any) => s.query));
+const brands = ((await rv.brands({ query: "fender" })) as any).data;
+console.log(brands.total, brands.brands.map((b: any) => [b.name, b.slug]));
+const cats = ((await rv.categories()) as any).data;
+console.log(cats.count, cats.categories.slice(0, 2).map((c: any) => [c.slug, c.count, c.subcategories.length]));
+```
+
+Captured in December 2026: used "fender stratocaster", lowest price
+first, counted 18,589 listings over 166 pages for a buyer in the
+Continental U.S.; the first page held 53 listings from USD 1.99. Listing
+95766244, a Fender Stratocaster in Very Good condition, was USD 501.49
+on sale from USD 589.99 ("$88.50 off" as shown), with USD 89.99 shipping
+and Price Guide id 195788, from GuitarPedalShoppe, a business shop in
+Plymouth, MA with a 98% rating. The boss-ds-1-distortion product (id 61)
+carried Price Guide id 881 and 248 reviews averaging 4.7; 217 of its 331
+listings were used, 30 on the first page. A Price Guide search for "boss
+ds-1" found 15 products. For id 881 Reverb's estimated value, as shown
+by Reverb, was USD 42 / 47 / 52 in Mint (middle USD 54 thirty days
+earlier) and USD 35 / 40 / 44 in Excellent; the Price Guide listed
+10,534 completed sales, the newest an Excellent one at USD 50 on
+2026-12-03, and monthly averages from December 2024 (115 sales, USD
+43.91) to December 2026 (5 sales so far, USD 37.03). The
+GuitarPedalShoppe shop, a physical store, showed 11,143 feedback at 98%
+and 1,091 live listings shipping to the US (45 on the first page); its
+two newest feedback entries were rated 5, received as seller, without
+who left them. Product 61 showed 248 reviews, 197 of them 5 stars; the
+first, "A Mandatory Pedal", had 27 helpful votes. "fender jazz" returned
+7 suggestions led by "fender jazz bass v", "fender" matched 1 of 995
+makes, and the category tree held 16 root categories, the largest
+Accessories with 665,720 listings.
+Every call raises the request timeout to `REVERB_TIMEOUT` (180s) and
 never lowers a longer client timeout; failed calls and refused inputs are
 not charged, a not-found is charged.
 
