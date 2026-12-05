@@ -178,6 +178,7 @@ import { JumboNamespace } from "./namespaces/jumbo.js";
 import { JbHifiNamespace } from "./namespaces/jbhifi.js";
 import { ElCorteInglesNamespace } from "./namespaces/elcorteingles.js";
 import { BigWNamespace } from "./namespaces/bigw.js";
+import { GoatNamespace } from "./namespaces/goat.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -514,6 +515,7 @@ export class Scavio extends ScavioCore {
   readonly jbhifi: JbHifiNamespace;
   readonly elcorteingles: ElCorteInglesNamespace;
   readonly bigw: BigWNamespace;
+  readonly goat: GoatNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -767,6 +769,7 @@ export class Scavio extends ScavioCore {
     this.jbhifi = new JbHifiNamespace(this);
     this.elcorteingles = new ElCorteInglesNamespace(this);
     this.bigw = new BigWNamespace(this);
+    this.goat = new GoatNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

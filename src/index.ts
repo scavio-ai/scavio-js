@@ -1689,6 +1689,17 @@ export type {
   BigWStoresOptions,
   BigWStoreStockOptions,
 } from "./namespaces/bigw.js";
+export { GoatNamespace, GOAT_TIMEOUT } from "./namespaces/goat.js";
+export type {
+  GoatSearchOptions,
+  GoatProductOptions,
+  GoatPricesOptions,
+  GoatSalesOptions,
+  GoatBrandsOptions,
+  GoatCategoriesOptions,
+  GoatRelatedOptions,
+  GoatCountriesOptions,
+} from "./namespaces/goat.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
