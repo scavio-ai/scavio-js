@@ -1700,6 +1700,15 @@ export type {
   GoatRelatedOptions,
   GoatCountriesOptions,
 } from "./namespaces/goat.js";
+export { StockXNamespace, STOCKX_TIMEOUT } from "./namespaces/stockx.js";
+export type {
+  StockXSearchOptions,
+  StockXProductOptions,
+  StockXMarketOptions,
+  StockXCategoryOptions,
+  StockXBrandOptions,
+  StockXFiltersOptions,
+} from "./namespaces/stockx.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
