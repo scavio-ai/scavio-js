@@ -1771,6 +1771,19 @@ export type {
   DiscogsSellerOptions,
   DiscogsSellerFeedbackOptions,
 } from "./namespaces/discogs.js";
+export { WhatnotNamespace, WHATNOT_TIMEOUT } from "./namespaces/whatnot.js";
+export type {
+  WhatnotSearchOptions,
+  WhatnotListingOptions,
+  WhatnotShowsOptions,
+  WhatnotCategoryShowsOptions,
+  WhatnotShowOptions,
+  WhatnotCategoriesOptions,
+  WhatnotSellerOptions,
+  WhatnotSellerShopOptions,
+  WhatnotSellerReviewsOptions,
+  WhatnotSellerSearchOptions,
+} from "./namespaces/whatnot.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
