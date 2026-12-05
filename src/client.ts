@@ -186,6 +186,7 @@ import { EbidNamespace } from "./namespaces/ebid.js";
 import { BonanzaNamespace } from "./namespaces/bonanza.js";
 import { DiscogsNamespace } from "./namespaces/discogs.js";
 import { WhatnotNamespace } from "./namespaces/whatnot.js";
+import { GrailedNamespace } from "./namespaces/grailed.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -530,6 +531,7 @@ export class Scavio extends ScavioCore {
   readonly bonanza: BonanzaNamespace;
   readonly discogs: DiscogsNamespace;
   readonly whatnot: WhatnotNamespace;
+  readonly grailed: GrailedNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -791,6 +793,7 @@ export class Scavio extends ScavioCore {
     this.bonanza = new BonanzaNamespace(this);
     this.discogs = new DiscogsNamespace(this);
     this.whatnot = new WhatnotNamespace(this);
+    this.grailed = new GrailedNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

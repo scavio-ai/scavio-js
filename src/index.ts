@@ -1784,6 +1784,19 @@ export type {
   WhatnotSellerReviewsOptions,
   WhatnotSellerSearchOptions,
 } from "./namespaces/whatnot.js";
+export { GrailedNamespace, GRAILED_TIMEOUT } from "./namespaces/grailed.js";
+export type {
+  GrailedSearchOptions,
+  GrailedListingOptions,
+  GrailedSimilarOptions,
+  GrailedSellerSalesOptions,
+  GrailedSellerOptions,
+  GrailedSellerListingsOptions,
+  GrailedDesignerOptions,
+  GrailedCategoryOptions,
+  GrailedDesignersOptions,
+  GrailedCategoriesOptions,
+} from "./namespaces/grailed.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
