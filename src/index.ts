@@ -1745,6 +1745,19 @@ export type {
   EbidStoresOptions,
   EbidHomeOptions,
 } from "./namespaces/ebid.js";
+export { BonanzaNamespace, BONANZA_TIMEOUT } from "./namespaces/bonanza.js";
+export type {
+  BonanzaSearchOptions,
+  BonanzaSoldOptions,
+  BonanzaFiltersOptions,
+  BonanzaListingOptions,
+  BonanzaCategoriesOptions,
+  BonanzaCategoryOptions,
+  BonanzaBoothOptions,
+  BonanzaSellerFeedbackOptions,
+  BonanzaSuggestionsOptions,
+  BonanzaDealsOptions,
+} from "./namespaces/bonanza.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
