@@ -1719,6 +1719,19 @@ export type {
   SsenseDesignersOptions,
   SsenseCategoriesOptions,
 } from "./namespaces/ssense.js";
+export { VestiaireNamespace, VESTIAIRE_TIMEOUT } from "./namespaces/vestiaire.js";
+export type {
+  VestiaireSearchOptions,
+  VestiaireSoldOptions,
+  VestiaireProductOptions,
+  VestiaireSellerOptions,
+  VestiaireSellerListingsOptions,
+  VestiaireBrandsOptions,
+  VestiaireBrandOptions,
+  VestiaireCategoriesOptions,
+  VestiaireCategoryOptions,
+  VestiaireSuggestionsOptions,
+} from "./namespaces/vestiaire.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
