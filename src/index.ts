@@ -1455,6 +1455,100 @@ export type {
   MercatoStoreInfoOptions,
   MercatoDeliverySlotsOptions,
 } from "./namespaces/mercato.js";
+export { ColesNamespace, COLES_TIMEOUT, COLES_STORES_TIMEOUT } from "./namespaces/coles.js";
+export type {
+  ColesSpecial,
+  ColesSearchSort,
+  ColesListSort,
+  ColesSearchOptions,
+  ColesProductOptions,
+  ColesCategoryOptions,
+  ColesCategoriesOptions,
+  ColesSpecialsOptions,
+  ColesBrandOptions,
+  ColesStoreOptions,
+  ColesStoresOptions,
+} from "./namespaces/coles.js";
+export { WoolworthsNamespace, WOOLWORTHS_TIMEOUT, WOOLWORTHS_SLOW_TIMEOUT } from "./namespaces/woolworths.js";
+export type {
+  WoolworthsSort,
+  WoolworthsSpecialsType,
+  WoolworthsSearchOptions,
+  WoolworthsProductOptions,
+  WoolworthsCategoriesOptions,
+  WoolworthsCategoryOptions,
+  WoolworthsSpecialsOptions,
+  WoolworthsSuggestionsOptions,
+  WoolworthsStoresOptions,
+  WoolworthsStoreOptions,
+  WoolworthsStoreStockOptions,
+  WoolworthsReviewsOptions,
+} from "./namespaces/woolworths.js";
+export { BunningsNamespace, BUNNINGS_TIMEOUT, BUNNINGS_SLOW_TIMEOUT } from "./namespaces/bunnings.js";
+export type {
+  BunningsCountry,
+  BunningsSort,
+  BunningsSearchOptions,
+  BunningsProductOptions,
+  BunningsStockOptions,
+  BunningsCategoryOptions,
+  BunningsCategoriesOptions,
+  BunningsBrandOptions,
+  BunningsSpecialsOptions,
+  BunningsStoreOptions,
+  BunningsStoresOptions,
+  BunningsReviewsOptions,
+  BunningsSuggestionsOptions,
+} from "./namespaces/bunnings.js";
+export { TescoNamespace, TESCO_TIMEOUT } from "./namespaces/tesco.js";
+export type {
+  TescoCountry,
+  TescoSort,
+  TescoSearchOptions,
+  TescoProductOptions,
+  TescoCategoryOptions,
+  TescoCategoriesOptions,
+  TescoOffersOptions,
+  TescoOfferOptions,
+  TescoStoresOptions,
+} from "./namespaces/tesco.js";
+export { SainsburysNamespace, SAINSBURYS_TIMEOUT } from "./namespaces/sainsburys.js";
+export type {
+  SainsburysSort,
+  SainsburysSearchOptions,
+  SainsburysProductOptions,
+  SainsburysReviewsOptions,
+  SainsburysCategoryOptions,
+  SainsburysOffersOptions,
+  SainsburysStoresOptions,
+  SainsburysStoreOptions,
+} from "./namespaces/sainsburys.js";
+export { AsdaNamespace, ASDA_TIMEOUT, ASDA_SLOW_TIMEOUT } from "./namespaces/asda.js";
+export type {
+  AsdaSort,
+  AsdaSearchOptions,
+  AsdaProductOptions,
+  AsdaCategoryOptions,
+  AsdaCategoriesOptions,
+  AsdaOffersOptions,
+  AsdaStoresOptions,
+  AsdaFuelPricesOptions,
+  AsdaStoreOptions,
+} from "./namespaces/asda.js";
+export { MarktplaatsNamespace, MARKTPLAATS_TIMEOUT } from "./namespaces/marktplaats.js";
+export type {
+  MarktplaatsSite,
+  MarktplaatsCondition,
+  MarktplaatsSort,
+  MarktplaatsSearchOptions,
+  MarktplaatsBrowseOptions,
+  MarktplaatsListingOptions,
+  MarktplaatsSellerOptions,
+  MarktplaatsSellerListingsOptions,
+  MarktplaatsCategoriesOptions,
+  MarktplaatsSuggestionsOptions,
+  MarktplaatsPriceGuideOptions,
+} from "./namespaces/marktplaats.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
