@@ -1758,6 +1758,19 @@ export type {
   BonanzaSuggestionsOptions,
   BonanzaDealsOptions,
 } from "./namespaces/bonanza.js";
+export { DiscogsNamespace, DISCOGS_TIMEOUT } from "./namespaces/discogs.js";
+export type {
+  DiscogsSearchOptions,
+  DiscogsReleaseOptions,
+  DiscogsMasterOptions,
+  DiscogsReleaseListingsOptions,
+  DiscogsListingOptions,
+  DiscogsMarketplaceSearchOptions,
+  DiscogsArtistOptions,
+  DiscogsLabelOptions,
+  DiscogsSellerOptions,
+  DiscogsSellerFeedbackOptions,
+} from "./namespaces/discogs.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,

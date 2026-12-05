@@ -12,7 +12,7 @@ Structured JSON in, structured JSON out. No per-site parsers to maintain.
 - **E-commerce** — Amazon, Walmart, Costco, Lowe's, Sam's Club, BJ's Wholesale Club (US, coupons and the club directory), Canadian Tire, SportChek and Mark's (Canada, prices with the was price and sale end date, units at the assigned store; Mark's also in French via L'Equipeur), RONA (Canada, store prices for up to 60 articles at one store with exact units, stores, stock near a store), Dollar General, Dollar Tree (US case prices next to unit prices, units at a store and its nearby stores), Discount Tire (US tire prices by store, tires that fit a vehicle, exact units at the stores near a ZIP), Vevor (tools and equipment prices on 13 storefronts in their own currencies, was price only during a deal, shipping by state), Sephora (US and Sephora Canada: CAD prices, sale prices, dated offers, stores), Ulta Beauty, Dermstore (US and Canada skincare prices, RRP and offer text per brand, offers with end times), Space NK (UK, Ireland, the Netherlands, Australia), Lookfantastic (10 country sites, 22 currencies), Cult Beauty, YesStyle (prices per shipping country), Notino (27 storefronts, 30-day lowest price), Douglas (15 storefronts, RRP and 30-day low), Boots (UK and Ireland, store availability), ALDI, Micro Center, Newegg (US, Canada and 9 Global storefronts, every seller's offer), Sweetwater (US, units on hand and serial-numbered instruments), Walgreens, CVS, Whole Foods, Kroger (with QFC, Fred Meyer and Jay C Food Stores), Publix, Meijer (Midwest grocery, store prices, aisles, weekly ad and mPerks coupons), AliExpress (search, category, product with SKU variants, translated reviews, sellers), METRO / Makro (cash-and-carry wholesale in 19 European markets, net and gross prices per store and pack, quantity tiers and promotions), Ankorstore (European wholesale marketplace, retail prices, margin bands and brand terms; no wholesale prices), Veepee marketplace (France, the 30-day low or comparison price, sellers and delivery terms), Alibaba.com (B2B wholesale, quantity price tiers, MOQ, lead times, sample prices and supplier profiles), 1688.com (China domestic wholesale in CNY, price breaks by quantity, SKU stock and offer reviews), Mercato (US independent grocers and specialty food shops, store prices by ZIP, deals and delivery windows), Coles (Australia, prices, stock units and aisles per store, half price and multibuy specials), Woolworths Australia (national online prices with promotion tags, specials, in stock at the nearest stores, reviews), Bunnings (Australia and New Zealand hardware, prices by the store's pricing region, exact units with aisle and bay), Tesco (UK and Ireland, Clubcard Prices with their dates, offers, stores), Sainsbury's (UK, Nectar Prices with their dates, multibuy offers, reviews, stores), Asda (UK, Rollback and multibuy offers, Asda Rewards values, fuel prices per filling station), Cdiscount (France, marketplace offers and sellers, strike prices with Cdiscount's label), OTTO (Germany, UVP as shown, campaign deals, reviews, marketplace sellers), MediaMarkt, Saturn and MediaWorld (10 countries, deals, brand pages, stores), Fnac (France, Belgium, Portugal, Spain, Switzerland, marketplace offers, reviews, store stock), Darty (France, strike prices with Darty's label, offers, long-term reviews, click and collect), Currys (UK and Ireland, was prices with their date window, reviews, stores), PcComponentes (Spain and 5 more storefronts, offers, stock units, the site's 30, 60 and 90-day lows as shown), Albert Heijn (the Netherlands and Belgium, Bonus offers this week and next, stores), Jumbo Supermarkten (the Netherlands, offers, stores), JB Hi-Fi (Australia and New Zealand, in stock and on display flags per store, deals, catalogues, reviews), El Corte Ingles (Spain and Portugal, PVPR as shown, in stock and pickup flags per store, reviews), Big W (Australia, prices by state, up to 150 codes a call, deal listings, store stock), IKEA (55 markets), Wayfair (US, Canada, UK, Ireland), Ashley Furniture (US, plus Canada, Mexico, the Philippines, Saudi Arabia and Turkey), Maisons du Monde (France, Belgium, Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal, Switzerland), Harbor Freight, AutoZone, O'Reilly Auto Parts (part-number cross-reference, store stock near a ZIP), RockAuto (parts by vehicle for every brand and tier, 15 display currencies), Ace Hardware (prices by store, units on hand, weekly ad), Tractor Supply (prices by store and price zone, store stock), Michaels (US and Canada, units at the stores near a ZIP), Nike (62 storefronts in 42 countries, sizes with GTIN, release calendar), Staples (US office supplies, price per unit and cost per page, units at the stores near a ZIP; Canada search and product), Instacart (US and Canada, prices by store at a ZIP), PC Express (Canada, the same product code priced at each Loblaw banner's default store: Real Canadian Superstore, No Frills, Loblaws, Maxi and 6 more; deal end dates, PC Optimum offers, pickup stores), PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy (US and Best Buy Canada: exact units per store, EHF by province), Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk (US, coupons and exact store units), Dick's Sporting Goods, Academy Sports + Outdoors (US, exact units per store), REI (US, store pickup status near a ZIP), L.L.Bean (US, Canada and 12 countries, exact store units), Foot Locker, Zappos and 6pm (exact warehouse units per size, width and color), Fanatics, Gap Inc. (Gap, Old Navy, Banana Republic, Athleta; US and Canada, store stock by size), Abercrombie & Fitch and Hollister (16 storefronts, exact store units), Bath & Body Works (US and Canada, offers and store pickup), Williams Sonoma, Pottery Barn, West Elm and the other Williams-Sonoma, Inc. brands (online stock ranges, delivery dates and store pickup), Bed Bath & Beyond (US, online stock and delivery dates), QVC and HSN (today's special, program guide and prices in 5 QVC markets), Argos (UK, store stock by postcode), Media Expert (Poland, Omnibus 30-day low and store stock), Action (19 storefronts in 16 countries, weekly deals), HEMA (the Netherlands, Belgium, France, Germany; store stock per store), Carrefour, Allegro, bol.com (the Netherlands and Belgium), Trendyol (Turkey plus 34 international storefronts), H&M (47 countries), Zara (102 storefronts), Uniqlo (41 markets), ASOS (235 countries), Fashion Nova (104 countries), SSENSE (designer fashion, 36 countries), Mercado Libre, KaBuM! (Brazil, card and Pix prices, offers with units left), Magazine Luiza (Brazil, Pix prices, coupons and deal end times), Casas Bahia with Extra and Ponto (Brazil, every seller's price), Buscape and Zoom (Brazil price comparison, store offers and daily price history), Drogasil and Droga Raia (Brazil pharmacy retail, store pickup), Leroy Merlin (Brazil regional prices and store units, plus Italy, Spain, Portugal, Poland, Romania and France), Natura (beauty prices and shades in Brazil, Argentina, Chile, Colombia, Mexico and Peru), O Boticario and Eudora (Brazil beauty, card and Pix prices, store pickup), Centauro (Brazil sporting goods, prices per size, freight and store pickup by CEP), Enjoei (Brazil second-hand fashion, shops, sold listings and buyer reviews), Atacadao (Brazil cash-and-carry, store prices with quantity tiers, stores and flyers), Carrefour Brasil (grocery prices by CEP and the marketplace, delivery and coupons), Terabyteshop (Brazil PC parts, card and Pix prices, coupons and the PC builder), Cobasi (Brazil pet supplies, prices per size, subscription prices, pickup and delivery by CEP), Netshoes (Brazil sporting goods, every seller's offer per size, online stock and shipping by CEP), Estante Virtual (Brazil used and new books, copies, ISBN lookup, sebos and shipping by CEP), C&A Brasil (Brazil fashion, prices per size, delivery quotes and pickup points by CEP), Lojas Renner (Brazil fashion, stock levels, store card installments and stores by CEP), Pichau (Brazil PC parts, card and Pix prices, deals with units left, benchmarks and coupons), Dafiti (Brazil fashion marketplace, units per size, delivery type and partner stores), Riachuelo (Brazil fashion, sold-out flags and units per size, campaign deals and reviews), Petz (Brazil pet store, subscription and Clubz member prices, stock units and stores), Global Industrial (US and Canada industrial equipment and MRO, pack and per-piece prices, quantity breaks, clearance), MSC Industrial Supply (US metalworking and MRO, prices per quantity, unit prices, clearance, distribution locations), Zoro (US industrial and business supply, unit and order-multiple prices, availability, review summaries), B-Stock (liquidation lots, current bids, retail value, manifest previews), McMaster-Carr (US industrial supply, pack and per-piece prices, specs), Sally Beauty and CosmoProf (US and Canada beauty supply, online units, exact store stock, reviews), Liquidation.com (US liquidation auctions, manifests, a seller's closed lots), Ferguson (US plumbing, HVAC and waterworks distributor, product prices, specs and documents), SupplyHouse.com (US plumbing, HVAC and electrical supply, unit and box prices, lead times per warehouse, reviews and Q&A), DigiKey (electronic components in the US, Canada and Germany, price breaks per packaging, stock, lead times), Mouser Electronics (electronic components in the US and UK, price tables, stock, on-order dates, factory lead times), RS Components (electronic and industrial components in the UK, Germany and Australia, unit and pack prices, stock per market with ship dates), eBay, Rakuten (cash back rates and coupons in the US, UK and Canada), Target, Home Depot (US and Home Depot Canada: prices and exact units per store), TikTok Shop
 - **Trading cards** — TCGplayer (Pokemon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana and 60+ more games)
 - **Video games** — Nintendo eShop (one game's price, sale price and sale end date in 46 countries, deals, releases and DLC)
-- **Second-hand marketplaces and classifieds** — Vinted (27 country sites, local currency and language), Mercari (US and Japan, sold prices), Depop (9 storefronts, shop sold prices), Poshmark (US and Canada, sold prices, closets), OfferUp (US local listings around a ZIP, asking prices by city, cars and trucks), thredUP (US store, estimated retail, sold listings), OLX (7 OLX Europe sites), Marktplaats with 2dehands and 2ememain (the Netherlands and Belgium, asking prices and asking-price ranges), GOAT (sneakers and apparel: size prices by shoe and box condition and recent sales as shown by GOAT, 14 display currencies), StockX (US market: lowest ask, highest bid and last sale per size as shown by StockX, asks per shipping speed, annual and 72-hour sales counts), Vestiaire Collective (pre-owned luxury fashion: listings priced for the buyer country in 12 currencies, sold listings and public seller profiles as shown by Vestiaire Collective), eBid (online auctions and fixed-price listings on 23 country sites: live and ended listings, bid times and amounts, member feedback and stores as shown by eBid), Bonanza (US fixed-price marketplace: listings, listings sold in the last year without sale dates, seller booths, feedback and coupons as shown by Bonanza, prices in USD with Bonanza's own display conversion)
+- **Second-hand marketplaces and classifieds** — Vinted (27 country sites, local currency and language), Mercari (US and Japan, sold prices), Depop (9 storefronts, shop sold prices), Poshmark (US and Canada, sold prices, closets), OfferUp (US local listings around a ZIP, asking prices by city, cars and trucks), thredUP (US store, estimated retail, sold listings), OLX (7 OLX Europe sites), Marktplaats with 2dehands and 2ememain (the Netherlands and Belgium, asking prices and asking-price ranges), GOAT (sneakers and apparel: size prices by shoe and box condition and recent sales as shown by GOAT, 14 display currencies), StockX (US market: lowest ask, highest bid and last sale per size as shown by StockX, asks per shipping speed, annual and 72-hour sales counts), Vestiaire Collective (pre-owned luxury fashion: listings priced for the buyer country in 12 currencies, sold listings and public seller profiles as shown by Vestiaire Collective), eBid (online auctions and fixed-price listings on 23 country sites: live and ended listings, bid times and amounts, member feedback and stores as shown by eBid), Bonanza (US fixed-price marketplace: listings, listings sold in the last year without sale dates, seller booths, feedback and coupons as shown by Bonanza, prices in USD with Bonanza's own display conversion), Discogs (music database and record marketplace: releases with the Statistics box as shown by Discogs, masters, artists, labels, marketplace offers in the seller's currency, sellers and feedback)
 - **Cars** — Cars.com, Autotrader (KBB fair price range), CarGurus (expected price and deal rating; US, Canada, UK), CarMax (no-haggle prices, recent offers per model year), Carvana (prices, KBB values, shipping costs), TrueCar (price rating, dealer fees, national price stats), Edmunds (deal rating, Edmunds Suggested Price per trim, appraisal values), Kelley Blue Book (car values at a ZIP, 17 price types)
 - **Collector-car auctions** — Bring a Trailer (results, sale prices and model price history)
 - **Liquidation auctions** — Nellis Auction (open lots in 6 US shopping locations with the current bid and Nellis's own Estimated Retail Price, a sold lot's final price by id, bid history without bidder names), EstateSales.net (estate sales near a ZIP with their dates, the companies running them and marketplace items)
@@ -8037,6 +8037,92 @@ over 167 pages. "kitchenaid" suggested kitchenaid dishwasher control and
 kitchenaid food processor, and the coupons page featured 10 coupons across
 18 categories, such as $1 off and 10% off. Every call raises the request
 timeout to `BONANZA_TIMEOUT` (180s) and never lowers a longer client
+timeout; failed calls and refused inputs are not charged, a not-found is
+charged.
+
+### [Discogs](https://scavio.dev/discogs-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Discogs (discogs.com, the music database and record marketplace for
+vinyl, CDs and cassettes; one global site, visitor figures in USD as shown
+by Discogs). Search the Discogs database (25 a page; `type` all, release,
+master, artist or label, with format, genre, style, country, year and
+decade filters; search rows carry no prices); one release with its
+tracklist, formats, labels and catalogue numbers, identifiers, credits,
+have / want counts, rating, the marketplace's for-sale count and lowest
+price, and the release page's Statistics box as shown by Discogs (last sold
+date and the lowest / median / highest sold price; the full sales history
+needs a Discogs login and is not returned); one master release with the
+first 40 of its versions (`versions_total` gives the full count); one
+artist or label with its profile and the first 25 of its discography
+(`discography_total` / `releases_total` give the full count; a label keeps
+the business contacts Discogs lists); the marketplace offers for one
+release (25, 50, 100 or 250 a page, filtered by ships-from country, media
+grade or seller currency), each in the seller's own currency with the
+"about $X" USD figure Discogs shows, media and sleeve condition, ships-from
+country and the seller's public username, id and rating; one marketplace
+listing; a marketplace search across every seller (the first 25 listings
+only, with the total, facets and price buckets; later pages are not
+available); a seller's storefront (rating, payment methods, ships-from
+country, inventory, listings, and the business name and registration id
+when Discogs shows a Business Seller block); and a seller's feedback (3 /
+6 / 12-month counts, rating, comment and dates, filterable by rating).
+Buyer names, avatars, seller locations and seller terms are never
+returned. Discogs runs a developer API that needs a registered app for most
+uses, with per-minute limits. 10 endpoints on `client.discogs` (new in 0.123.0): `search`,
+`release`, `master`, `releaseListings`, `listing`, `marketplaceSearch`,
+`artist`, `label`, `seller`, `sellerFeedback`. See the
+[docs](https://scavio.dev/docs/discogs-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.discogs.search({ query: "nirvana nevermind", type: "release", format: "Vinyl" })) as any;
+console.log(res.data.total, res.data.total_pages, res.data.per_page);
+for (const r of res.data.results.slice(0, 2))
+  console.log(r.release_id, r.title, r.released, r.country, r.labels[0].catalog_number);
+const rel = ((await client.discogs.release({ release_id: "249504" })) as any).data;
+console.log(rel.title, rel.country, rel.released, rel.community.have, rel.community.want);
+console.log(rel.statistics);
+console.log(rel.marketplace.for_sale_count, rel.marketplace.lowest_price);
+const offers = ((await client.discogs.releaseListings({ release_id: "249504", sort: "price_asc" })) as any).data;
+console.log(offers.total, offers.has_more);
+for (const o of offers.listings.slice(0, 2))
+  console.log(o.price, o.currency, o.media_condition, o.ships_from, o.about_total_usd);
+const master = ((await client.discogs.master({ master_id: "13814" })) as any).data;
+console.log(master.title, master.versions_total, master.versions_count, master.marketplace.lowest_price);
+const item = ((await client.discogs.listing({ listing_id: "3742297405" })) as any).data;
+console.log(item.price, item.currency, item.shipping.price_usd, item.media_condition, item.ships_from);
+console.log(item.release.title, item.release.released, item.seller.username);
+const market = ((await client.discogs.marketplaceSearch({ query: "miles davis kind of blue", format: "Vinyl", sort: "price_asc" })) as any).data;
+console.log(market.total, market.count, market.more_on_discogs, market.price_buckets.slice(0, 2));
+const artist = ((await client.discogs.artist({ artist_id: "125246" })) as any).data;
+console.log(artist.name, artist.discography_total, artist.discography_count, artist.marketplace.for_sale_count);
+const label = ((await client.discogs.label({ label_id: "281" })) as any).data;
+console.log(label.name, label.releases_total, label.releases_count, label.parent_label.name);
+const seller = ((await client.discogs.seller({ username: "recordsale-de" })) as any).data;
+console.log(seller.rating_percent, seller.ratings_count, seller.inventory_total, seller.business_name);
+const fb = ((await client.discogs.sellerFeedback({ username: "decks.de" })) as any).data;
+console.log(fb.counts, fb.recent.negative, fb.feedback.slice(0, 2).map((r: any) => [r.rating, r.feedback_date]));
+```
+
+Captured in December 2026: "nirvana nevermind" as vinyl releases counted
+297 results over 12 pages. Release 249504, the 1987 UK 7" of Never Gonna
+Give You Up, showed 4,200 have and 598 want, 117 copies for sale from
+$0.65, and a Statistics box of lowest $0.45, median $2.58 and highest
+$11.69 sold, as shown by Discogs; its 118 offers sorted by price started at
+GBP 0.50 (Very Good, ships from the United Kingdom, about $42.21 with
+shipping as shown by Discogs) and SEK 10. Master 13814 (Nevermind) had 893
+versions, of which the first 40 are returned, with a lowest price of $0.50.
+Listing 3742297405 was a 1969 German release of Can's Monster Movie at
+EUR 6,585.60 in Good condition, shipped from Germany. The marketplace
+search for "miles davis kind of blue" on vinyl counted 2,742 listings and
+returned the first 25. Artist 125246 (Nirvana) had 130 main releases (the
+first 25 returned) and 22,839 items for sale; label 281 (Blue Note) had
+19,846 releases under Capitol Music Group. Seller recordsale-de showed a
+99.8% rating from 399,558 ratings and 1,364,066 items, as the business
+recordsale & musicberlin GmbH; seller decks.de had 36,269 ratings (38
+negative, 7 of them in the last 12 months). Every call raises the request
+timeout to `DISCOGS_TIMEOUT` (180s) and never lowers a longer client
 timeout; failed calls and refused inputs are not charged, a not-found is
 charged.
 
