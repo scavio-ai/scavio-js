@@ -1709,6 +1709,16 @@ export type {
   StockXBrandOptions,
   StockXFiltersOptions,
 } from "./namespaces/stockx.js";
+export { SsenseNamespace, SSENSE_TIMEOUT } from "./namespaces/ssense.js";
+export type {
+  SsenseSearchOptions,
+  SsenseProductOptions,
+  SsenseDesignerOptions,
+  SsenseCategoryOptions,
+  SsenseSaleOptions,
+  SsenseDesignersOptions,
+  SsenseCategoriesOptions,
+} from "./namespaces/ssense.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
