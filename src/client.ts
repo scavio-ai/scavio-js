@@ -182,6 +182,7 @@ import { GoatNamespace } from "./namespaces/goat.js";
 import { StockXNamespace } from "./namespaces/stockx.js";
 import { SsenseNamespace } from "./namespaces/ssense.js";
 import { VestiaireNamespace } from "./namespaces/vestiaire.js";
+import { EbidNamespace } from "./namespaces/ebid.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -522,6 +523,7 @@ export class Scavio extends ScavioCore {
   readonly stockx: StockXNamespace;
   readonly ssense: SsenseNamespace;
   readonly vestiaire: VestiaireNamespace;
+  readonly ebid: EbidNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -779,6 +781,7 @@ export class Scavio extends ScavioCore {
     this.stockx = new StockXNamespace(this);
     this.ssense = new SsenseNamespace(this);
     this.vestiaire = new VestiaireNamespace(this);
+    this.ebid = new EbidNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

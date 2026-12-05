@@ -1732,6 +1732,19 @@ export type {
   VestiaireCategoryOptions,
   VestiaireSuggestionsOptions,
 } from "./namespaces/vestiaire.js";
+export { EbidNamespace, EBID_TIMEOUT } from "./namespaces/ebid.js";
+export type {
+  EbidSearchOptions,
+  EbidCompletedOptions,
+  EbidListingOptions,
+  EbidCategoriesOptions,
+  EbidSellerOptions,
+  EbidSellerFeedbackOptions,
+  EbidSellerListingsOptions,
+  EbidStoreOptions,
+  EbidStoresOptions,
+  EbidHomeOptions,
+} from "./namespaces/ebid.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
