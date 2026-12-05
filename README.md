@@ -9,7 +9,7 @@ Structured JSON in, structured JSON out. No per-site parsers to maintain.
 
 - **Search and SERP** — Google (organic, news, maps, shopping, flights, hotels, trends, AI Mode)
 - **AI assistants** — ChatGPT and Gemini answers with the sources they cite and the products they recommend
-- **E-commerce** — Amazon, Walmart, Costco, Lowe's, Sam's Club, BJ's Wholesale Club (US, coupons and the club directory), Canadian Tire, SportChek and Mark's (Canada, prices with the was price and sale end date, units at the assigned store; Mark's also in French via L'Equipeur), RONA (Canada, store prices for up to 60 articles at one store with exact units, stores, stock near a store), Dollar General, Dollar Tree (US case prices next to unit prices, units at a store and its nearby stores), Discount Tire (US tire prices by store, tires that fit a vehicle, exact units at the stores near a ZIP), Vevor (tools and equipment prices on 13 storefronts in their own currencies, was price only during a deal, shipping by state), Sephora (US and Sephora Canada: CAD prices, sale prices, dated offers, stores), Ulta Beauty, Dermstore (US and Canada skincare prices, RRP and offer text per brand, offers with end times), Space NK (UK, Ireland, the Netherlands, Australia), Lookfantastic (10 country sites, 22 currencies), Cult Beauty, YesStyle (prices per shipping country), Notino (27 storefronts, 30-day lowest price), Douglas (15 storefronts, RRP and 30-day low), Boots (UK and Ireland, store availability), ALDI, Micro Center, Newegg (US, Canada and 9 Global storefronts, every seller's offer), Sweetwater (US, units on hand and serial-numbered instruments), Walgreens, CVS, Whole Foods, Kroger (with QFC, Fred Meyer and Jay C Food Stores), Publix, Meijer (Midwest grocery, store prices, aisles, weekly ad and mPerks coupons), AliExpress (search, category, product with SKU variants, translated reviews, sellers), METRO / Makro (cash-and-carry wholesale in 19 European markets, net and gross prices per store and pack, quantity tiers and promotions), Ankorstore (European wholesale marketplace, retail prices, margin bands and brand terms; no wholesale prices), Veepee marketplace (France, the 30-day low or comparison price, sellers and delivery terms), Alibaba.com (B2B wholesale, quantity price tiers, MOQ, lead times, sample prices and supplier profiles), 1688.com (China domestic wholesale in CNY, price breaks by quantity, SKU stock and offer reviews), Mercato (US independent grocers and specialty food shops, store prices by ZIP, deals and delivery windows), Coles (Australia, prices, stock units and aisles per store, half price and multibuy specials), Woolworths Australia (national online prices with promotion tags, specials, in stock at the nearest stores, reviews), Bunnings (Australia and New Zealand hardware, prices by the store's pricing region, exact units with aisle and bay), Tesco (UK and Ireland, Clubcard Prices with their dates, offers, stores), Sainsbury's (UK, Nectar Prices with their dates, multibuy offers, reviews, stores), Asda (UK, Rollback and multibuy offers, Asda Rewards values, fuel prices per filling station), IKEA (55 markets), Wayfair (US, Canada, UK, Ireland), Ashley Furniture (US, plus Canada, Mexico, the Philippines, Saudi Arabia and Turkey), Maisons du Monde (France, Belgium, Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal, Switzerland), Harbor Freight, AutoZone, O'Reilly Auto Parts (part-number cross-reference, store stock near a ZIP), RockAuto (parts by vehicle for every brand and tier, 15 display currencies), Ace Hardware (prices by store, units on hand, weekly ad), Tractor Supply (prices by store and price zone, store stock), Michaels (US and Canada, units at the stores near a ZIP), Nike (62 storefronts in 42 countries, sizes with GTIN, release calendar), Staples (US office supplies, price per unit and cost per page, units at the stores near a ZIP; Canada search and product), Instacart (US and Canada, prices by store at a ZIP), PC Express (Canada, the same product code priced at each Loblaw banner's default store: Real Canadian Superstore, No Frills, Loblaws, Maxi and 6 more; deal end dates, PC Optimum offers, pickup stores), PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy (US and Best Buy Canada: exact units per store, EHF by province), Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk (US, coupons and exact store units), Dick's Sporting Goods, Academy Sports + Outdoors (US, exact units per store), REI (US, store pickup status near a ZIP), L.L.Bean (US, Canada and 12 countries, exact store units), Foot Locker, Zappos and 6pm (exact warehouse units per size, width and color), Fanatics, Gap Inc. (Gap, Old Navy, Banana Republic, Athleta; US and Canada, store stock by size), Abercrombie & Fitch and Hollister (16 storefronts, exact store units), Bath & Body Works (US and Canada, offers and store pickup), Williams Sonoma, Pottery Barn, West Elm and the other Williams-Sonoma, Inc. brands (online stock ranges, delivery dates and store pickup), Bed Bath & Beyond (US, online stock and delivery dates), QVC and HSN (today's special, program guide and prices in 5 QVC markets), Argos (UK, store stock by postcode), Media Expert (Poland, Omnibus 30-day low and store stock), Action (19 storefronts in 16 countries, weekly deals), HEMA (the Netherlands, Belgium, France, Germany; store stock per store), Carrefour, Allegro, bol.com (the Netherlands and Belgium), Trendyol (Turkey plus 34 international storefronts), H&M (47 countries), Zara (102 storefronts), Uniqlo (41 markets), ASOS (235 countries), Fashion Nova (104 countries), Mercado Libre, KaBuM! (Brazil, card and Pix prices, offers with units left), Magazine Luiza (Brazil, Pix prices, coupons and deal end times), Casas Bahia with Extra and Ponto (Brazil, every seller's price), Buscape and Zoom (Brazil price comparison, store offers and daily price history), Drogasil and Droga Raia (Brazil pharmacy retail, store pickup), Leroy Merlin (Brazil regional prices and store units, plus Italy, Spain, Portugal, Poland, Romania and France), Natura (beauty prices and shades in Brazil, Argentina, Chile, Colombia, Mexico and Peru), O Boticario and Eudora (Brazil beauty, card and Pix prices, store pickup), Centauro (Brazil sporting goods, prices per size, freight and store pickup by CEP), Enjoei (Brazil second-hand fashion, shops, sold listings and buyer reviews), Atacadao (Brazil cash-and-carry, store prices with quantity tiers, stores and flyers), Carrefour Brasil (grocery prices by CEP and the marketplace, delivery and coupons), Terabyteshop (Brazil PC parts, card and Pix prices, coupons and the PC builder), Cobasi (Brazil pet supplies, prices per size, subscription prices, pickup and delivery by CEP), Netshoes (Brazil sporting goods, every seller's offer per size, online stock and shipping by CEP), Estante Virtual (Brazil used and new books, copies, ISBN lookup, sebos and shipping by CEP), C&A Brasil (Brazil fashion, prices per size, delivery quotes and pickup points by CEP), Lojas Renner (Brazil fashion, stock levels, store card installments and stores by CEP), Pichau (Brazil PC parts, card and Pix prices, deals with units left, benchmarks and coupons), Dafiti (Brazil fashion marketplace, units per size, delivery type and partner stores), Riachuelo (Brazil fashion, sold-out flags and units per size, campaign deals and reviews), Petz (Brazil pet store, subscription and Clubz member prices, stock units and stores), Global Industrial (US and Canada industrial equipment and MRO, pack and per-piece prices, quantity breaks, clearance), MSC Industrial Supply (US metalworking and MRO, prices per quantity, unit prices, clearance, distribution locations), Zoro (US industrial and business supply, unit and order-multiple prices, availability, review summaries), B-Stock (liquidation lots, current bids, retail value, manifest previews), McMaster-Carr (US industrial supply, pack and per-piece prices, specs), Sally Beauty and CosmoProf (US and Canada beauty supply, online units, exact store stock, reviews), Liquidation.com (US liquidation auctions, manifests, a seller's closed lots), Ferguson (US plumbing, HVAC and waterworks distributor, product prices, specs and documents), SupplyHouse.com (US plumbing, HVAC and electrical supply, unit and box prices, lead times per warehouse, reviews and Q&A), DigiKey (electronic components in the US, Canada and Germany, price breaks per packaging, stock, lead times), Mouser Electronics (electronic components in the US and UK, price tables, stock, on-order dates, factory lead times), RS Components (electronic and industrial components in the UK, Germany and Australia, unit and pack prices, stock per market with ship dates), eBay, Rakuten (cash back rates and coupons in the US, UK and Canada), Target, Home Depot (US and Home Depot Canada: prices and exact units per store), TikTok Shop
+- **E-commerce** — Amazon, Walmart, Costco, Lowe's, Sam's Club, BJ's Wholesale Club (US, coupons and the club directory), Canadian Tire, SportChek and Mark's (Canada, prices with the was price and sale end date, units at the assigned store; Mark's also in French via L'Equipeur), RONA (Canada, store prices for up to 60 articles at one store with exact units, stores, stock near a store), Dollar General, Dollar Tree (US case prices next to unit prices, units at a store and its nearby stores), Discount Tire (US tire prices by store, tires that fit a vehicle, exact units at the stores near a ZIP), Vevor (tools and equipment prices on 13 storefronts in their own currencies, was price only during a deal, shipping by state), Sephora (US and Sephora Canada: CAD prices, sale prices, dated offers, stores), Ulta Beauty, Dermstore (US and Canada skincare prices, RRP and offer text per brand, offers with end times), Space NK (UK, Ireland, the Netherlands, Australia), Lookfantastic (10 country sites, 22 currencies), Cult Beauty, YesStyle (prices per shipping country), Notino (27 storefronts, 30-day lowest price), Douglas (15 storefronts, RRP and 30-day low), Boots (UK and Ireland, store availability), ALDI, Micro Center, Newegg (US, Canada and 9 Global storefronts, every seller's offer), Sweetwater (US, units on hand and serial-numbered instruments), Walgreens, CVS, Whole Foods, Kroger (with QFC, Fred Meyer and Jay C Food Stores), Publix, Meijer (Midwest grocery, store prices, aisles, weekly ad and mPerks coupons), AliExpress (search, category, product with SKU variants, translated reviews, sellers), METRO / Makro (cash-and-carry wholesale in 19 European markets, net and gross prices per store and pack, quantity tiers and promotions), Ankorstore (European wholesale marketplace, retail prices, margin bands and brand terms; no wholesale prices), Veepee marketplace (France, the 30-day low or comparison price, sellers and delivery terms), Alibaba.com (B2B wholesale, quantity price tiers, MOQ, lead times, sample prices and supplier profiles), 1688.com (China domestic wholesale in CNY, price breaks by quantity, SKU stock and offer reviews), Mercato (US independent grocers and specialty food shops, store prices by ZIP, deals and delivery windows), Coles (Australia, prices, stock units and aisles per store, half price and multibuy specials), Woolworths Australia (national online prices with promotion tags, specials, in stock at the nearest stores, reviews), Bunnings (Australia and New Zealand hardware, prices by the store's pricing region, exact units with aisle and bay), Tesco (UK and Ireland, Clubcard Prices with their dates, offers, stores), Sainsbury's (UK, Nectar Prices with their dates, multibuy offers, reviews, stores), Asda (UK, Rollback and multibuy offers, Asda Rewards values, fuel prices per filling station), Cdiscount (France, marketplace offers and sellers, strike prices with Cdiscount's label), OTTO (Germany, UVP as shown, campaign deals, reviews, marketplace sellers), MediaMarkt, Saturn and MediaWorld (10 countries, deals, brand pages, stores), Fnac (France, Belgium, Portugal, Spain, Switzerland, marketplace offers, reviews, store stock), Darty (France, strike prices with Darty's label, offers, long-term reviews, click and collect), Currys (UK and Ireland, was prices with their date window, reviews, stores), PcComponentes (Spain and 5 more storefronts, offers, stock units, the site's 30, 60 and 90-day lows as shown), Albert Heijn (the Netherlands and Belgium, Bonus offers this week and next, stores), Jumbo Supermarkten (the Netherlands, offers, stores), JB Hi-Fi (Australia and New Zealand, in stock and on display flags per store, deals, catalogues, reviews), El Corte Ingles (Spain and Portugal, PVPR as shown, in stock and pickup flags per store, reviews), Big W (Australia, prices by state, up to 150 codes a call, deal listings, store stock), IKEA (55 markets), Wayfair (US, Canada, UK, Ireland), Ashley Furniture (US, plus Canada, Mexico, the Philippines, Saudi Arabia and Turkey), Maisons du Monde (France, Belgium, Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal, Switzerland), Harbor Freight, AutoZone, O'Reilly Auto Parts (part-number cross-reference, store stock near a ZIP), RockAuto (parts by vehicle for every brand and tier, 15 display currencies), Ace Hardware (prices by store, units on hand, weekly ad), Tractor Supply (prices by store and price zone, store stock), Michaels (US and Canada, units at the stores near a ZIP), Nike (62 storefronts in 42 countries, sizes with GTIN, release calendar), Staples (US office supplies, price per unit and cost per page, units at the stores near a ZIP; Canada search and product), Instacart (US and Canada, prices by store at a ZIP), PC Express (Canada, the same product code priced at each Loblaw banner's default store: Real Canadian Superstore, No Frills, Loblaws, Maxi and 6 more; deal end dates, PC Optimum offers, pickup stores), PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy (US and Best Buy Canada: exact units per store, EHF by province), Macy's, Saks Fifth Avenue, Kohl's, JCPenney, Belk (US, coupons and exact store units), Dick's Sporting Goods, Academy Sports + Outdoors (US, exact units per store), REI (US, store pickup status near a ZIP), L.L.Bean (US, Canada and 12 countries, exact store units), Foot Locker, Zappos and 6pm (exact warehouse units per size, width and color), Fanatics, Gap Inc. (Gap, Old Navy, Banana Republic, Athleta; US and Canada, store stock by size), Abercrombie & Fitch and Hollister (16 storefronts, exact store units), Bath & Body Works (US and Canada, offers and store pickup), Williams Sonoma, Pottery Barn, West Elm and the other Williams-Sonoma, Inc. brands (online stock ranges, delivery dates and store pickup), Bed Bath & Beyond (US, online stock and delivery dates), QVC and HSN (today's special, program guide and prices in 5 QVC markets), Argos (UK, store stock by postcode), Media Expert (Poland, Omnibus 30-day low and store stock), Action (19 storefronts in 16 countries, weekly deals), HEMA (the Netherlands, Belgium, France, Germany; store stock per store), Carrefour, Allegro, bol.com (the Netherlands and Belgium), Trendyol (Turkey plus 34 international storefronts), H&M (47 countries), Zara (102 storefronts), Uniqlo (41 markets), ASOS (235 countries), Fashion Nova (104 countries), Mercado Libre, KaBuM! (Brazil, card and Pix prices, offers with units left), Magazine Luiza (Brazil, Pix prices, coupons and deal end times), Casas Bahia with Extra and Ponto (Brazil, every seller's price), Buscape and Zoom (Brazil price comparison, store offers and daily price history), Drogasil and Droga Raia (Brazil pharmacy retail, store pickup), Leroy Merlin (Brazil regional prices and store units, plus Italy, Spain, Portugal, Poland, Romania and France), Natura (beauty prices and shades in Brazil, Argentina, Chile, Colombia, Mexico and Peru), O Boticario and Eudora (Brazil beauty, card and Pix prices, store pickup), Centauro (Brazil sporting goods, prices per size, freight and store pickup by CEP), Enjoei (Brazil second-hand fashion, shops, sold listings and buyer reviews), Atacadao (Brazil cash-and-carry, store prices with quantity tiers, stores and flyers), Carrefour Brasil (grocery prices by CEP and the marketplace, delivery and coupons), Terabyteshop (Brazil PC parts, card and Pix prices, coupons and the PC builder), Cobasi (Brazil pet supplies, prices per size, subscription prices, pickup and delivery by CEP), Netshoes (Brazil sporting goods, every seller's offer per size, online stock and shipping by CEP), Estante Virtual (Brazil used and new books, copies, ISBN lookup, sebos and shipping by CEP), C&A Brasil (Brazil fashion, prices per size, delivery quotes and pickup points by CEP), Lojas Renner (Brazil fashion, stock levels, store card installments and stores by CEP), Pichau (Brazil PC parts, card and Pix prices, deals with units left, benchmarks and coupons), Dafiti (Brazil fashion marketplace, units per size, delivery type and partner stores), Riachuelo (Brazil fashion, sold-out flags and units per size, campaign deals and reviews), Petz (Brazil pet store, subscription and Clubz member prices, stock units and stores), Global Industrial (US and Canada industrial equipment and MRO, pack and per-piece prices, quantity breaks, clearance), MSC Industrial Supply (US metalworking and MRO, prices per quantity, unit prices, clearance, distribution locations), Zoro (US industrial and business supply, unit and order-multiple prices, availability, review summaries), B-Stock (liquidation lots, current bids, retail value, manifest previews), McMaster-Carr (US industrial supply, pack and per-piece prices, specs), Sally Beauty and CosmoProf (US and Canada beauty supply, online units, exact store stock, reviews), Liquidation.com (US liquidation auctions, manifests, a seller's closed lots), Ferguson (US plumbing, HVAC and waterworks distributor, product prices, specs and documents), SupplyHouse.com (US plumbing, HVAC and electrical supply, unit and box prices, lead times per warehouse, reviews and Q&A), DigiKey (electronic components in the US, Canada and Germany, price breaks per packaging, stock, lead times), Mouser Electronics (electronic components in the US and UK, price tables, stock, on-order dates, factory lead times), RS Components (electronic and industrial components in the UK, Germany and Australia, unit and pack prices, stock per market with ship dates), eBay, Rakuten (cash back rates and coupons in the US, UK and Canada), Target, Home Depot (US and Home Depot Canada: prices and exact units per store), TikTok Shop
 - **Trading cards** — TCGplayer (Pokemon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana and 60+ more games)
 - **Video games** — Nintendo eShop (one game's price, sale price and sale end date in 46 countries, deals, releases and DLC)
 - **Second-hand marketplaces and classifieds** — Vinted (27 country sites, local currency and language), Mercari (US and Japan, sold prices), Depop (9 storefronts, shop sold prices), Poshmark (US and Canada, sold prices, closets), OfferUp (US local listings around a ZIP, asking prices by city, cars and trucks), thredUP (US store, estimated retail, sold listings), OLX (7 OLX Europe sites), Marktplaats with 2dehands and 2ememain (the Netherlands and Belgium, asking prices and asking-price ranges)
@@ -7239,6 +7239,411 @@ of 12-500 EUR (average 233.04, 123 similar ads), 525-850 (720.81, 261) and
 875-1,400 (1,083.38, 92). Every call raises the request timeout to
 `MARKTPLAATS_TIMEOUT` (120s) and never lowers a longer client timeout; failed
 calls and refused inputs are not charged, a not-found is charged.
+
+### [Cdiscount](https://scavio.dev/cdiscount-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Cdiscount (cdiscount.com, the French store and marketplace). Product search and
+category listings in the site's own order (no other sort is offered) with its
+facet filters, one product in full (taxes, offers summary, variants, specs,
+rating criteria, the five reviews and the questions the page shows), every
+offer of one product from Cdiscount and its marketplace sellers, and one
+seller's shop with its rating, sales count and legal details (for a sole
+trader, just the legal form). Strike prices come with the label Cdiscount shows
+(Prix de comparaison, Prix le + bas sur 30j). No reviewer or asker names; no
+seller e-mail, phone or address. France, EUR. 5 endpoints on `client.cdiscount`
+(new in 0.122.0): `search`, `product`, `offers`, `category`, `seller`. See the
+[docs](https://scavio.dev/docs/cdiscount-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 2 per call; `offers` 5. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.cdiscount.search({ query: "aspirateur dyson" })) as any;
+console.log(res.data.total, res.data.total_pages);
+for (const it of res.data.items.slice(0, 3)) console.log(it.product_id, it.name, it.price, it.strike_price, it.seller.name);
+const item = (await client.cdiscount.product({ product_id: "airpods5" })) as any;
+console.log(item.data.title, item.data.price, item.data.taxes.eco_participation, item.data.offers_summary);
+const offers = (await client.cdiscount.offers({ product_id: "dys1691797538506" })) as any;
+console.log(offers.data.offers.map((o: any) => [o.price, o.condition, o.seller.name]));
+```
+
+Captured in December 2026: "aspirateur dyson" matched 91 products. APPLE
+AirPods 5 (product airpods5) was 139 EUR sold by Cdiscount, with a 0.98 EUR
+eco-participation and a 4.59 rating from 27 reviews. The Dyson V8 Absolute had
+2 offers, sorted by price from 299 EUR. Every call raises the request timeout
+to `CDISCOUNT_TIMEOUT` (120s; `offers` `CDISCOUNT_SLOW_TIMEOUT`, 180s) and
+never lowers a longer client timeout; failed calls and refused inputs are not
+charged, a not-found is charged.
+
+### [OTTO](https://scavio.dev/otto-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+OTTO (otto.de, Germany). Product search with OTTO's own sorts (topseller,
+price, largest reduction as shown, newest, rating) and every facet as a filter,
+the filter panel for a search or category, category listings by rule, the
+category menu, campaign deals (Deal der Woche, Angebote der Woche and the rest)
+and reduced products, one product in full (variations, delivery, shipping,
+returns, seller), product reviews with sort and star filter, search suggestions
+and one marketplace seller. Prices, the UVP and discount labels are returned as
+shown by OTTO; Scavio computes no saving. Germany, EUR. 9 endpoints on
+`client.otto` (new in 0.122.0): `search`, `filters`, `category`, `categories`,
+`deals`, `product`, `reviews`, `suggestions`, `seller`. See the
+[docs](https://scavio.dev/docs/otto-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `product` 2. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.otto.search({ query: "kaffeevollautomat", brand: "de-longhi", sort: "preis-aufsteigend" })) as any;
+console.log(res.data.total, res.data.last_page, res.data.next_offset);
+for (const it of res.data.items.slice(0, 3)) console.log(it.product_id, it.name, it.price, it.uvp, it.discount_label);
+const item = (await client.otto.product({ product_id: "2094820830" })) as any;
+console.log(item.data.name, item.data.price, item.data.uvp_text, item.data.seller.name, item.data.rating);
+const deals = (await client.otto.deals({ deal: "deal-der-woche" })) as any;
+console.log(deals.data.total);
+```
+
+Captured in December 2026: "kaffeevollautomat" filtered to De'Longhi matched
+131 products, and the Deal der Woche held 191. The Samsung GU55U7099HU 55-inch
+TV (product 2094820830) was 349 EUR with "UVP 749,00 €" as shown by OTTO, sold
+by OTTO, rated 4.6 from 112 reviews. Every call raises the request timeout to
+`OTTO_TIMEOUT` (120s) and never lowers a longer client timeout; failed calls
+and refused inputs are not charged, a not-found is charged.
+
+### [MediaMarkt](https://scavio.dev/mediamarkt-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+MediaMarkt (Germany, Austria, the Netherlands, Belgium in Dutch or French,
+Switzerland in German, French or Italian, Spain, Poland, Hungary, Turkey),
+MediaWorld (Italy, `country: "it"`) and Saturn (Germany, `site: "saturn"`), in
+each market's language and currency. Product search with six sorts, brand,
+seller, campaign, refurbished, price and site filters, category listings, the
+category tree, one product in full (offers, delivery, energy label, the other
+chain's price, rating), campaign deal pages, brand pages, the store list and
+one store with its hours. Strike prices are returned with their type and label
+as shown by the retailer (for example the manufacturer's UVP in Germany). Stock
+per store and search suggestions are not available. 8 endpoints on
+`client.mediamarkt` (new in 0.122.0): `search`, `category`, `categories`,
+`product`, `deals`, `brand`, `stores`, `store`. See the
+[docs](https://scavio.dev/docs/mediamarkt-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; 2 in Spain (`country: "es"` or a mediamarkt.es link). `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.mediamarkt.search({ query: "iphone 16", sort: "price_asc", seller: "mediamarkt" })) as any;
+console.log(res.data.storefront, res.data.total, res.data.max_page);
+const item = (await client.mediamarkt.product({ product_id: 2919001 })) as any;
+console.log(item.data.name, item.data.price.amount, item.data.price.strike_price.label);
+console.log(item.data.other_chain.chain, item.data.other_chain.price, item.data.rating);
+const it = (await client.mediamarkt.stores({ country: "it" })) as any;
+console.log(it.data.storefront, it.data.count);
+```
+
+Captured in December 2026: "iphone 16" on mediamarkt.de, sold by MediaMarkt and
+sorted by price, matched 348 products. The BOSCH WGG244ZECO washing machine
+(product 2919001) was 499 EUR with a struck UVP of 1,179 EUR as shown by
+MediaMarkt, 499 EUR at Saturn too, and rated 4.77 from 362 reviews. MediaWorld
+(Italy) listed 157 stores. Every call raises the request timeout to
+`MEDIAMARKT_TIMEOUT` (180s) and never lowers a longer client timeout; failed
+calls and refused inputs are not charged, a not-found is charged.
+
+### [Fnac](https://scavio.dev/fnac-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Fnac (fnac.com, fnac.be in French or Dutch, fnac.pt, fnac.es and fnac.ch),
+chosen with `site`; prices in EUR, CHF on fnac.ch. Product search, category,
+hub and deal pages (Ventes Flash, Bons plans) with the site's sorts and facet
+filters, the category and deal page map, one product in full (eco-part,
+availability, marketplace summary and featured offers), the marketplace offers
+of one product (new, used or refurbished; a used offer's seller name is
+withheld where Fnac withholds it), product reviews, a product's stock at the
+Fnac stores near a point or postcode, and the stores themselves. Prices are the
+public prices shown to a visitor who is not logged in; strike prices as shown
+by Fnac. 9 endpoints on `client.fnac` (new in 0.122.0): `search`, `category`,
+`categories`, `deals`, `product`, `offers`, `reviews`, `storeStock`, `stores`.
+See the
+[docs](https://scavio.dev/docs/fnac-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `reviews` 2. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.fnac.search({ query: "iphone 15" })) as any;
+console.log(res.data.total, res.data.total_pages);
+const item = (await client.fnac.product({ prid: 18573408 })) as any;
+console.log(item.data.title, item.data.price, item.data.availability.store_text, item.data.marketplace.offers);
+const stock = (await client.fnac.storeStock({ prid: 18573408, postcode: "69002" })) as any;
+console.log(stock.data.count, stock.data.availability_counts);
+for (const s of stock.data.stores.slice(0, 3)) console.log(s.name, s.distance_km, s.stock_label);
+```
+
+Captured in December 2026: "iphone 15" on fnac.com matched 11,425 products. The
+Apple iPhone 15 128 GB (prid 18573408) was 809.99 EUR, with 40 used offers from
+403.99 EUR. Near postcode 69002 (Lyon) the site listed its stock at 25 stores.
+Every call raises the request timeout to `FNAC_TIMEOUT` (180s) and never lowers
+a longer client timeout; failed calls and refused inputs are not charged, a
+not-found is charged.
+
+### [Darty](https://scavio.dev/darty-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Darty (darty.com, France). Product search, category listings and a category's
+Bons Plans page with five sorts, Darty's category map, one product in full
+(strike price with Darty's own label and explanation, delivery, click and
+collect, other offers), every offer of one product from Darty and its
+marketplace sellers, reviews after purchase or long-term reviews, click and
+collect availability for a product near a French postcode, one store, the store
+directory by region or city, and search suggestions. Strike prices and their
+labels (e.g. Prix le plus bas sur 30j) are returned verbatim as shown by Darty.
+France, EUR. 11 endpoints on `client.darty` (new in 0.122.0): `search`,
+`category`, `categories`, `deals`, `product`, `offers`, `reviews`,
+`storeStock`, `store`, `stores`, `suggestions`. See the
+[docs](https://scavio.dev/docs/darty-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `offers` 2. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.darty.search({ query: "lave linge" })) as any;
+console.log(res.data.total, res.data.total_pages);
+const item = (await client.darty.product({ codic: 7460252 })) as any;
+console.log(item.data.title, item.data.price, item.data.strike_price, item.data.strike_price_label);
+const stock = (await client.darty.storeStock({ codic: 7460252, zip_code: "75001" })) as any;
+for (const s of stock.data.stores.slice(0, 3)) console.log(s.name, s.distance_km, s.pickup_text);
+const reviews = (await client.darty.reviews({ codic: 7460252, type: "long_term" })) as any;
+```
+
+Captured in December 2026: "lave linge" matched 1,440 products. The Electrolux
+EW2F7814FA washing machine (codic 7460252) was 399.99 EUR with a struck 479.99
+EUR labelled "Prix le plus bas sur 30j" as shown by Darty. Near postcode 75001
+the site listed 5 stores for click and collect, the nearest 200 m away. Every
+call raises the request timeout to `DARTY_TIMEOUT` (180s) and never lowers a
+longer client timeout; failed calls and refused inputs are not charged, a
+not-found is charged.
+
+### [Currys](https://scavio.dev/currys-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Currys (currys.co.uk, GBP, `country: "gb"`, and currys.ie, EUR, `country: "ie"`).
+Product search and listing pages (categories, brand pages, deal pages) with
+five sorts, brand, type, rating, price and facet filters, one product in full,
+product reviews, stores near a latitude and longitude, search suggestions and
+the category map. Was prices and save texts are returned verbatim as shown by
+Currys, with the date window the site gives. Delivery options by postcode and
+store stock are not available. 7 endpoints on `client.currys` (new in 0.122.0):
+`search`, `category`, `product`, `reviews`, `stores`, `suggestions`,
+`categories`. See the
+[docs](https://scavio.dev/docs/currys-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `search` 2. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.currys.search({ query: "samsung galaxy buds" })) as any;
+console.log(res.data.total, res.data.total_pages);
+for (const it of res.data.items.slice(0, 3)) console.log(it.id, it.name, it.price, it.was_price_text, it.rating);
+const item = (await client.currys.product({ id: 10274386 })) as any;
+console.log(item.data.name, item.data.price, item.data.save_text, item.data.was_price_text);
+const near = (await client.currys.stores({ lat: 53.4794, lng: -2.2453 })) as any;
+console.log(near.data.stores.slice(0, 3).map((s: any) => [s.name, s.distance_miles]));
+```
+
+Captured in December 2026: "samsung galaxy buds" matched 315 products on
+currys.co.uk. The JVC LT-40CR350 40-inch TV (id 10274386) was 169 GBP with
+"Save £50.99" and "Was £219.99 (from 06/05/26 to 29/09/26)" as shown by Currys.
+The nearest store to central Manchester was Manchester Arndale, 0.3 miles away.
+Every call raises the request timeout to `CURRYS_TIMEOUT` (180s) and never
+lowers a longer client timeout; failed calls and refused inputs are not
+charged, a not-found is charged.
+
+### [PcComponentes](https://scavio.dev/pccomponentes-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+PcComponentes (pccomponentes.com and its .pt, .fr, .it, .de and .be
+storefronts, chosen with `country`; Belgium in Dutch or French). Product search
+with seven sorts and price, condition, seller type and brand filters, one
+product in full (every offer, stock units and Spain store stock folded in,
+strike price and the site's own 30, 60 and 90-day lowest prices as shown by
+PcComponentes, PcComponentes' own review summary), product reviews, the
+category map, category and brand listings, the weekly top offers (Spain only)
+and one marketplace seller's store. Prices are EUR including VAT. 8 endpoints
+on `client.pccomponentes` (new in 0.122.0): `search`, `product`, `reviews`,
+`categories`, `category`, `brand`, `deals`, `seller`. See the
+[docs](https://scavio.dev/docs/pccomponentes-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.pccomponentes.search({ query: "ssd 1tb", sort: "price_asc", condition: "new" })) as any;
+console.log(res.data.total, res.data.total_pages);
+const item = (await client.pccomponentes.product({ product_id: 307638 })) as any;
+console.log(item.data.name, item.data.price, item.data.strike_price, item.data.stock_units, item.data.lowest_prices);
+for (const o of item.data.offers.slice(0, 3)) console.log(o.seller, o.price, o.availability);
+const fr = (await client.pccomponentes.product({ product_id: 307638, country: "fr" })) as any;
+console.log(fr.data.site, fr.data.price);
+```
+
+Captured in December 2026: "ssd 1tb" (new, by price) matched 289 products on
+pccomponentes.com. The Crucial BX500 1TB (product 307638) was 169.95 EUR with a
+PVPR of 196.33 EUR and 18 units in stock, and a 30-day lowest price of 172.07
+EUR, as shown by PcComponentes. Every call raises the request timeout to
+`PCCOMPONENTES_TIMEOUT` (180s) and never lowers a longer client timeout; failed
+calls and refused inputs are not charged, a not-found is charged.
+
+### [Albert Heijn](https://scavio.dev/albertheijn-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Albert Heijn (ah.nl, the Netherlands, and ah.be, Belgium, chosen with
+`country`; Dutch, EUR). Product search with the shop's eleven orders and brand,
+diet, allergy, Nutri-Score, price band, product type and Bonus filters, one
+product in full, this week's Bonus offers (and next week's from midweek) by
+Bonus category, the products of one Bonus group, the category tree, category
+listings, stores in a city and one store. Bonus prices and was prices are
+returned as shown by Albert Heijn; a Gall & Gall customer-card price is
+returned apart as `member_price`. The personal Bonus Box is not included. 8
+endpoints on `client.albertheijn` (new in 0.122.0): `search`, `product`,
+`bonus`, `bonusGroup`, `categories`, `category`, `stores`, `store`. See the
+[docs](https://scavio.dev/docs/albertheijn-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.albertheijn.search({ query: "kaas", sort: "PRICE_LOW_HIGH", bonus: true })) as any;
+console.log(res.data.total, res.data.total_pages);
+for (const it of res.data.items.slice(0, 3)) console.log(it.product_id, it.title, it.price, it.was_price, it.nutri_score);
+const bonus = (await client.albertheijn.bonus({ category: "kaas" })) as any;
+console.log(bonus.data.period, bonus.data.promotions.slice(0, 3).map((p: any) => [p.title, p.product_count]));
+const be = (await client.albertheijn.search({ query: "melk", country: "be" })) as any;
+console.log(be.data.country, be.data.total);
+```
+
+Captured in December 2026: "kaas" with the Bonus filter matched 87 products on
+ah.nl. Bonus week 49 (2026-11-30 to 2026-12-06) held 6 cheese promotions, among
+them "Alle Old Amsterdam" across 20 products. Every call raises the request
+timeout to `ALBERTHEIJN_TIMEOUT` (180s) and never lowers a longer client
+timeout; failed calls and refused inputs are not charged, a not-found is
+charged.
+
+### [Jumbo Supermarkten](https://scavio.dev/jumbo-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Jumbo Supermarkten (jumbo.com online groceries, the Netherlands, EUR). Product
+search with the shop's four orders (popularity, price, price per kg / l /
+piece) and category, brand, on-offer and attribute filters, one product in
+full, the current offers (week and season), the products of one promotion, the
+category tree one level at a time, category listings, stores near a town or
+city and one store. Offer prices are returned as shown by Jumbo. 8 endpoints on
+`client.jumbo` (new in 0.122.0): `search`, `product`, `offers`, `offer`,
+`categories`, `category`, `stores`, `store`. See the
+[docs](https://scavio.dev/docs/jumbo-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.jumbo.search({ query: "melk", sort: "unit_price_asc" })) as any;
+console.log(res.data.total, res.data.total_pages);
+for (const it of res.data.items.slice(0, 3)) console.log(it.sku, it.title, it.price, it.promo_price, it.unit_price, it.unit);
+const offers = (await client.jumbo.offers()) as any;
+console.log(offers.data.count, offers.data.groups);
+const near = (await client.jumbo.stores({ city: "Eindhoven" })) as any;
+```
+
+Captured in December 2026: "melk" matched 331 products. The offers page held
+165 promotions, 140 for the week and 25 for the season. Every call raises the
+request timeout to `JUMBO_TIMEOUT` (180s) and never lowers a longer client
+timeout; failed calls and refused inputs are not charged, a not-found is
+charged.
+
+### [JB Hi-Fi](https://scavio.dev/jbhifi-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+JB Hi-Fi (jbhifi.com.au, AUD, `country: "au"`, and jbhifi.co.nz, NZD,
+`country: "nz"`). Product search, collection (category), brand and deal listings
+with eight sorts and facet filters, one product in full, a product's
+availability at chosen stores or the stores nearest a postcode (in stock and on
+display flags per store; JB Hi-Fi shows no unit counts), the store list, the
+category menus, the current catalogues, search suggestions and product reviews.
+A was price is returned only when JB Hi-Fi shows one. SKUs and store ids differ
+between the two markets. 11 endpoints on `client.jbhifi` (new in 0.122.0):
+`search`, `product`, `storeStock`, `stores`, `category`, `brand`, `deals`,
+`categories`, `catalogues`, `suggestions`, `reviews`. See the
+[docs](https://scavio.dev/docs/jbhifi-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `storeStock` with a `postcode` 2, `reviews` by `sku` alone 2. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.jbhifi.search({ query: "airpods" })) as any;
+console.log(res.data.total, res.data.total_pages);
+for (const it of res.data.items.slice(0, 3)) console.log(it.sku, it.title, it.price, it.was_price, it.in_stock_store_count);
+const stock = (await client.jbhifi.storeStock({ handle: "apple-airpods-5", store_id: [99, 2] })) as any;
+console.log(stock.data.in_stock_count, stock.data.stores.map((s: any) => [s.name, s.in_stock, s.on_display]));
+const nz = (await client.jbhifi.search({ query: "airpods", country: "nz" })) as any;
+```
+
+Captured in December 2026: "airpods" matched 205 products on jbhifi.com.au.
+Apple AirPods 5 was 219 AUD and showed as in stock at 214 stores; both stores
+asked for (99 Claremont Quarter, WA, and 2 Camberwell, VIC) had it in stock.
+Every call raises the request timeout to `JBHIFI_TIMEOUT` (120s; `search`,
+`storeStock`, `stores`, `category`, `brand`, `deals`, `catalogues`, `reviews`
+`JBHIFI_SLOW_TIMEOUT`, 180s) and never lowers a longer client timeout; failed
+calls and refused inputs are not charged, a not-found is charged.
+
+### [El Corte Ingles](https://scavio.dev/elcorteingles-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+El Corte Ingles (elcorteingles.es, Spain, and elcorteingles.pt, Portugal,
+chosen with `country`; EUR). Product search with the site's ten sorts (search
+takes no filters), one product in full (variants, availability, delivery
+estimate, returns), a product's stock at stores of a Spanish province or at
+chosen stores (in stock and pickup flags with dates; El Corte Ingles shows no
+unit counts), the store list, the category tree, category and brand listings
+with facet filters, a category's discount page, search suggestions and reviews
+(Spain only). The struck price is the PVPR, the supplier's recommended retail
+price, returned as shown by El Corte Ingles. 10 endpoints on
+`client.elcorteingles` (new in 0.122.0): `search`, `product`, `storeStock`,
+`stores`, `categories`, `category`, `brand`, `deals`, `suggestions`, `reviews`.
+See the
+[docs](https://scavio.dev/docs/elcorteingles-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.elcorteingles.search({ query: "funda movil" })) as any;
+console.log(res.data.total, res.data.total_pages);
+const item = (await client.elcorteingles.product({ id: "A200840930" })) as any;
+console.log(item.data.title, item.data.price, item.data.pvpr, item.data.discount_percent);
+console.log(item.data.availability.delivery_date, item.data.seller.name);
+const stock = (await client.elcorteingles.storeStock({ id: "A200998377", province: "08" })) as any;
+console.log(stock.data.in_stock_count, stock.data.stores.slice(0, 3).map((s: any) => [s.name, s.in_stock, s.pickup_date]));
+```
+
+Captured in December 2026: the LG OLED48G66LS 48-inch TV (A200840930) was 1,149
+EUR with a PVPR of 1,899 EUR (39%) as shown by El Corte Ingles. A bath towel
+(A200998377) was in stock at 2 of the 7 stores of province 08 (Barcelona).
+Every call raises the request timeout to `ELCORTEINGLES_TIMEOUT` (180s) and
+never lowers a longer client timeout; failed calls and refused inputs are not
+charged, a not-found is charged.
+
+### [Big W](https://scavio.dev/bigw-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Big W (bigw.com.au, the Australian discount department store chain; AUD).
+Product search with six sorts and in-stock, category, brand, deal and sold-by
+filters, search suggestions, one product in full, prices for up to 150 product
+codes in one call, category and brand listings, the category tree, deal
+listings (clearance, price drop, big deal, lowest price in 7 or 14 days, new,
+special: Big W's own labels), stores near a postcode, suburb or point, and a
+product's stock at up to 10 stores (in stock, low stock or out of stock as Big
+W shows it; no unit counts) with delivery options for a postcode. Prices are
+national by default or per state (`state`); was prices, was dates, savings and
+labels are returned as shown by Big W. 10 endpoints on `client.bigw` (new in
+0.122.0): `search`, `suggestions`, `product`, `prices`, `category`,
+`categories`, `brand`, `deals`, `stores`, `storeStock`. See the
+[docs](https://scavio.dev/docs/bigw-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call; `product` 2; `storeStock` 2, 3 with a `delivery_postcode` and no `delivery_suburb`. `credits_used` in the response is what was charged.
+
+```typescript
+const res = (await client.bigw.search({ query: "air fryer", sort: "price_asc" })) as any;
+console.log(res.data.total, res.data.max_page);
+const prices = (await client.bigw.prices({ codes: ["6000502", "6017521", "447607"], state: "WA" })) as any;
+console.log(prices.data.items.map((i: any) => [i.code, i.name, i.price, i.was_price]));
+const stock = (await client.bigw.storeStock({ code: "6017521", store_id: ["0130", "0121"], delivery_postcode: "2171" })) as any;
+console.log(stock.data.in_stock_count, stock.data.stores.map((s: any) => [s.store_id, s.in_store_status]));
+const clearance = (await client.bigw.deals({ type: "clearance" })) as any;
+```
+
+Captured in December 2026: "air fryer" matched 3,639 products. The Breville
+Easy Flow kettle (code 6000502) was 69 AUD in WA. Product 6017521 showed as in
+stock at both stores asked for, with a minimum delivery fee of 8 AUD to
+postcode 2171. Every call raises the request timeout to `BIGW_TIMEOUT` (120s;
+`product`, `categories`, `storeStock` `BIGW_SLOW_TIMEOUT`, 180s) and never
+lowers a longer client timeout; failed calls and refused inputs are not
+charged, a not-found is charged.
 
 ### YouTube
 

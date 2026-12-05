@@ -1549,6 +1549,146 @@ export type {
   MarktplaatsSuggestionsOptions,
   MarktplaatsPriceGuideOptions,
 } from "./namespaces/marktplaats.js";
+export { CdiscountNamespace, CDISCOUNT_TIMEOUT, CDISCOUNT_SLOW_TIMEOUT } from "./namespaces/cdiscount.js";
+export type {
+  CdiscountSearchOptions,
+  CdiscountProductOptions,
+  CdiscountOffersOptions,
+  CdiscountCategoryOptions,
+  CdiscountSellerOptions,
+} from "./namespaces/cdiscount.js";
+export { OttoNamespace, OTTO_TIMEOUT } from "./namespaces/otto.js";
+export type {
+  OttoSearchOptions,
+  OttoFiltersOptions,
+  OttoCategoryOptions,
+  OttoCategoriesOptions,
+  OttoDealsOptions,
+  OttoProductOptions,
+  OttoReviewsOptions,
+  OttoSuggestionsOptions,
+  OttoSellerOptions,
+} from "./namespaces/otto.js";
+export { MediaMarktNamespace, MEDIAMARKT_TIMEOUT } from "./namespaces/mediamarkt.js";
+export type {
+  MediaMarktSearchOptions,
+  MediaMarktCategoryOptions,
+  MediaMarktCategoriesOptions,
+  MediaMarktProductOptions,
+  MediaMarktDealsOptions,
+  MediaMarktBrandOptions,
+  MediaMarktStoresOptions,
+  MediaMarktStoreOptions,
+} from "./namespaces/mediamarkt.js";
+export { FnacNamespace, FNAC_TIMEOUT } from "./namespaces/fnac.js";
+export type {
+  FnacSearchOptions,
+  FnacCategoryOptions,
+  FnacCategoriesOptions,
+  FnacDealsOptions,
+  FnacProductOptions,
+  FnacOffersOptions,
+  FnacReviewsOptions,
+  FnacStoreStockOptions,
+  FnacStoresOptions,
+} from "./namespaces/fnac.js";
+export { DartyNamespace, DARTY_TIMEOUT } from "./namespaces/darty.js";
+export type {
+  DartySearchOptions,
+  DartyCategoryOptions,
+  DartyCategoriesOptions,
+  DartyDealsOptions,
+  DartyProductOptions,
+  DartyOffersOptions,
+  DartyReviewsOptions,
+  DartyStoreStockOptions,
+  DartyStoreOptions,
+  DartyStoresOptions,
+  DartySuggestionsOptions,
+} from "./namespaces/darty.js";
+export { CurrysNamespace, CURRYS_TIMEOUT } from "./namespaces/currys.js";
+export type {
+  CurrysSearchOptions,
+  CurrysCategoryOptions,
+  CurrysProductOptions,
+  CurrysReviewsOptions,
+  CurrysStoresOptions,
+  CurrysSuggestionsOptions,
+  CurrysCategoriesOptions,
+} from "./namespaces/currys.js";
+export { PcComponentesNamespace, PCCOMPONENTES_TIMEOUT } from "./namespaces/pccomponentes.js";
+export type {
+  PcComponentesSearchOptions,
+  PcComponentesProductOptions,
+  PcComponentesReviewsOptions,
+  PcComponentesCategoriesOptions,
+  PcComponentesCategoryOptions,
+  PcComponentesBrandOptions,
+  PcComponentesDealsOptions,
+  PcComponentesSellerOptions,
+} from "./namespaces/pccomponentes.js";
+export { AlbertHeijnNamespace, ALBERTHEIJN_TIMEOUT } from "./namespaces/albertheijn.js";
+export type {
+  AlbertHeijnSearchOptions,
+  AlbertHeijnProductOptions,
+  AlbertHeijnBonusOptions,
+  AlbertHeijnBonusGroupOptions,
+  AlbertHeijnCategoriesOptions,
+  AlbertHeijnCategoryOptions,
+  AlbertHeijnStoresOptions,
+  AlbertHeijnStoreOptions,
+} from "./namespaces/albertheijn.js";
+export { JumboNamespace, JUMBO_TIMEOUT } from "./namespaces/jumbo.js";
+export type {
+  JumboSearchOptions,
+  JumboProductOptions,
+  JumboOffersOptions,
+  JumboOfferOptions,
+  JumboCategoriesOptions,
+  JumboCategoryOptions,
+  JumboStoresOptions,
+  JumboStoreOptions,
+} from "./namespaces/jumbo.js";
+export { JbHifiNamespace, JBHIFI_TIMEOUT, JBHIFI_SLOW_TIMEOUT } from "./namespaces/jbhifi.js";
+export type {
+  JbHifiSearchOptions,
+  JbHifiProductOptions,
+  JbHifiStoreStockOptions,
+  JbHifiStoresOptions,
+  JbHifiCategoryOptions,
+  JbHifiBrandOptions,
+  JbHifiDealsOptions,
+  JbHifiCategoriesOptions,
+  JbHifiCataloguesOptions,
+  JbHifiSuggestionsOptions,
+  JbHifiReviewsOptions,
+} from "./namespaces/jbhifi.js";
+export { ElCorteInglesNamespace, ELCORTEINGLES_TIMEOUT } from "./namespaces/elcorteingles.js";
+export type {
+  ElCorteInglesSearchOptions,
+  ElCorteInglesProductOptions,
+  ElCorteInglesStoreStockOptions,
+  ElCorteInglesStoresOptions,
+  ElCorteInglesCategoriesOptions,
+  ElCorteInglesCategoryOptions,
+  ElCorteInglesBrandOptions,
+  ElCorteInglesDealsOptions,
+  ElCorteInglesSuggestionsOptions,
+  ElCorteInglesReviewsOptions,
+} from "./namespaces/elcorteingles.js";
+export { BigWNamespace, BIGW_TIMEOUT, BIGW_SLOW_TIMEOUT } from "./namespaces/bigw.js";
+export type {
+  BigWSearchOptions,
+  BigWSuggestionsOptions,
+  BigWProductOptions,
+  BigWPricesOptions,
+  BigWCategoryOptions,
+  BigWCategoriesOptions,
+  BigWBrandOptions,
+  BigWDealsOptions,
+  BigWStoresOptions,
+  BigWStoreStockOptions,
+} from "./namespaces/bigw.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
