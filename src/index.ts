@@ -1797,6 +1797,21 @@ export type {
   GrailedDesignersOptions,
   GrailedCategoriesOptions,
 } from "./namespaces/grailed.js";
+export { CurtsyNamespace, CURTSY_TIMEOUT } from "./namespaces/curtsy.js";
+export type {
+  CurtsySearchOptions,
+  CurtsyProductOptions,
+  CurtsySimilarOptions,
+  CurtsyBrandOptions,
+  CurtsyCategoryOptions,
+  CurtsyCollectionOptions,
+  CurtsyClosetOptions,
+  CurtsySellerReviewsOptions,
+  CurtsyBrandsOptions,
+  CurtsyCategoriesOptions,
+  CurtsySuggestionsOptions,
+  CurtsyTrendingOptions,
+} from "./namespaces/curtsy.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
