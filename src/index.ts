@@ -1942,6 +1942,17 @@ export type {
   TjmaxxStoresOptions,
   TjmaxxStoreOptions,
 } from "./namespaces/tjmaxx.js";
+export { AlbertsonsNamespace, ALBERTSONS_TIMEOUT } from "./namespaces/albertsons.js";
+export type {
+  AlbertsonsBanner,
+  AlbertsonsBannerOptions,
+  AlbertsonsProductOptions,
+  AlbertsonsDepartmentOptions,
+  AlbertsonsCategoriesOptions,
+  AlbertsonsStoresOptions,
+  AlbertsonsWeeklyAdOptions,
+  AlbertsonsSuggestionsOptions,
+} from "./namespaces/albertsons.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
