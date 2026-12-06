@@ -1954,6 +1954,19 @@ export type {
   SkatewarehouseItemOptions,
   SkatewarehouseProductOptions,
 } from "./namespaces/skatewarehouse.js";
+export { BooksamillionNamespace, BOOKSAMILLION_TIMEOUT } from "./namespaces/booksamillion.js";
+export type {
+  BooksamillionSort,
+  BooksamillionFilter,
+  BooksamillionListOptions,
+  BooksamillionSearchOptions,
+  BooksamillionDealsOptions,
+  BooksamillionItemOptions,
+  BooksamillionStoreStockOptions,
+  BooksamillionStoresOptions,
+  BooksamillionListsOptions,
+  BooksamillionReviewsOptions,
+} from "./namespaces/booksamillion.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
