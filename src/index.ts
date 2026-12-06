@@ -1894,6 +1894,21 @@ export type {
   FivebelowStoreOptions,
   FivebelowSuggestionsOptions,
 } from "./namespaces/fivebelow.js";
+export { FamilydollarNamespace, FAMILYDOLLAR_TIMEOUT } from "./namespaces/familydollar.js";
+export type {
+  FamilydollarSort,
+  FamilydollarDeals,
+  FamilydollarListOptions,
+  FamilydollarSearchOptions,
+  FamilydollarCategoryOptions,
+  FamilydollarCategoriesOptions,
+  FamilydollarItemOptions,
+  FamilydollarStoreStockOptions,
+  FamilydollarStoresOptions,
+  FamilydollarStoreOptions,
+  FamilydollarCouponsOptions,
+  FamilydollarWeeklyAdOptions,
+} from "./namespaces/familydollar.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
