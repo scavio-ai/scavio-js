@@ -203,6 +203,7 @@ import { SkatewarehouseNamespace } from "./namespaces/skatewarehouse.js";
 import { BooksamillionNamespace } from "./namespaces/booksamillion.js";
 import { DisneystoreNamespace } from "./namespaces/disneystore.js";
 import { BuildabearNamespace } from "./namespaces/buildabear.js";
+import { HallmarkNamespace } from "./namespaces/hallmark.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -564,6 +565,7 @@ export class Scavio extends ScavioCore {
   readonly booksamillion: BooksamillionNamespace;
   readonly disneystore: DisneystoreNamespace;
   readonly buildabear: BuildabearNamespace;
+  readonly hallmark: HallmarkNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -842,6 +844,7 @@ export class Scavio extends ScavioCore {
     this.booksamillion = new BooksamillionNamespace(this);
     this.disneystore = new DisneystoreNamespace(this);
     this.buildabear = new BuildabearNamespace(this);
+    this.hallmark = new HallmarkNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

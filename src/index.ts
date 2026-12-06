@@ -1997,6 +1997,24 @@ export type {
   BuildabearSuggestionsOptions,
   BuildabearCategoriesOptions,
 } from "./namespaces/buildabear.js";
+export { HallmarkNamespace, HALLMARK_TIMEOUT } from "./namespaces/hallmark.js";
+export type {
+  HallmarkCountry,
+  HallmarkSort,
+  HallmarkReviewSort,
+  HallmarkFilters,
+  HallmarkGridOptions,
+  HallmarkSearchOptions,
+  HallmarkListingOptions,
+  HallmarkProductRef,
+  HallmarkProductOptions,
+  HallmarkPlaceOptions,
+  HallmarkStoresOptions,
+  HallmarkStoreAvailabilityOptions,
+  HallmarkReviewsOptions,
+  HallmarkSuggestionsOptions,
+  HallmarkCategoriesOptions,
+} from "./namespaces/hallmark.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
