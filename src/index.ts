@@ -1830,6 +1830,17 @@ export type {
   ReverbBrandsOptions,
   ReverbCategoriesOptions,
 } from "./namespaces/reverb.js";
+export { ShopifyNamespace, SHOPIFY_TIMEOUT } from "./namespaces/shopify.js";
+export type {
+  ShopifyStoreOptions,
+  ShopifyProductsOptions,
+  ShopifyProductOptions,
+  ShopifyCollectionsOptions,
+  ShopifyCollectionProductsOptions,
+  ShopifySearchOptions,
+  ShopifySuggestionsOptions,
+  ShopifyRecommendationsOptions,
+} from "./namespaces/shopify.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
