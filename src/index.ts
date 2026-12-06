@@ -2015,6 +2015,24 @@ export type {
   HallmarkSuggestionsOptions,
   HallmarkCategoriesOptions,
 } from "./namespaces/hallmark.js";
+export { EntertainmentearthNamespace, ENTERTAINMENTEARTH_TIMEOUT } from "./namespaces/entertainmentearth.js";
+export type {
+  EntertainmentearthCountry,
+  EntertainmentearthSort,
+  EntertainmentearthPageSize,
+  EntertainmentearthAvailability,
+  EntertainmentearthCategoryKind,
+  EntertainmentearthDealSection,
+  EntertainmentearthFilters,
+  EntertainmentearthGridOptions,
+  EntertainmentearthSearchOptions,
+  EntertainmentearthListingOptions,
+  EntertainmentearthProductOptions,
+  EntertainmentearthCategoriesOptions,
+  EntertainmentearthDealsOptions,
+  EntertainmentearthDropZoneOptions,
+  EntertainmentearthSuggestionsOptions,
+} from "./namespaces/entertainmentearth.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
