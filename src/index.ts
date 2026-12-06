@@ -2033,6 +2033,22 @@ export type {
   EntertainmentearthDropZoneOptions,
   EntertainmentearthSuggestionsOptions,
 } from "./namespaces/entertainmentearth.js";
+export { JourneysNamespace, JOURNEYS_TIMEOUT } from "./namespaces/journeys.js";
+export type {
+  JourneysCountry,
+  JourneysSort,
+  JourneysFilters,
+  JourneysGridOptions,
+  JourneysSearchOptions,
+  JourneysCategoryOptions,
+  JourneysBrandOptions,
+  JourneysProductOptions,
+  JourneysStoreStockOptions,
+  JourneysStoresOptions,
+  JourneysStoreOptions,
+  JourneysSuggestionsOptions,
+  JourneysReviewsOptions,
+} from "./namespaces/journeys.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
