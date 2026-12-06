@@ -1841,6 +1841,20 @@ export type {
   ShopifySuggestionsOptions,
   ShopifyRecommendationsOptions,
 } from "./namespaces/shopify.js";
+export { HottopicNamespace, HOTTOPIC_TIMEOUT } from "./namespaces/hottopic.js";
+export type {
+  HottopicBrand,
+  HottopicSort,
+  HottopicFilterValue,
+  HottopicSearchOptions,
+  HottopicCategoryOptions,
+  HottopicCategoriesOptions,
+  HottopicProductOptions,
+  HottopicSuggestionsOptions,
+  HottopicStoresOptions,
+  HottopicStoreStockOptions,
+  HottopicReviewsOptions,
+} from "./namespaces/hottopic.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,

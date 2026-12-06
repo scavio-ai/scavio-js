@@ -190,6 +190,7 @@ import { GrailedNamespace } from "./namespaces/grailed.js";
 import { CurtsyNamespace } from "./namespaces/curtsy.js";
 import { ReverbNamespace } from "./namespaces/reverb.js";
 import { ShopifyNamespace } from "./namespaces/shopify.js";
+import { HottopicNamespace } from "./namespaces/hottopic.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -538,6 +539,7 @@ export class Scavio extends ScavioCore {
   readonly curtsy: CurtsyNamespace;
   readonly reverb: ReverbNamespace;
   readonly shopify: ShopifyNamespace;
+  readonly hottopic: HottopicNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -803,6 +805,7 @@ export class Scavio extends ScavioCore {
     this.curtsy = new CurtsyNamespace(this);
     this.reverb = new ReverbNamespace(this);
     this.shopify = new ShopifyNamespace(this);
+    this.hottopic = new HottopicNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
