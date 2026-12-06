@@ -1855,6 +1855,19 @@ export type {
   HottopicStoreStockOptions,
   HottopicReviewsOptions,
 } from "./namespaces/hottopic.js";
+export { SpencersNamespace, SPENCERS_TIMEOUT } from "./namespaces/spencers.js";
+export type {
+  SpencersBrand,
+  SpencersSort,
+  SpencersSearchOptions,
+  SpencersCategoryOptions,
+  SpencersCategoriesOptions,
+  SpencersProductOptions,
+  SpencersSuggestionsOptions,
+  SpencersStoresOptions,
+  SpencersStoreStockOptions,
+  SpencersReviewsOptions,
+} from "./namespaces/spencers.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
