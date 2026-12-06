@@ -1967,6 +1967,20 @@ export type {
   BooksamillionListsOptions,
   BooksamillionReviewsOptions,
 } from "./namespaces/booksamillion.js";
+export { DisneystoreNamespace, DISNEYSTORE_TIMEOUT } from "./namespaces/disneystore.js";
+export type {
+  DisneystoreCountry,
+  DisneystoreSort,
+  DisneystoreFilterName,
+  DisneystoreFilters,
+  DisneystoreGridOptions,
+  DisneystoreSearchOptions,
+  DisneystoreListingOptions,
+  DisneystoreItemOptions,
+  DisneystoreAvailabilityOptions,
+  DisneystoreSuggestionsOptions,
+  DisneystoreCategoriesOptions,
+} from "./namespaces/disneystore.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
