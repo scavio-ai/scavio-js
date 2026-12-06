@@ -8871,7 +8871,11 @@ sort menu; Clearance is a category); the site's category map (650
 paths); one product by `slug` or product `url` with every variant
 (sku, which is Five Below's item number, UPC, price, color, style,
 size, the site's product and price state, order limit, release date);
-exact units per SKU of one product at one store and at the online ship
+`avg_units_sold_past_7_days` and `avg_units_sold_past_14_days` on the
+product and on search and category rows are Five Below's own published
+average units sold over the past 7 / 14 days, as given by the site;
+Scavio derives nothing from them (a listing normally carries only the
+7-day figure; product has both); exact units per SKU of one product at one store and at the online ship
 center, as Five Below's product page shows them; the store directory
 (by `state` its cities, by `state` and `city` or a directory link its
 stores, with the stores' public phones and weekly hours); one store by
