@@ -11,7 +11,7 @@ import type { Scavio } from "../client.js";
 // Failed calls and refused inputs are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms) for every hottopic call (reviews answer in 30 to 80 s). */
-export const HOTTOPIC_TIMEOUT = 120_000;
+export const HOTTOPIC_TIMEOUT = 180_000;
 
 /** hottopic (default; hottopic.com) or boxlunch (boxlunch.com). */
 export type HottopicBrand = "hottopic" | "boxlunch";

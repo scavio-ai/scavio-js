@@ -102,7 +102,7 @@ describe("hottopic namespace", () => {
   });
 
   it("timeout", () => {
-    expect(HOTTOPIC_TIMEOUT).toBe(120_000);
+    expect(HOTTOPIC_TIMEOUT).toBe(180_000);
   });
 
   it.each(ENDPOINTS.filter((r, i, all) => all.findIndex((x) => x[0] === r[0]) === i))(

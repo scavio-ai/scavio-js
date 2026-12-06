@@ -8679,7 +8679,7 @@ ship to store and 3 unavailable; the nearest, Kings Plaza (store 0809,
 0.55 miles), showed Low Stock, ready for pickup in 3 - 4 hours. The
 hoodie had 6 ratings (5 with text) averaging 5, and the 5 newest came
 back, the latest dated 2026-12-02 from a verified purchaser.
-Every call raises the request timeout to `HOTTOPIC_TIMEOUT` (120s; reviews
+Every call raises the request timeout to `HOTTOPIC_TIMEOUT` (180s; reviews
 take 30 to 80 seconds) and never lowers a longer client timeout; failed
 calls and refused inputs are not charged, a not-found is charged.
 
