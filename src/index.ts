@@ -1882,6 +1882,18 @@ export type {
   PartycityReviewsOptions,
   PartycityDealsOptions,
 } from "./namespaces/partycity.js";
+export { FivebelowNamespace, FIVEBELOW_TIMEOUT } from "./namespaces/fivebelow.js";
+export type {
+  FivebelowCategorySort,
+  FivebelowSearchOptions,
+  FivebelowCategoryOptions,
+  FivebelowCategoriesOptions,
+  FivebelowProductOptions,
+  FivebelowStoreStockOptions,
+  FivebelowStoresOptions,
+  FivebelowStoreOptions,
+  FivebelowSuggestionsOptions,
+} from "./namespaces/fivebelow.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
