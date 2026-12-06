@@ -2066,6 +2066,21 @@ export type {
   PacsunStoreOptions,
   PacsunSuggestionsOptions,
 } from "./namespaces/pacsun.js";
+export { RackroomshoesNamespace, RACKROOMSHOES_TIMEOUT } from "./namespaces/rackroomshoes.js";
+export type {
+  RackroomshoesCountry,
+  RackroomshoesSort,
+  RackroomshoesFilters,
+  RackroomshoesGridOptions,
+  RackroomshoesSearchOptions,
+  RackroomshoesCategoryOptions,
+  RackroomshoesSaleOptions,
+  RackroomshoesBrandOptions,
+  RackroomshoesProductOptions,
+  RackroomshoesReviewsOptions,
+  RackroomshoesStoresOptions,
+  RackroomshoesStoreStockOptions,
+} from "./namespaces/rackroomshoes.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,

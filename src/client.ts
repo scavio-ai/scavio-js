@@ -207,6 +207,7 @@ import { HallmarkNamespace } from "./namespaces/hallmark.js";
 import { EntertainmentearthNamespace } from "./namespaces/entertainmentearth.js";
 import { JourneysNamespace } from "./namespaces/journeys.js";
 import { PacsunNamespace } from "./namespaces/pacsun.js";
+import { RackroomshoesNamespace } from "./namespaces/rackroomshoes.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -572,6 +573,7 @@ export class Scavio extends ScavioCore {
   readonly entertainmentearth: EntertainmentearthNamespace;
   readonly journeys: JourneysNamespace;
   readonly pacsun: PacsunNamespace;
+  readonly rackroomshoes: RackroomshoesNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -854,6 +856,7 @@ export class Scavio extends ScavioCore {
     this.entertainmentearth = new EntertainmentearthNamespace(this);
     this.journeys = new JourneysNamespace(this);
     this.pacsun = new PacsunNamespace(this);
+    this.rackroomshoes = new RackroomshoesNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
