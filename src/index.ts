@@ -1981,6 +1981,22 @@ export type {
   DisneystoreSuggestionsOptions,
   DisneystoreCategoriesOptions,
 } from "./namespaces/disneystore.js";
+export { BuildabearNamespace, BUILDABEAR_TIMEOUT } from "./namespaces/buildabear.js";
+export type {
+  BuildabearCountry,
+  BuildabearSort,
+  BuildabearRadius,
+  BuildabearFilters,
+  BuildabearGridOptions,
+  BuildabearSearchOptions,
+  BuildabearListingOptions,
+  BuildabearProductOptions,
+  BuildabearPlaceOptions,
+  BuildabearStoresOptions,
+  BuildabearStoreAvailabilityOptions,
+  BuildabearSuggestionsOptions,
+  BuildabearCategoriesOptions,
+} from "./namespaces/buildabear.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
