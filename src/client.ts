@@ -195,6 +195,7 @@ import { SpencersNamespace } from "./namespaces/spencers.js";
 import { PartycityNamespace } from "./namespaces/partycity.js";
 import { FivebelowNamespace } from "./namespaces/fivebelow.js";
 import { FamilydollarNamespace } from "./namespaces/familydollar.js";
+import { OfficedepotNamespace } from "./namespaces/officedepot.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -548,6 +549,7 @@ export class Scavio extends ScavioCore {
   readonly partycity: PartycityNamespace;
   readonly fivebelow: FivebelowNamespace;
   readonly familydollar: FamilydollarNamespace;
+  readonly officedepot: OfficedepotNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -818,6 +820,7 @@ export class Scavio extends ScavioCore {
     this.partycity = new PartycityNamespace(this);
     this.fivebelow = new FivebelowNamespace(this);
     this.familydollar = new FamilydollarNamespace(this);
+    this.officedepot = new OfficedepotNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

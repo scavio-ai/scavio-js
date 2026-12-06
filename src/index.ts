@@ -1909,6 +1909,16 @@ export type {
   FamilydollarCouponsOptions,
   FamilydollarWeeklyAdOptions,
 } from "./namespaces/familydollar.js";
+export { OfficedepotNamespace, OFFICEDEPOT_TIMEOUT } from "./namespaces/officedepot.js";
+export type {
+  OfficedepotSort,
+  OfficedepotListOptions,
+  OfficedepotSearchOptions,
+  OfficedepotCategoryOptions,
+  OfficedepotItemOptions,
+  OfficedepotSuggestionsOptions,
+  OfficedepotStoreOptions,
+} from "./namespaces/officedepot.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
