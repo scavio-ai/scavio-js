@@ -199,6 +199,7 @@ import { OfficedepotNamespace } from "./namespaces/officedepot.js";
 import { QuillNamespace } from "./namespaces/quill.js";
 import { TjmaxxNamespace } from "./namespaces/tjmaxx.js";
 import { AlbertsonsNamespace } from "./namespaces/albertsons.js";
+import { SkatewarehouseNamespace } from "./namespaces/skatewarehouse.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -556,6 +557,7 @@ export class Scavio extends ScavioCore {
   readonly quill: QuillNamespace;
   readonly tjmaxx: TjmaxxNamespace;
   readonly albertsons: AlbertsonsNamespace;
+  readonly skatewarehouse: SkatewarehouseNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -830,6 +832,7 @@ export class Scavio extends ScavioCore {
     this.quill = new QuillNamespace(this);
     this.tjmaxx = new TjmaxxNamespace(this);
     this.albertsons = new AlbertsonsNamespace(this);
+    this.skatewarehouse = new SkatewarehouseNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

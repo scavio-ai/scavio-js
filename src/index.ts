@@ -1943,6 +1943,17 @@ export type {
   TjmaxxStoreOptions,
 } from "./namespaces/tjmaxx.js";
 export { AlbertsonsNamespace, ALBERTSONS_TIMEOUT } from "./namespaces/albertsons.js";
+export { SkatewarehouseNamespace, SKATEWAREHOUSE_TIMEOUT } from "./namespaces/skatewarehouse.js";
+export type {
+  SkatewarehouseSort,
+  SkatewarehousePageSize,
+  SkatewarehouseFilter,
+  SkatewarehouseListOptions,
+  SkatewarehouseSearchOptions,
+  SkatewarehouseCategoryOptions,
+  SkatewarehouseItemOptions,
+  SkatewarehouseProductOptions,
+} from "./namespaces/skatewarehouse.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
