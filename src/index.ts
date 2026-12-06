@@ -1919,6 +1919,17 @@ export type {
   OfficedepotSuggestionsOptions,
   OfficedepotStoreOptions,
 } from "./namespaces/officedepot.js";
+export { QuillNamespace, QUILL_TIMEOUT } from "./namespaces/quill.js";
+export type {
+  QuillSort,
+  QuillReviewSort,
+  QuillListOptions,
+  QuillSearchOptions,
+  QuillCategoryOptions,
+  QuillItemOptions,
+  QuillReviewsOptions,
+  QuillSuggestionsOptions,
+} from "./namespaces/quill.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
