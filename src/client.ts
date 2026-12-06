@@ -192,6 +192,7 @@ import { ReverbNamespace } from "./namespaces/reverb.js";
 import { ShopifyNamespace } from "./namespaces/shopify.js";
 import { HottopicNamespace } from "./namespaces/hottopic.js";
 import { SpencersNamespace } from "./namespaces/spencers.js";
+import { PartycityNamespace } from "./namespaces/partycity.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -542,6 +543,7 @@ export class Scavio extends ScavioCore {
   readonly shopify: ShopifyNamespace;
   readonly hottopic: HottopicNamespace;
   readonly spencers: SpencersNamespace;
+  readonly partycity: PartycityNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -809,6 +811,7 @@ export class Scavio extends ScavioCore {
     this.shopify = new ShopifyNamespace(this);
     this.hottopic = new HottopicNamespace(this);
     this.spencers = new SpencersNamespace(this);
+    this.partycity = new PartycityNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
