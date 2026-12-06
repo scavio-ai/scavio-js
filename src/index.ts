@@ -1930,6 +1930,18 @@ export type {
   QuillReviewsOptions,
   QuillSuggestionsOptions,
 } from "./namespaces/quill.js";
+export { TjmaxxNamespace, TJMAXX_TIMEOUT } from "./namespaces/tjmaxx.js";
+export type {
+  TjmaxxSort,
+  TjmaxxStoreFeature,
+  TjmaxxListOptions,
+  TjmaxxSearchOptions,
+  TjmaxxCategoryOptions,
+  TjmaxxItemOptions,
+  TjmaxxProductOptions,
+  TjmaxxStoresOptions,
+  TjmaxxStoreOptions,
+} from "./namespaces/tjmaxx.js";
 export { MercariNamespace, MERCARI_TIMEOUT } from "./namespaces/mercari.js";
 export type {
   MercariCountry,
