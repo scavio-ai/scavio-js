@@ -222,6 +222,7 @@ import { TitleistNamespace } from "./namespaces/titleist.js";
 import { TaylormadeNamespace } from "./namespaces/taylormade.js";
 import { HarleydavidsonNamespace } from "./namespaces/harleydavidson.js";
 import { StoneislandNamespace } from "./namespaces/stoneisland.js";
+import { LouisvuittonNamespace } from "./namespaces/louisvuitton.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -602,6 +603,7 @@ export class Scavio extends ScavioCore {
   readonly taylormade: TaylormadeNamespace;
   readonly harleydavidson: HarleydavidsonNamespace;
   readonly stoneisland: StoneislandNamespace;
+  readonly louisvuitton: LouisvuittonNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -899,6 +901,7 @@ export class Scavio extends ScavioCore {
     this.taylormade = new TaylormadeNamespace(this);
     this.harleydavidson = new HarleydavidsonNamespace(this);
     this.stoneisland = new StoneislandNamespace(this);
+    this.louisvuitton = new LouisvuittonNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

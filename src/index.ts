@@ -2249,6 +2249,14 @@ export type {
   StoneislandStoreAvailabilityOptions,
   StoneislandStoresOptions,
 } from "./namespaces/stoneisland.js";
+export { LouisvuittonNamespace, LOUISVUITTON_TIMEOUT } from "./namespaces/louisvuitton.js";
+export type {
+  LouisvuittonCountry,
+  LouisvuittonCategoriesOptions,
+  LouisvuittonCategoryOptions,
+  LouisvuittonProductOptions,
+  LouisvuittonStoresOptions,
+} from "./namespaces/louisvuitton.js";
 export type {
   CoachBrand,
   CoachCountry,
