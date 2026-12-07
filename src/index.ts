@@ -2275,6 +2275,15 @@ export type {
   HersheysReviewsOptions,
   HersheysSuggestionsOptions,
 } from "./namespaces/hersheys.js";
+export { AsicsNamespace, ASICS_TIMEOUT } from "./namespaces/asics.js";
+export type {
+  AsicsCountry,
+  AsicsSort,
+  AsicsSearchOptions,
+  AsicsCategoryOptions,
+  AsicsCategoriesOptions,
+  AsicsProductOptions,
+} from "./namespaces/asics.js";
 export type {
   CoachBrand,
   CoachCountry,
