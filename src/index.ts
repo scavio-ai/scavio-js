@@ -2137,6 +2137,28 @@ export type {
   AdidasStoresOptions,
   AdidasStoreStockOptions,
 } from "./namespaces/adidas.js";
+export { CoachNamespace } from "./namespaces/coach.js";
+export type {
+  CoachBrand,
+  CoachCountry,
+  CoachLanguage,
+  CoachSearchSort,
+  CoachCategorySort,
+  CoachReviewSort,
+  CoachStoreRadius,
+  CoachFilters,
+  CoachMarketOptions,
+  CoachUsOptions,
+  CoachSearchOptions,
+  CoachCategoryOptions,
+  CoachCategoriesOptions,
+  CoachProductOptions,
+  CoachInventoryOptions,
+  CoachStoreStockOptions,
+  CoachStoresOptions,
+  CoachReviewsOptions,
+  CoachSuggestionsOptions,
+} from "./namespaces/coach.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
