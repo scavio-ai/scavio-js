@@ -215,6 +215,7 @@ import { AdidasNamespace } from "./namespaces/adidas.js";
 import { CoachNamespace } from "./namespaces/coach.js";
 import { CrocsNamespace } from "./namespaces/crocs.js";
 import { OnrunningNamespace } from "./namespaces/onrunning.js";
+import { UnderarmourNamespace } from "./namespaces/underarmour.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -588,6 +589,7 @@ export class Scavio extends ScavioCore {
   readonly coach: CoachNamespace;
   readonly crocs: CrocsNamespace;
   readonly onrunning: OnrunningNamespace;
+  readonly underarmour: UnderarmourNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -878,6 +880,7 @@ export class Scavio extends ScavioCore {
     this.coach = new CoachNamespace(this);
     this.crocs = new CrocsNamespace(this);
     this.onrunning = new OnrunningNamespace(this);
+    this.underarmour = new UnderarmourNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

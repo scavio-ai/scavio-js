@@ -2160,6 +2160,17 @@ export type {
   OnrunningProductOptions,
   OnrunningStoresOptions,
 } from "./namespaces/onrunning.js";
+export { UnderarmourNamespace, UNDERARMOUR_TIMEOUT } from "./namespaces/underarmour.js";
+export type {
+  UnderarmourCountry,
+  UnderarmourSort,
+  UnderarmourFilters,
+  UnderarmourSearchOptions,
+  UnderarmourProductOptions,
+  UnderarmourReviewsOptions,
+  UnderarmourStoresOptions,
+  UnderarmourStoreOptions,
+} from "./namespaces/underarmour.js";
 export type {
   CoachBrand,
   CoachCountry,
