@@ -2149,6 +2149,17 @@ export type {
   CrocsCategoryOptions,
   CrocsProductOptions,
 } from "./namespaces/crocs.js";
+export { OnrunningNamespace, ONRUNNING_TIMEOUT } from "./namespaces/onrunning.js";
+export type {
+  OnrunningCountry,
+  OnrunningLanguage,
+  OnrunningSort,
+  OnrunningFilters,
+  OnrunningSearchOptions,
+  OnrunningCategoryOptions,
+  OnrunningProductOptions,
+  OnrunningStoresOptions,
+} from "./namespaces/onrunning.js";
 export type {
   CoachBrand,
   CoachCountry,
