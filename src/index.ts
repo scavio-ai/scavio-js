@@ -2225,6 +2225,16 @@ export type {
   TaylormadeReviewsOptions,
   TaylormadeSuggestionsOptions,
 } from "./namespaces/taylormade.js";
+export { HarleydavidsonNamespace, HARLEYDAVIDSON_TIMEOUT } from "./namespaces/harleydavidson.js";
+export type {
+  HarleydavidsonCountry,
+  HarleydavidsonLanguage,
+  HarleydavidsonSort,
+  HarleydavidsonFilters,
+  HarleydavidsonSearchOptions,
+  HarleydavidsonCategoryOptions,
+  HarleydavidsonProductOptions,
+} from "./namespaces/harleydavidson.js";
 export type {
   CoachBrand,
   CoachCountry,
