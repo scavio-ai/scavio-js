@@ -64,7 +64,7 @@ export interface GoogleSearchOptions {
   [key: string]: unknown;
 }
 
-/** search() with resolve_goto waits for Google's redirects: up to about 4 minutes. */
+/** search() and customSearch() with resolve_goto wait for Google's redirects: up to about 4 minutes. */
 const RESOLVE_GOTO_TIMEOUT = 300_000;
 
 export interface GoogleAiModeOptions {
@@ -414,8 +414,15 @@ export interface GoogleCustomSearchOptions {
   device?: "desktop" | "mobile";
   /** Disable spelling autocorrection when true (Scavio extension). */
   nfpr?: boolean;
-  /** Skip the 24h result cache when true (Scavio extension). */
+  /** Accepted and ignored: every request is live. */
   no_cache?: boolean;
+  /**
+   * Replace each result's google.com/goto redirect with the real page URL. The
+   * request waits for Google to release the redirects, about 2 minutes and at
+   * most about 4, so its timeout is raised to 300s. 1 credit per link resolved,
+   * on top of the search (Scavio extension).
+   */
+  resolve_goto?: boolean;
   [key: string]: unknown;
 }
 
@@ -469,6 +476,8 @@ export interface GoogleCustomSearchResponse {
     credits_remaining: number;
     cached: boolean;
     response_time: number;
+    /** Only with resolve_goto: links resolved (1 credit each) and left as served. */
+    goto_resolution?: { resolved: number; unresolved: number };
   };
   [key: string]: unknown;
 }
@@ -499,14 +508,15 @@ export class GoogleNamespace {
    * plus a scavio billing object, so CSE parsing code keeps working. For the
    * full SERP (knowledge graph, AI overview, People Also Ask) use search().
    * Unsupported CSE params (image search, sort, rights) throw BadRequestError.
-   * 1 credit.
+   * 1 credit, plus 1 per link resolved with resolve_goto.
    */
   async customSearch(options: GoogleCustomSearchOptions): Promise<GoogleCustomSearchResponse> {
     const body: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(options)) {
       body[CUSTOM_SEARCH_WIRE[key] ?? key] = value;
     }
-    return (await this.client._post("/api/v1/google/customsearch", body)) as unknown as GoogleCustomSearchResponse;
+    const minTimeout = options.resolve_goto ? RESOLVE_GOTO_TIMEOUT : undefined;
+    return (await this.client._post("/api/v1/google/customsearch", body, undefined, minTimeout)) as unknown as GoogleCustomSearchResponse;
   }
 
   /** Google AI Mode answer. */

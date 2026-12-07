@@ -341,6 +341,10 @@ for (const item of res.items ?? []) console.log(item.displayLink, item.title, it
 const next = res.queries.nextPage?.[0]?.startIndex;
 ```
 
+Google serves many result links as `google.com/goto` redirects; `displayLink` always names the
+real site. Pass `resolve_goto: true` to get the real URLs in `link`: the call takes about 2 minutes
+(the timeout is raised to 300s for it) and costs 1 more credit per link resolved.
+
 Not using this SDK? Keep your existing Custom Search code and change the host:
 `https://api.scavio.dev/customsearch/v1?key=YOUR_SCAVIO_KEY&q=...`. `cx` is
 accepted and ignored. Parameters that cannot be honoured (image search, `sort`,

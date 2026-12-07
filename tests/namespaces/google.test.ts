@@ -179,6 +179,16 @@ describe("GoogleNamespace (v2)", () => {
     );
   });
 
+  it("customSearch with resolve_goto sends it and raises the timeout to 300 s", async () => {
+    const spy = vi.spyOn(globalThis, "setTimeout");
+    await client.google.customSearch({ q: "x", resolve_goto: true });
+    expect(JSON.parse(vi.mocked(fetch).mock.calls.at(-1)![1]!.body as string).resolve_goto).toBe(true);
+    expect(spy.mock.calls.map((c) => c[1])).toContain(300_000);
+    spy.mockClear();
+    await client.google.customSearch({ q: "x" });
+    expect(spy.mock.calls.map((c) => c[1])).not.toContain(300_000);
+  });
+
   it("customSearch surfaces the Google error envelope message", async () => {
     vi.mocked(fetch).mockResolvedValue({
       ok: false,
