@@ -219,6 +219,7 @@ import { UnderarmourNamespace } from "./namespaces/underarmour.js";
 import { YetiNamespace } from "./namespaces/yeti.js";
 import { SharkninjaNamespace } from "./namespaces/sharkninja.js";
 import { TitleistNamespace } from "./namespaces/titleist.js";
+import { TaylormadeNamespace } from "./namespaces/taylormade.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -596,6 +597,7 @@ export class Scavio extends ScavioCore {
   readonly yeti: YetiNamespace;
   readonly sharkninja: SharkninjaNamespace;
   readonly titleist: TitleistNamespace;
+  readonly taylormade: TaylormadeNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -890,6 +892,7 @@ export class Scavio extends ScavioCore {
     this.yeti = new YetiNamespace(this);
     this.sharkninja = new SharkninjaNamespace(this);
     this.titleist = new TitleistNamespace(this);
+    this.taylormade = new TaylormadeNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

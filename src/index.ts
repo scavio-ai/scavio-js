@@ -2214,6 +2214,17 @@ export type {
   TitleistSuggestionsOptions,
   TitleistFittersOptions,
 } from "./namespaces/titleist.js";
+export { TaylormadeNamespace, TAYLORMADE_TIMEOUT } from "./namespaces/taylormade.js";
+export type {
+  TaylormadeCountry,
+  TaylormadeSort,
+  TaylormadeFilters,
+  TaylormadeSearchOptions,
+  TaylormadeCategoryOptions,
+  TaylormadeProductOptions,
+  TaylormadeReviewsOptions,
+  TaylormadeSuggestionsOptions,
+} from "./namespaces/taylormade.js";
 export type {
   CoachBrand,
   CoachCountry,
