@@ -2122,6 +2122,21 @@ export type {
   TackledirectReviewsOptions,
   TackledirectSuggestionsOptions,
 } from "./namespaces/tackledirect.js";
+export { AdidasNamespace } from "./namespaces/adidas.js";
+export type {
+  AdidasCountry,
+  AdidasSort,
+  AdidasReviewSort,
+  AdidasFilters,
+  AdidasGridOptions,
+  AdidasSearchOptions,
+  AdidasCategoryOptions,
+  AdidasDealsOptions,
+  AdidasProductOptions,
+  AdidasReviewsOptions,
+  AdidasStoresOptions,
+  AdidasStoreStockOptions,
+} from "./namespaces/adidas.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
