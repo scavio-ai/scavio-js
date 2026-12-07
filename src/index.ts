@@ -2185,6 +2185,20 @@ export type {
   YetiReviewsOptions,
   YetiStoresOptions,
 } from "./namespaces/yeti.js";
+export { SharkninjaNamespace, SHARKNINJA_TIMEOUT } from "./namespaces/sharkninja.js";
+export type {
+  SharkninjaCountry,
+  SharkninjaLanguage,
+  SharkninjaSort,
+  SharkninjaBrand,
+  SharkninjaFilters,
+  SharkninjaSearchOptions,
+  SharkninjaCategoryOptions,
+  SharkninjaProductOptions,
+  SharkninjaVariantOptions,
+  SharkninjaSuggestionsOptions,
+  SharkninjaReviewsOptions,
+} from "./namespaces/sharkninja.js";
 export type {
   CoachBrand,
   CoachCountry,
