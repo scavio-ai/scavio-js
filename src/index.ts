@@ -2081,6 +2081,20 @@ export type {
   RackroomshoesStoresOptions,
   RackroomshoesStoreStockOptions,
 } from "./namespaces/rackroomshoes.js";
+export { ScheelsNamespace, SCHEELS_TIMEOUT } from "./namespaces/scheels.js";
+export type {
+  ScheelsCountry,
+  ScheelsSort,
+  ScheelsGridOptions,
+  ScheelsSearchOptions,
+  ScheelsCategoryOptions,
+  ScheelsBrandOptions,
+  ScheelsProductOptions,
+  ScheelsReviewsOptions,
+  ScheelsStoreStockOptions,
+  ScheelsStoresOptions,
+  ScheelsSuggestionsOptions,
+} from "./namespaces/scheels.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
