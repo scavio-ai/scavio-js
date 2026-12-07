@@ -2235,6 +2235,20 @@ export type {
   HarleydavidsonCategoryOptions,
   HarleydavidsonProductOptions,
 } from "./namespaces/harleydavidson.js";
+export { StoneislandNamespace, STONEISLAND_TIMEOUT } from "./namespaces/stoneisland.js";
+export type {
+  StoneislandCountry,
+  StoneislandStockCountry,
+  StoneislandSort,
+  StoneislandFilterId,
+  StoneislandFilters,
+  StoneislandSearchOptions,
+  StoneislandCategoryOptions,
+  StoneislandCategoriesOptions,
+  StoneislandProductOptions,
+  StoneislandStoreAvailabilityOptions,
+  StoneislandStoresOptions,
+} from "./namespaces/stoneisland.js";
 export type {
   CoachBrand,
   CoachCountry,
