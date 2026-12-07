@@ -2109,6 +2109,19 @@ export type {
   FarmandfleetStoreStockOptions,
   FarmandfleetStoresOptions,
 } from "./namespaces/farmandfleet.js";
+export { TackledirectNamespace, TACKLEDIRECT_TIMEOUT } from "./namespaces/tackledirect.js";
+export type {
+  TackledirectCountry,
+  TackledirectSort,
+  TackledirectRange,
+  TackledirectFilters,
+  TackledirectSearchOptions,
+  TackledirectProductOptions,
+  TackledirectPageOptions,
+  TackledirectProductGroupOptions,
+  TackledirectReviewsOptions,
+  TackledirectSuggestionsOptions,
+} from "./namespaces/tackledirect.js";
 export type {
   AlbertsonsBanner,
   AlbertsonsBannerOptions,
