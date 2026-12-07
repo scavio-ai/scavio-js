@@ -137,11 +137,14 @@ export async function request(options: {
   /** Extra request headers, e.g. Idempotency-Key. */
   headers?: Record<string, string>;
   maxRetries?: number;
+  /** Statuses thrown at once, never retried. */
+  noRetry?: readonly number[];
 }): Promise<Record<string, unknown>> {
   const url = `${options.baseUrl}${options.path}${buildQuery(options.query)}`;
   const headers = { ...buildHeaders(options.apiKey), ...options.headers };
   const retry: RetryConfig = makeRetryConfig(
     options.maxRetries ?? DEFAULT_MAX_RETRIES,
+    options.noRetry,
   );
 
   let attempt = 0;

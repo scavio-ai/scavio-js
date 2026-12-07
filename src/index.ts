@@ -2257,6 +2257,14 @@ export type {
   LouisvuittonProductOptions,
   LouisvuittonStoresOptions,
 } from "./namespaces/louisvuitton.js";
+export { SupremeNamespace, SUPREME_TIMEOUT } from "./namespaces/supreme.js";
+export type {
+  SupremeMarket,
+  SupremeCategory,
+  SupremeCatalogOptions,
+  SupremeProductOptions,
+  SupremeStoresOptions,
+} from "./namespaces/supreme.js";
 export type {
   CoachBrand,
   CoachCountry,

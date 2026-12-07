@@ -19,12 +19,17 @@ export interface RetryConfig {
   retryStatuses: ReadonlySet<number>;
 }
 
-export function makeRetryConfig(maxRetries: number): RetryConfig {
+export function makeRetryConfig(
+  maxRetries: number,
+  noRetry: readonly number[] = [],
+): RetryConfig {
   return {
     maxRetries,
     baseDelay: 0.5,
     maxDelay: 8.0,
-    retryStatuses: DEFAULT_RETRY_STATUSES,
+    retryStatuses: noRetry.length
+      ? new Set([...DEFAULT_RETRY_STATUSES].filter((s) => !noRetry.includes(s)))
+      : DEFAULT_RETRY_STATUSES,
   };
 }
 

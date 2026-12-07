@@ -223,6 +223,7 @@ import { TaylormadeNamespace } from "./namespaces/taylormade.js";
 import { HarleydavidsonNamespace } from "./namespaces/harleydavidson.js";
 import { StoneislandNamespace } from "./namespaces/stoneisland.js";
 import { LouisvuittonNamespace } from "./namespaces/louisvuitton.js";
+import { SupremeNamespace } from "./namespaces/supreme.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -604,6 +605,7 @@ export class Scavio extends ScavioCore {
   readonly harleydavidson: HarleydavidsonNamespace;
   readonly stoneisland: StoneislandNamespace;
   readonly louisvuitton: LouisvuittonNamespace;
+  readonly supreme: SupremeNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -902,6 +904,7 @@ export class Scavio extends ScavioCore {
     this.harleydavidson = new HarleydavidsonNamespace(this);
     this.stoneisland = new StoneislandNamespace(this);
     this.louisvuitton = new LouisvuittonNamespace(this);
+    this.supreme = new SupremeNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
@@ -973,6 +976,8 @@ export class Scavio extends ScavioCore {
     headers?: Record<string, string>,
     /** Raise the timeout to at least this many ms for a slow endpoint; never lowers it. */
     minTimeout?: number,
+    /** Statuses thrown at once on this endpoint, never retried. */
+    noRetry?: readonly number[],
   ): Promise<Record<string, unknown>> {
     return request({
       method: "POST",
@@ -984,6 +989,7 @@ export class Scavio extends ScavioCore {
       rateLimiter: this.rateLimiter,
       body: body as Record<string, unknown>,
       headers,
+      noRetry,
     });
   }
 
