@@ -2138,6 +2138,17 @@ export type {
   AdidasStoreStockOptions,
 } from "./namespaces/adidas.js";
 export { CoachNamespace } from "./namespaces/coach.js";
+export { CrocsNamespace } from "./namespaces/crocs.js";
+export type {
+  CrocsCountry,
+  CrocsLanguage,
+  CrocsSort,
+  CrocsFilters,
+  CrocsGridOptions,
+  CrocsSearchOptions,
+  CrocsCategoryOptions,
+  CrocsProductOptions,
+} from "./namespaces/crocs.js";
 export type {
   CoachBrand,
   CoachCountry,
