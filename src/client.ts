@@ -224,6 +224,7 @@ import { HarleydavidsonNamespace } from "./namespaces/harleydavidson.js";
 import { StoneislandNamespace } from "./namespaces/stoneisland.js";
 import { LouisvuittonNamespace } from "./namespaces/louisvuitton.js";
 import { SupremeNamespace } from "./namespaces/supreme.js";
+import { HersheysNamespace } from "./namespaces/hersheys.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -606,6 +607,7 @@ export class Scavio extends ScavioCore {
   readonly stoneisland: StoneislandNamespace;
   readonly louisvuitton: LouisvuittonNamespace;
   readonly supreme: SupremeNamespace;
+  readonly hersheys: HersheysNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -905,6 +907,7 @@ export class Scavio extends ScavioCore {
     this.stoneisland = new StoneislandNamespace(this);
     this.louisvuitton = new LouisvuittonNamespace(this);
     this.supreme = new SupremeNamespace(this);
+    this.hersheys = new HersheysNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

@@ -2265,6 +2265,16 @@ export type {
   SupremeProductOptions,
   SupremeStoresOptions,
 } from "./namespaces/supreme.js";
+export { HersheysNamespace, HERSHEYS_REVIEWS_TIMEOUT, HERSHEYS_TIMEOUT } from "./namespaces/hersheys.js";
+export type {
+  HersheysSort,
+  HersheysFilters,
+  HersheysSearchOptions,
+  HersheysCategoryOptions,
+  HersheysProductOptions,
+  HersheysReviewsOptions,
+  HersheysSuggestionsOptions,
+} from "./namespaces/hersheys.js";
 export type {
   CoachBrand,
   CoachCountry,
