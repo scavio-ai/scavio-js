@@ -2171,6 +2171,20 @@ export type {
   UnderarmourStoresOptions,
   UnderarmourStoreOptions,
 } from "./namespaces/underarmour.js";
+export { YetiNamespace, YETI_TIMEOUT } from "./namespaces/yeti.js";
+export type {
+  YetiCountry,
+  YetiLanguage,
+  YetiSort,
+  YetiFilters,
+  YetiSearchOptions,
+  YetiCategoryOptions,
+  YetiProductOptions,
+  YetiVariantOptions,
+  YetiSuggestionsOptions,
+  YetiReviewsOptions,
+  YetiStoresOptions,
+} from "./namespaces/yeti.js";
 export type {
   CoachBrand,
   CoachCountry,
