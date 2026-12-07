@@ -2199,6 +2199,21 @@ export type {
   SharkninjaSuggestionsOptions,
   SharkninjaReviewsOptions,
 } from "./namespaces/sharkninja.js";
+export { TitleistNamespace } from "./namespaces/titleist.js";
+export type {
+  TitleistCountry,
+  TitleistFitterCountry,
+  TitleistSort,
+  TitleistFilters,
+  TitleistFitterType,
+  TitleistRadius,
+  TitleistSearchOptions,
+  TitleistCategoryOptions,
+  TitleistProductOptions,
+  TitleistVariantOptions,
+  TitleistSuggestionsOptions,
+  TitleistFittersOptions,
+} from "./namespaces/titleist.js";
 export type {
   CoachBrand,
   CoachCountry,
