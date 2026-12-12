@@ -2444,6 +2444,16 @@ export type {
 export { ScanNamespace, SCAN_TIMEOUT } from "./namespaces/scan.js";
 export { LgNamespace, LG_TIMEOUT } from "./namespaces/lg.js";
 export type { LgProductOptions, LgCategoryOptions, LgCategoriesOptions } from "./namespaces/lg.js";
+export { LululemonNamespace, LULULEMON_TIMEOUT } from "./namespaces/lululemon.js";
+export type {
+  LululemonCountry,
+  LululemonLanguage,
+  LululemonSort,
+  LululemonSearchOptions,
+  LululemonCategoryOptions,
+  LululemonProductOptions,
+  LululemonCategoriesOptions,
+} from "./namespaces/lululemon.js";
 export type {
   ScanSort,
   ScanListingOptions,
