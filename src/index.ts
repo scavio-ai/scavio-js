@@ -2418,6 +2418,18 @@ export type {
   MichaelkorsCategoryOptions,
   MichaelkorsProductOptions,
 } from "./namespaces/michaelkors.js";
+export { JellycatNamespace, JELLYCAT_TIMEOUT } from "./namespaces/jellycat.js";
+export type {
+  JellycatCountry,
+  JellycatSort,
+  JellycatId,
+  JellycatSearchOptions,
+  JellycatCategoryOptions,
+  JellycatCategoriesOptions,
+  JellycatProductOptions,
+  JellycatVariantOptions,
+  JellycatReviewsOptions,
+} from "./namespaces/jellycat.js";
 export type {
   CoachBrand,
   CoachCountry,
