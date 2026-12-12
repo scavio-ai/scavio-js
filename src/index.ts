@@ -2366,6 +2366,15 @@ export type {
   AdoramaCategoryOptions,
   AdoramaProductOptions,
 } from "./namespaces/adorama.js";
+export { DysonNamespace, DYSON_TIMEOUT } from "./namespaces/dyson.js";
+export type {
+  DysonCountry,
+  DysonLanguage,
+  DysonSort,
+  DysonFilters,
+  DysonSearchOptions,
+  DysonProductOptions,
+} from "./namespaces/dyson.js";
 export type {
   CoachBrand,
   CoachCountry,

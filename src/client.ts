@@ -234,6 +234,7 @@ import { MicrosoftstoreNamespace } from "./namespaces/microsoftstore.js";
 import { PlaystationdirectNamespace } from "./namespaces/playstationdirect.js";
 import { BhphotoNamespace } from "./namespaces/bhphoto.js";
 import { AdoramaNamespace } from "./namespaces/adorama.js";
+import { DysonNamespace } from "./namespaces/dyson.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -626,6 +627,7 @@ export class Scavio extends ScavioCore {
   readonly playstationdirect: PlaystationdirectNamespace;
   readonly bhphoto: BhphotoNamespace;
   readonly adorama: AdoramaNamespace;
+  readonly dyson: DysonNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -935,6 +937,7 @@ export class Scavio extends ScavioCore {
     this.playstationdirect = new PlaystationdirectNamespace(this);
     this.bhphoto = new BhphotoNamespace(this);
     this.adorama = new AdoramaNamespace(this);
+    this.dyson = new DysonNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
