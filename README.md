@@ -11743,8 +11743,9 @@ stock, delivery dates and ILVA Iceland are not offered. 1 endpoint on
 `client.ilva` (new in 0.125.0): `product`. See the
 [docs](https://scavio.dev/docs/ilva-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
 
-- Credits: 1 per call. Not-founds, failed calls and refused inputs are
-  not charged. `credits_used` in the response is what was charged.
+- Credits: 1 per call. Failed calls and refused inputs are not charged;
+  a not-found is charged. `credits_used` in the response is what was
+  charged.
 - Calls usually take 2 to 10 s, an article-number lookup up to about
   18 s: the request timeout is raised to at least 180 s
   (`ILVA_TIMEOUT`); a longer one is never lowered.

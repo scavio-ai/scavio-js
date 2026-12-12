@@ -50,7 +50,7 @@ describe("ilva namespace", () => {
     expect(flat.match(/Costs 1 credit\./g)?.length).toBe(1);
     expect(flat).not.toMatch(/Costs [02-9]/);
     expect(flat).toContain("Usually takes 2 to 10 s, an article-number lookup up to about 18 s.");
-    expect(flat).toContain("Not-founds, failed calls and refused inputs are not charged.");
+    expect(flat).toContain("Failed calls and refused inputs are not charged; a not-found is charged.");
     expect(flat).toContain("Scavio fetches the public page on request");
     expect(flat).toContain(
       "packaging {number_of_packages, packages [{label, box_number, boxes_per_unit, dimensions {width, height, length, diameter}, weight, quantity}]}",

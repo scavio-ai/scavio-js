@@ -4,7 +4,7 @@ import type { Scavio } from "../client.js";
 // option and its docs mirror the API's own request schema; Scavio fetches the public page on request. product takes a
 // url or an article_number, one of them (the server refuses both or neither), and country dk (default) or se, which
 // must match a url's store. The method raises the request timeout to ILVA_TIMEOUT and never lowers a longer client
-// timeout. Credits: 1 per call. Not-founds, failed calls and refused inputs are not charged.
+// timeout. Credits: 1 per call. Failed calls and refused inputs are not charged; a not-found is charged.
 
 /** Minimum request timeout (ms): 2 to 10 s is usual, an article-number lookup up to about 18 s. */
 export const ILVA_TIMEOUT = 180_000;
@@ -45,8 +45,8 @@ export class IlvaNamespace {
    * freight quotes and assembly planning. In each box length is ILVA's Dybde / Djup, the box's long side. packaging is
    * null when the page shows no package section. The variant is the url's ?variant=, the article number's variant, else
    * the first variant; variants can ship in other boxes. No store stock or delivery dates. Data comes in the store's
-   * language. Usually takes 2 to 10 s, an article-number lookup up to about 18 s. Not-founds, failed calls and refused
-   * inputs are not charged. Costs 1 credit.
+   * language. Usually takes 2 to 10 s, an article-number lookup up to about 18 s. Failed calls and refused inputs are
+   * not charged; a not-found is charged. Costs 1 credit.
    */
   async product(options: IlvaProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);
