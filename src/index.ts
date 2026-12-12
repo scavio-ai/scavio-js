@@ -2375,6 +2375,17 @@ export type {
   DysonSearchOptions,
   DysonProductOptions,
 } from "./namespaces/dyson.js";
+export { LenovoNamespace, LENOVO_TIMEOUT } from "./namespaces/lenovo.js";
+export type {
+  LenovoCountry,
+  LenovoLanguage,
+  LenovoShop,
+  LenovoSort,
+  LenovoFilters,
+  LenovoSearchOptions,
+  LenovoProductOptions,
+  LenovoSuggestionsOptions,
+} from "./namespaces/lenovo.js";
 export type {
   CoachBrand,
   CoachCountry,
