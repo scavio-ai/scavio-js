@@ -226,6 +226,7 @@ import { LouisvuittonNamespace } from "./namespaces/louisvuitton.js";
 import { SupremeNamespace } from "./namespaces/supreme.js";
 import { HersheysNamespace } from "./namespaces/hersheys.js";
 import { AsicsNamespace } from "./namespaces/asics.js";
+import { IlvaNamespace } from "./namespaces/ilva.js";
 import { PokemoncenterNamespace } from "./namespaces/pokemoncenter.js";
 import { SubitoNamespace } from "./namespaces/subito.js";
 import { WallapopNamespace } from "./namespaces/wallapop.js";
@@ -631,6 +632,7 @@ export class Scavio extends ScavioCore {
   readonly supreme: SupremeNamespace;
   readonly hersheys: HersheysNamespace;
   readonly asics: AsicsNamespace;
+  readonly ilva: IlvaNamespace;
   readonly pokemoncenter: PokemoncenterNamespace;
   readonly subito: SubitoNamespace;
   readonly wallapop: WallapopNamespace;
@@ -953,6 +955,7 @@ export class Scavio extends ScavioCore {
     this.supreme = new SupremeNamespace(this);
     this.hersheys = new HersheysNamespace(this);
     this.asics = new AsicsNamespace(this);
+    this.ilva = new IlvaNamespace(this);
     this.pokemoncenter = new PokemoncenterNamespace(this);
     this.subito = new SubitoNamespace(this);
     this.wallapop = new WallapopNamespace(this);

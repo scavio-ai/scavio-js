@@ -2284,6 +2284,8 @@ export type {
   AsicsCategoriesOptions,
   AsicsProductOptions,
 } from "./namespaces/asics.js";
+export { IlvaNamespace, ILVA_TIMEOUT } from "./namespaces/ilva.js";
+export type { IlvaCountry, IlvaProductOptions } from "./namespaces/ilva.js";
 export { PokemoncenterNamespace, POKEMONCENTER_TIMEOUT } from "./namespaces/pokemoncenter.js";
 export type {
   PokemoncenterCountry,
