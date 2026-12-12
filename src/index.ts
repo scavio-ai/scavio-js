@@ -2341,6 +2341,14 @@ export type {
   MicrosoftstoreProductOptions,
   MicrosoftstoreSuggestionsOptions,
 } from "./namespaces/microsoftstore.js";
+export { PlaystationdirectNamespace, PLAYSTATIONDIRECT_TIMEOUT } from "./namespaces/playstationdirect.js";
+export type {
+  PlaystationdirectCountry,
+  PlaystationdirectSort,
+  PlaystationdirectFilters,
+  PlaystationdirectSearchOptions,
+  PlaystationdirectProductOptions,
+} from "./namespaces/playstationdirect.js";
 export type {
   CoachBrand,
   CoachCountry,
