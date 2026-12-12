@@ -2464,6 +2464,15 @@ export type {
   UggCategoryOptions,
   UggProductOptions,
 } from "./namespaces/ugg.js";
+export { RevolveNamespace, REVOLVE_TIMEOUT } from "./namespaces/revolve.js";
+export type {
+  RevolveSort,
+  RevolveCountry,
+  RevolveListingOptions,
+  RevolveSearchOptions,
+  RevolveCategoryOptions,
+  RevolveProductOptions,
+} from "./namespaces/revolve.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
