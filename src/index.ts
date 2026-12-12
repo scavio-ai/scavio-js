@@ -2306,6 +2306,18 @@ export type {
   SubitoCategoriesOptions,
   SubitoShopOptions,
 } from "./namespaces/subito.js";
+export { WallapopNamespace, WALLAPOP_TIMEOUT } from "./namespaces/wallapop.js";
+export type {
+  WallapopCountry,
+  WallapopSort,
+  WallapopCondition,
+  WallapopPostedWithin,
+  WallapopSearchOptions,
+  WallapopItemOptions,
+  WallapopCategoriesOptions,
+  WallapopSellerItemsOptions,
+  WallapopSellerReviewsOptions,
+} from "./namespaces/wallapop.js";
 export type {
   CoachBrand,
   CoachCountry,
