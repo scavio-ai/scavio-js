@@ -2441,6 +2441,15 @@ export type {
   AmericaneagleCategoryOptions,
   AmericaneagleCategoriesOptions,
 } from "./namespaces/americaneagle.js";
+export { ScanNamespace, SCAN_TIMEOUT } from "./namespaces/scan.js";
+export type {
+  ScanSort,
+  ScanListingOptions,
+  ScanSearchOptions,
+  ScanCategoryOptions,
+  ScanProductOptions,
+  ScanSuggestionsOptions,
+} from "./namespaces/scan.js";
 export type {
   CoachBrand,
   CoachCountry,
