@@ -92,6 +92,12 @@ describe("CostcoNamespace", () => {
     expect(body).toEqual({ item_ids: ["2007493"], include_online_stock: true, include_storefront_status: true });
   });
 
+  it("product sends include_purchasable as given", async () => {
+    await client.costco.product({ item_ids: ["2007497", "2007501"], include_purchasable: true });
+    const body = JSON.parse((vi.mocked(fetch).mock.calls[0]![1] as RequestInit).body as string);
+    expect(body).toEqual({ item_ids: ["2007497", "2007501"], include_purchasable: true });
+  });
+
   it("coupons and categories can be called with no arguments", async () => {
     await client.costco.coupons();
     await client.costco.categories();

@@ -14,7 +14,7 @@ import type { Scavio } from "../client.js";
 // Most endpoints cost 1 credit; US search, category, deals and clearance cost 2.
 // The multi-warehouse ones scale with the body:
 // product with include_online_stock (1 per 5 lookups counting the product call)
-// and include_storefront_status (+2 per item),
+// or include_purchasable (same rule) and include_storefront_status (+2 per item),
 // prices (2 credits at 10 warehouses), availability (1 per 5 warehouses),
 // warehouses (2 with country "ca") and gas (2 by location on ca; by
 // warehouse_ids, 1 per 5 on us and 2 per warehouse on ca).
@@ -119,6 +119,14 @@ export interface CostcoProductOptions {
    * open together. Adds 2 credits per item.
    */
   include_storefront_status?: boolean;
+  /**
+   * Add `purchasable`: whether Costco's own add-to-cart stock check says each
+   * item can be bought online right now (true / false, null when Costco has no
+   * record or the check failed). Answers in about a second, so it suits
+   * polling limited drops. us only. Counts as one lookup per item, priced
+   * with the product call at 1 credit per 5.
+   */
+  include_purchasable?: boolean;
   [key: string]: unknown;
 }
 
@@ -265,10 +273,11 @@ export class CostcoNamespace {
    * presell, ship_restricted, or no_record) and estimated_delivery_date.
    * With `include_storefront_status`, each item adds `storefront_status`
    * read from the product page itself (a limited drop can be in stock while
-   * its page is closed).
+   * its page is closed). With `include_purchasable` (us only), each item adds
+   * `purchasable` from Costco's add-to-cart stock check, in about a second.
    *
-   * Costs 1 credit; with `include_online_stock`, 1 credit per 5 lookups
-   * counting the product call (1-4 ids = 1, 20 = 5);
+   * Costs 1 credit; with `include_online_stock` or `include_purchasable`, 1
+   * credit per 5 lookups counting the product call (1-4 ids = 1, 20 = 5);
    * `include_storefront_status` adds 2 credits per item.
    */
   async product(options: CostcoProductOptions): Promise<Record<string, unknown>> {
