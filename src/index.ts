@@ -2396,6 +2396,17 @@ export type {
   MsiSuggestionsOptions,
   MsiCategoriesOptions,
 } from "./namespaces/msi.js";
+export { OverclockersNamespace, OVERCLOCKERS_TIMEOUT } from "./namespaces/overclockers.js";
+export type {
+  OverclockersSort,
+  OverclockersFilterValue,
+  OverclockersListingOptions,
+  OverclockersSearchOptions,
+  OverclockersCategoryOptions,
+  OverclockersProductOptions,
+  OverclockersSuggestionsOptions,
+  OverclockersCategoriesOptions,
+} from "./namespaces/overclockers.js";
 export type {
   CoachBrand,
   CoachCountry,

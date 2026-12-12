@@ -237,6 +237,7 @@ import { AdoramaNamespace } from "./namespaces/adorama.js";
 import { DysonNamespace } from "./namespaces/dyson.js";
 import { LenovoNamespace } from "./namespaces/lenovo.js";
 import { MsiNamespace } from "./namespaces/msi.js";
+import { OverclockersNamespace } from "./namespaces/overclockers.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -632,6 +633,7 @@ export class Scavio extends ScavioCore {
   readonly dyson: DysonNamespace;
   readonly lenovo: LenovoNamespace;
   readonly msi: MsiNamespace;
+  readonly overclockers: OverclockersNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -944,6 +946,7 @@ export class Scavio extends ScavioCore {
     this.dyson = new DysonNamespace(this);
     this.lenovo = new LenovoNamespace(this);
     this.msi = new MsiNamespace(this);
+    this.overclockers = new OverclockersNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
