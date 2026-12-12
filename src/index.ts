@@ -2407,6 +2407,17 @@ export type {
   OverclockersSuggestionsOptions,
   OverclockersCategoriesOptions,
 } from "./namespaces/overclockers.js";
+export { MichaelkorsNamespace, MICHAELKORS_TIMEOUT } from "./namespaces/michaelkors.js";
+export type {
+  MichaelkorsCountry,
+  MichaelkorsLanguage,
+  MichaelkorsSort,
+  MichaelkorsFilters,
+  MichaelkorsListingOptions,
+  MichaelkorsSearchOptions,
+  MichaelkorsCategoryOptions,
+  MichaelkorsProductOptions,
+} from "./namespaces/michaelkors.js";
 export type {
   CoachBrand,
   CoachCountry,
