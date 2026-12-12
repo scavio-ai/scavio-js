@@ -2475,6 +2475,8 @@ export type {
   RevolveCategoryOptions,
   RevolveProductOptions,
 } from "./namespaces/revolve.js";
+export { AsusNamespace, ASUS_TIMEOUT, ASUS_LISTING_TIMEOUT } from "./namespaces/asus.js";
+export type { AsusCountry, AsusSort, AsusCategoryOptions, AsusProductOptions } from "./namespaces/asus.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
