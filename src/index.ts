@@ -2331,6 +2331,16 @@ export type {
   VictoriassecretCategoriesOptions,
   VictoriassecretStoresOptions,
 } from "./namespaces/victoriassecret.js";
+export { MicrosoftstoreNamespace, MICROSOFTSTORE_TIMEOUT } from "./namespaces/microsoftstore.js";
+export type {
+  MicrosoftstoreCountry,
+  MicrosoftstoreLanguage,
+  MicrosoftstoreSort,
+  MicrosoftstoreFilters,
+  MicrosoftstoreSearchOptions,
+  MicrosoftstoreProductOptions,
+  MicrosoftstoreSuggestionsOptions,
+} from "./namespaces/microsoftstore.js";
 export type {
   CoachBrand,
   CoachCountry,
