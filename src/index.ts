@@ -2357,6 +2357,15 @@ export type {
   BhphotoSearchOptions,
   BhphotoProductOptions,
 } from "./namespaces/bhphoto.js";
+export { AdoramaNamespace, ADORAMA_SEARCH_TIMEOUT, ADORAMA_TIMEOUT } from "./namespaces/adorama.js";
+export type {
+  AdoramaCountry,
+  AdoramaSort,
+  AdoramaFilters,
+  AdoramaSearchOptions,
+  AdoramaCategoryOptions,
+  AdoramaProductOptions,
+} from "./namespaces/adorama.js";
 export type {
   CoachBrand,
   CoachCountry,
