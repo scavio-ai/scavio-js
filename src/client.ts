@@ -242,6 +242,7 @@ import { MichaelkorsNamespace } from "./namespaces/michaelkors.js";
 import { JellycatNamespace } from "./namespaces/jellycat.js";
 import { AmericaneagleNamespace } from "./namespaces/americaneagle.js";
 import { ScanNamespace } from "./namespaces/scan.js";
+import { LgNamespace } from "./namespaces/lg.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -642,6 +643,7 @@ export class Scavio extends ScavioCore {
   readonly jellycat: JellycatNamespace;
   readonly americaneagle: AmericaneagleNamespace;
   readonly scan: ScanNamespace;
+  readonly lg: LgNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -959,6 +961,7 @@ export class Scavio extends ScavioCore {
     this.jellycat = new JellycatNamespace(this);
     this.americaneagle = new AmericaneagleNamespace(this);
     this.scan = new ScanNamespace(this);
+    this.lg = new LgNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

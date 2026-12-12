@@ -2442,6 +2442,8 @@ export type {
   AmericaneagleCategoriesOptions,
 } from "./namespaces/americaneagle.js";
 export { ScanNamespace, SCAN_TIMEOUT } from "./namespaces/scan.js";
+export { LgNamespace, LG_TIMEOUT } from "./namespaces/lg.js";
+export type { LgProductOptions, LgCategoryOptions, LgCategoriesOptions } from "./namespaces/lg.js";
 export type {
   ScanSort,
   ScanListingOptions,
