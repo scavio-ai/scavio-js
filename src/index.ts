@@ -2295,6 +2295,17 @@ export type {
   PokemoncenterCategoriesOptions,
   PokemoncenterProductOptions,
 } from "./namespaces/pokemoncenter.js";
+export { SubitoNamespace, SUBITO_TIMEOUT } from "./namespaces/subito.js";
+export type {
+  SubitoAdType,
+  SubitoRegion,
+  SubitoSort,
+  SubitoShopSort,
+  SubitoSearchOptions,
+  SubitoAdOptions,
+  SubitoCategoriesOptions,
+  SubitoShopOptions,
+} from "./namespaces/subito.js";
 export type {
   CoachBrand,
   CoachCountry,
