@@ -2455,6 +2455,15 @@ export type {
   WootCategoryOptions,
   WootEventsOptions,
 } from "./namespaces/woot.js";
+export { UggNamespace, UGG_TIMEOUT } from "./namespaces/ugg.js";
+export type {
+  UggSort,
+  UggCountry,
+  UggListingOptions,
+  UggSearchOptions,
+  UggCategoryOptions,
+  UggProductOptions,
+} from "./namespaces/ugg.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

@@ -245,6 +245,7 @@ import { ScanNamespace } from "./namespaces/scan.js";
 import { LgNamespace } from "./namespaces/lg.js";
 import { LululemonNamespace } from "./namespaces/lululemon.js";
 import { WootNamespace } from "./namespaces/woot.js";
+import { UggNamespace } from "./namespaces/ugg.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -648,6 +649,7 @@ export class Scavio extends ScavioCore {
   readonly lg: LgNamespace;
   readonly lululemon: LululemonNamespace;
   readonly woot: WootNamespace;
+  readonly ugg: UggNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -968,6 +970,7 @@ export class Scavio extends ScavioCore {
     this.lg = new LgNamespace(this);
     this.lululemon = new LululemonNamespace(this);
     this.woot = new WootNamespace(this);
+    this.ugg = new UggNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
