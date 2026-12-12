@@ -2445,6 +2445,16 @@ export { ScanNamespace, SCAN_TIMEOUT } from "./namespaces/scan.js";
 export { LgNamespace, LG_TIMEOUT } from "./namespaces/lg.js";
 export type { LgProductOptions, LgCategoryOptions, LgCategoriesOptions } from "./namespaces/lg.js";
 export { LululemonNamespace, LULULEMON_TIMEOUT } from "./namespaces/lululemon.js";
+export { WootNamespace, WOOT_TIMEOUT, WOOT_LISTING_TIMEOUT } from "./namespaces/woot.js";
+export type {
+  WootCategory,
+  WootSort,
+  WootOfferOptions,
+  WootEventOptions,
+  WootClearanceOptions,
+  WootCategoryOptions,
+  WootEventsOptions,
+} from "./namespaces/woot.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
