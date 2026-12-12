@@ -2430,6 +2430,17 @@ export type {
   JellycatVariantOptions,
   JellycatReviewsOptions,
 } from "./namespaces/jellycat.js";
+export { AmericaneagleNamespace, AMERICANEAGLE_TIMEOUT } from "./namespaces/americaneagle.js";
+export type {
+  AmericaneagleCountry,
+  AmericaneagleLanguage,
+  AmericaneagleSort,
+  AmericaneagleBrand,
+  AmericaneagleFilters,
+  AmericaneagleProductOptions,
+  AmericaneagleCategoryOptions,
+  AmericaneagleCategoriesOptions,
+} from "./namespaces/americaneagle.js";
 export type {
   CoachBrand,
   CoachCountry,

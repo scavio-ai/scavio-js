@@ -240,6 +240,7 @@ import { MsiNamespace } from "./namespaces/msi.js";
 import { OverclockersNamespace } from "./namespaces/overclockers.js";
 import { MichaelkorsNamespace } from "./namespaces/michaelkors.js";
 import { JellycatNamespace } from "./namespaces/jellycat.js";
+import { AmericaneagleNamespace } from "./namespaces/americaneagle.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -638,6 +639,7 @@ export class Scavio extends ScavioCore {
   readonly overclockers: OverclockersNamespace;
   readonly michaelkors: MichaelkorsNamespace;
   readonly jellycat: JellycatNamespace;
+  readonly americaneagle: AmericaneagleNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -953,6 +955,7 @@ export class Scavio extends ScavioCore {
     this.overclockers = new OverclockersNamespace(this);
     this.michaelkors = new MichaelkorsNamespace(this);
     this.jellycat = new JellycatNamespace(this);
+    this.americaneagle = new AmericaneagleNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
