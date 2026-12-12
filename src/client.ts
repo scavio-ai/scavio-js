@@ -232,6 +232,7 @@ import { WallapopNamespace } from "./namespaces/wallapop.js";
 import { VictoriassecretNamespace } from "./namespaces/victoriassecret.js";
 import { MicrosoftstoreNamespace } from "./namespaces/microsoftstore.js";
 import { PlaystationdirectNamespace } from "./namespaces/playstationdirect.js";
+import { BhphotoNamespace } from "./namespaces/bhphoto.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -622,6 +623,7 @@ export class Scavio extends ScavioCore {
   readonly victoriassecret: VictoriassecretNamespace;
   readonly microsoftstore: MicrosoftstoreNamespace;
   readonly playstationdirect: PlaystationdirectNamespace;
+  readonly bhphoto: BhphotoNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -929,6 +931,7 @@ export class Scavio extends ScavioCore {
     this.victoriassecret = new VictoriassecretNamespace(this);
     this.microsoftstore = new MicrosoftstoreNamespace(this);
     this.playstationdirect = new PlaystationdirectNamespace(this);
+    this.bhphoto = new BhphotoNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

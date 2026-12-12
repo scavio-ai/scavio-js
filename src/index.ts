@@ -2349,6 +2349,14 @@ export type {
   PlaystationdirectSearchOptions,
   PlaystationdirectProductOptions,
 } from "./namespaces/playstationdirect.js";
+export { BhphotoNamespace, BHPHOTO_TIMEOUT } from "./namespaces/bhphoto.js";
+export type {
+  BhphotoCountry,
+  BhphotoSort,
+  BhphotoFilters,
+  BhphotoSearchOptions,
+  BhphotoProductOptions,
+} from "./namespaces/bhphoto.js";
 export type {
   CoachBrand,
   CoachCountry,
