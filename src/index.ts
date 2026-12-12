@@ -2318,6 +2318,19 @@ export type {
   WallapopSellerItemsOptions,
   WallapopSellerReviewsOptions,
 } from "./namespaces/wallapop.js";
+export { VictoriassecretNamespace, VICTORIASSECRET_TIMEOUT } from "./namespaces/victoriassecret.js";
+export type {
+  VictoriassecretBrand,
+  VictoriassecretCountry,
+  VictoriassecretSearchSort,
+  VictoriassecretCategorySort,
+  VictoriassecretFilters,
+  VictoriassecretSearchOptions,
+  VictoriassecretProductOptions,
+  VictoriassecretCategoryOptions,
+  VictoriassecretCategoriesOptions,
+  VictoriassecretStoresOptions,
+} from "./namespaces/victoriassecret.js";
 export type {
   CoachBrand,
   CoachCountry,
