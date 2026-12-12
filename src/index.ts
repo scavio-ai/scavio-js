@@ -2386,6 +2386,16 @@ export type {
   LenovoProductOptions,
   LenovoSuggestionsOptions,
 } from "./namespaces/lenovo.js";
+export { MsiNamespace, MSI_TIMEOUT } from "./namespaces/msi.js";
+export type {
+  MsiSort,
+  MsiSearchOptions,
+  MsiCategoryOptions,
+  MsiProductOptions,
+  MsiReviewsOptions,
+  MsiSuggestionsOptions,
+  MsiCategoriesOptions,
+} from "./namespaces/msi.js";
 export type {
   CoachBrand,
   CoachCountry,
