@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 323 platforms on one API key, plus `extract()` to read
+data across 324 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15109,6 +15109,104 @@ dates and limits, one variant (the item itself, with its UPC and a
 per-order limit of 5), 9 overview lines, 138 spec lines in 25 groups,
 7 box items and a 2-level category path. Failed calls and refused
 inputs are not charged; a not-found is charged.
+
+### [Brother USA Store](https://scavio.dev/brother-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Brother International's own US online store, the Brother USA Store:
+printers, ink and toner, label makers, sewing and crafting machines and
+refurbished items. Scavio fetches the public page on request. One
+store, www.brother-usa.com, prices in USD (`country` optional, `us`
+only; no `language`). Keyword search is not offered: browse with
+`category`. `category` takes a category path as the store's links name
+it after `/c/` (`shop/printers/laser-printers`,
+`shop/printers/inkjet-printers`, `shop/ink-toner/toner`,
+`shop/ink-toner/ink`,
+`shop/label-makers-printers/office-home-label-makers`,
+`shop/sewing-embroidery/sewing`, `shop/cutting-crafting/cutting-machines`,
+`shop/deals/weekly-deals`, `shop/deals/refurbished` or `outlet`) or a
+Brother USA Store category link (its page, sort and filters are read
+from the link). It gives one page of 15 products (fixed; `page` 1 to
+300) with the store's total, page count and `has_next_page`, in the
+store's recommended order or by `sort` `price_asc` or `price_desc`; up
+to 8 `filters` values from `facets[].values[].id` (e.g.
+`c_productCondition=Refurbished` or `c_productSeries=Workgroup`;
+several values of one filter joined as
+`c_productSeries=Laser|Workgroup`). Every facet comes with its values
+and counts (values whose id is null are listed for information only
+and cannot be used as filters), plus the subcategories with their
+paths and the category path. A category with no products (or none for
+the filters) answers `total` 0 with no items; an unknown category or a
+page past the last is a charged 404. Each item has its product id,
+name, link, condition (New or Refurbished), the price as shown, the
+list price it replaces as `regular_price` where a promotional price
+shows, `sellable` (false for items the store lists without an online
+price: no price is returned for them), the store's `orderable` flag,
+tier prices, the store's promotion lines as written and its options
+(`variants`, e.g. New and Refurbished, each with its product id, price
+and flags). `product` takes a `product_id` (`items[].product_id`, e.g.
+`HLL2405W`; printer ids leave out the dash of the model name) or a
+`url` (`items[].url`) and gives the brand, condition, the same price
+fields, `orderable`, `backorderable` and `preorderable`, `stock_level`
+and `available_to_sell` (the store's own stock figures for the item,
+exact units as its data holds them; 1000 is the highest figure seen),
+minimum and step order quantity, tier prices, promotion lines, the
+option attributes and every option (`variants`: product id, options,
+list price, `sellable` and `orderable`; ask for an option's product id
+for its own price and units), bullet features (`highlights`), the spec
+table by group, box contents and launch date. An unknown product is a
+charged 404. Prices are as shown on the Brother USA store, before tax
+and shipping; savings are never computed. Not offered: keyword search,
+ratings and reviews, images, store stock, page size choice, other
+countries and ordering. 2 endpoints on `client.brother` (new in 0.127.0): `category`,
+`product`. Brother is a trademark of its owner; Scavio is not affiliated
+with Brother. See the
+[docs](https://scavio.dev/docs/brother-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every endpoint usually takes 2 to 15 s: the request timeout is raised
+  to at least 60 s (`BROTHER_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const brother = client.brother;
+const lasers = ((await brother.category({ category: "shop/printers/laser-printers" })) as any).data;
+console.log(lasers.name, lasers.total, lasers.pages, lasers.per_page, lasers.has_next_page);
+console.log(lasers.facets.map((f: any) => [f.id, f.values.map((v: any) => [v.id, v.count])]));
+for (const i of lasers.items) console.log(i.product_id, i.name, i.condition, i.price, i.regular_price);
+for (const i of lasers.items) console.log(i.sellable, i.orderable, i.tier_prices, i.offers);
+for (const i of lasers.items) console.log(i.variants.map((v: any) => [v.product_id, v.options, v.price]));
+const refurb = ((await brother.category({
+  category: "shop/printers/laser-printers",
+  sort: "price_asc",
+  filters: ["c_productCondition=Refurbished"],
+  page: 2,
+})) as any).data;
+console.log(refurb.sort, refurb.applied_filters, refurb.total, refurb.items.map((i: any) => i.product_id));
+const body = ((await brother.product({ product_id: "RMFCL2807DW" })) as any).data;
+console.log(body.name, body.condition, body.price, body.regular_price, body.sellable);
+console.log(body.orderable, body.backorderable, body.stock_level, body.available_to_sell);
+console.log(body.min_order_quantity, body.step_quantity, body.tier_prices, body.offers);
+for (const v of body.variants) console.log(v.product_id, v.options, v.list_price, v.sellable, v.orderable);
+console.log(body.highlights, body.specs.length, body.in_the_box, body.launch_date);
+const byUrl = ((await brother.product({ url: "https://www.brother-usa.com/p/laser-printers/HLL2405W" })) as any).data;
+console.log(byUrl.product_id, byUrl.price);
+```
+
+Captured on December 13, 2026: the category
+`shop/printers/laser-printers` (Laser Printers) had the store's total
+of 302 over 21 pages at 15 a page and answered 15 printers from $139.99
+to $869.99, all sellable and orderable; one was a refurbished printer
+at $139.99 with its $219.99 list price as `regular_price`, 12 listed a
+New and a Refurbished option with their own prices, and every item
+carried the store's 2 store-wide promotion lines. `facets` listed 9
+filters (Condition: New 242, Refurbished 60) and the category path had
+3 levels. The product page of the refurbished MFC-L2807DW
+(`RMFCL2807DW`) showed $139.99 with a list price of $219.99, orderable,
+not backorderable, `stock_level` and `available_to_sell` 193, a
+minimum and step quantity of 1, 2 options (New without an online price
+and not orderable, Refurbished orderable), 3 highlights, 76 spec lines
+in 11 groups and 2 box rows (contents and warranty). Failed calls and
+refused inputs are not charged; a not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

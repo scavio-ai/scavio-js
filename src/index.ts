@@ -2547,6 +2547,13 @@ export type {
   CanonPerPage,
   CanonSort,
 } from "./namespaces/canon.js";
+export { BrotherNamespace, BROTHER_TIMEOUT } from "./namespaces/brother.js";
+export type {
+  BrotherCategoryOptions,
+  BrotherProductOptions,
+  BrotherCountry,
+  BrotherSort,
+} from "./namespaces/brother.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
