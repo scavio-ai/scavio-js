@@ -2514,6 +2514,17 @@ export type {
   UbiquitiCategoryOptions,
   UbiquitiProductOptions,
 } from "./namespaces/ubiquiti.js";
+export { SparkfunNamespace, SPARKFUN_TIMEOUT } from "./namespaces/sparkfun.js";
+export type {
+  SparkfunCountry,
+  SparkfunPerPage,
+  SparkfunSearchSort,
+  SparkfunCategorySort,
+  SparkfunListingOptions,
+  SparkfunSearchOptions,
+  SparkfunCategoryOptions,
+  SparkfunProductOptions,
+} from "./namespaces/sparkfun.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
