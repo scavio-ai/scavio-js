@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 333 platforms on one API key, plus `extract()` to read
+data across 334 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -16059,6 +16059,86 @@ shipping to 6 countries (GBR, FRA, BEL, DEU, NLD, IRL), its barcode,
 the CD Album at £11.99 as the other format, and 20 tracks on 3 discs.
 Failed calls and refused inputs are not charged; a not-found is
 charged.
+
+### [Costway](https://scavio.dev/costway-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Costway (costway.com and costway.ca), the online home, furniture,
+appliance, outdoor and baby store. Two markets via `country`: `us`
+(costway.com, prices in USD, the default) and `ca` (costway.ca, English,
+prices in CAD), each with the site's own listings and prices. Scavio
+fetches the public page on request. `search` takes `query` (keywords as
+typed in the site's search box: a kind of item, a room, a material or a
+product name, e.g. `office chair`; up to 150 characters), `page` (1 to
+200; 48 items a page on costway.com, 36 on costway.ca) and `sort`
+`relevance` (the site's own order, the default), `price_asc`,
+`price_desc`, `rating` or `best_sellers`; there are no filters. The site
+prints no result count, so the answer gives `pages` (the last page
+number its pagination shows), `count` and `has_next_page`, and each
+item's name, link, price, `compare_price` with its `compare_label`
+(`Comp. Value` on costway.com) and `save_text` exactly as printed, the
+card's `tags` (e.g. Clearance, New Arrivals, Bestseller), offer line
+(`offer_text`), `limited_time_offer`, stock line (`stock_label`, e.g.
+Only 9 left in stock - order soon), "sold recently" line
+(`sold_recently`), `free_shipping` and `two_day_delivery` flags, colour
+swatch count (`colors_shown`), size line (`sizes_label`) and
+`review_count`. A search that matches nothing is an empty answer
+(charged); a page past the last is a charged 404. `product` takes a
+`url` (as `items[].url` gives it; a costway.com or costway.ca link sets
+the market, and a different `country` beside it is refused) or its page
+name `path` (`<name>.html`) with `country`, and gives the name, SKU,
+item number, brand, the price, compare figure and saving line as shown,
+the sale label, the limited-time line, the coupon line (`coupon` text
+and code), `availability`, `rating` and `review_count` (null and 0 on an
+item the page shows as not yet reviewed), `shipping` (free shipping,
+destination, handling and transit days), `returns` (window, free
+returns, by mail), the option selectors with the values offered
+(`options`), the Specifications table (`specifications`), the category
+path (`categories`) and the main image. An unknown item is a charged
+404. Prices are as shown on Costway; savings are never computed. Not
+offered: category listings, filters, review texts, non-English sites
+and the UK store. 2 endpoints on
+`client.costway` (new in 0.127.0): `search`, `product`. Costway is a
+trademark of its owner; Scavio is not affiliated with Costway. See the
+[docs](https://scavio.dev/docs/costway-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 2 to 9 s: the request timeout is raised to
+  at least 45 s (`COSTWAY_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const costway = client.costway;
+const found = ((await costway.search({ query: "office chair" })) as any).data;
+console.log(found.country, found.currency, found.pages, found.count, found.has_next_page);
+for (const i of found.items) console.log(i.name, i.price, i.compare_price, i.compare_label, i.save_text);
+for (const i of found.items) console.log(i.tags, i.offer_text, i.stock_label, i.free_shipping, i.two_day_delivery);
+const byPrice = ((await costway.search({ query: "office chair", sort: "price_asc", page: 2 })) as any).data;
+console.log(byPrice.items.map((i: any) => i.price));
+const canada = ((await costway.search({ query: "sofa", country: "ca", sort: "best_sellers" })) as any).data;
+console.log(canada.site, canada.currency, canada.per_page);
+const url = "https://www.costway.com/criss-cross-home-office-chair-with-airbag-lumbar-support.html";
+const item = ((await costway.product({ url })) as any).data;
+console.log(item.name, item.sku, item.item_no, item.brand, item.price, item.availability);
+console.log(item.coupon, item.rating, item.review_count, item.shipping, item.returns);
+for (const o of item.options) console.log(o.name, o.selected, o.values.map((v: any) => v.label));
+console.log(item.specifications, item.categories.map((c: any) => c.name));
+const same = await costway.product({ path: "criss-cross-home-office-chair-with-airbag-lumbar-support.html", country: "us" });
+```
+
+Captured on December 13, 2026 (costway.com, USD): the search `office
+chair` answered 48 items on page 1 of 85, from $59.99 to $299.99, 19
+tagged Clearance, 44 with the 2-Day Delivery flag and 4 with free
+shipping, 5 with a compare figure printed as `Comp. Value` and a saving
+line as printed (e.g. $120.99 next to a Comp. Value of $162.84 and "Save
+$41.85 (25%)"), and 2 with a low-stock line (e.g. "Only 9 left in stock
+- order soon"). The product page of the Criss Cross Home Office Chair
+with Airbag Lumbar Support (SKU JV14775, item 12437521) showed $119.99,
+in stock, a coupon line with code CMDEAL8, not yet reviewed (rating
+null, 0 reviews), free shipping to the US with 0 to 1 handling days and
+2 to 5 transit days, 30-day free returns by mail, a Color selector with
+Black selected and Gray and Pink offered, 12 rows of specifications and
+the category path Furniture > Home Office > Office Chairs. Failed calls
+and refused inputs are not charged; a not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

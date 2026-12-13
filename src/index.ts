@@ -2621,6 +2621,8 @@ export type {
 } from "./namespaces/vidaxl.js";
 export { HmvNamespace, HMV_TIMEOUT } from "./namespaces/hmv.js";
 export type { HmvListingOptions, HmvSearchOptions, HmvCategoryOptions, HmvProductOptions, HmvSort } from "./namespaces/hmv.js";
+export { CostwayNamespace, COSTWAY_TIMEOUT } from "./namespaces/costway.js";
+export type { CostwaySearchOptions, CostwayProductOptions, CostwayCountry, CostwaySort } from "./namespaces/costway.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
