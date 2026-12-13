@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 330 platforms on one API key, plus `extract()` to read
+data across 331 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15750,6 +15750,121 @@ opening times, among them Late Night Shopping on 17 December, Christmas
 Eve, Christmas Day (closed) and Boxing Day, with its published phone
 number. Failed calls and refused inputs are not charged; a not-found is
 charged.
+
+### [The Works](https://scavio.dev/theworks-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+The Works, the UK books, toys, games, jigsaws, stationery and crafts
+store, an in-store retailer with 500+ stores in the UK and Ireland:
+theworks.co.uk shows the range and its prices, and its product pages ask
+shoppers to check stock with their local store. Scavio fetches the
+public page on request. One market, the United Kingdom, prices in GBP,
+so the namespace takes no `country` and no `language` option. `search`
+takes `query` (keywords as typed in the site's search box: a title, an
+author, a brand, a kind of item or an EAN / ISBN, e.g. `notebook`; up to
+150 characters) and `category` takes exactly one of a `category` path as
+the site's links name it (e.g. `books/fiction-books`,
+`toys-and-games/jigsaws`, `art-and-craft/art-supplies/art-paper`; a
+product's `breadcrumb` gives them), a `category_id` (e.g. `jigsaws`) or a
+category link. Both give one page of `per_page` items (1 to 100, 20 by
+default; `page` 1 to 500), `sort` `default` (the site's own order),
+`best_selling`, `new_arrivals`, `a_to_z`, `z_to_a`, `price_asc` or
+`price_desc`, narrowed by the site's own filters as `facets` gives them:
+a value whose `param` is `filters` goes in `filters` under its `key`
+(e.g. `{ brand: "Corner Piece", numOfPieces: ["1000", "500"] }` or
+`{ offer: "2 for £16 Jigsaw Puzzles" }`; several values of one key match
+any of them; up to 5 keys and 10 values a key), a Categories value in
+`category_id` (search), a Price range as `min_price` and `max_price` in
+pounds. The answer has `page_type`, the listing's name, category path,
+id and link, the applied filters, `total` (the site's own count),
+`pages`, `count` and `has_next_page`, the site's filter panel (`facets`,
+with counts) and each item's EAN or ISBN, name, link, image, the price,
+RRP or was price and "Save" line as shown, `has_offer` (a multi-buy
+badge on the tile), the site's own in-stock flag, stars and review
+count. Where the site opens one of its categories for a keyword (e.g.
+`jigsaw`), the answer is that category's list (`page_type`
+`category`); a search that matches nothing is an empty answer (charged);
+an unknown category, or a page past the last, is a charged 404.
+`product` takes an `ean` (an EAN-13 or ISBN-13 as `items[].ean` gives
+it, an 8-digit EAN, an ISBN-10 or the item number `WKS_<EAN>`) or a
+`url` (`items[].url`) and gives the name, item number, format and
+authors for a book, brand, the price, RRP or was price and "Save" line
+as shown, the multi-buy offers the page names (e.g. 2 for £16 Jigsaw
+Puzzles), the site's in-stock flag, product status and the stock line
+shown beside it, stars and review count, the Product Information list
+(`details`: ISBN, publisher, format, pieces, sizes), `features`, the
+category trail (`breadcrumb`) and images; an unknown EAN is a charged
+404. `stores` takes a `latitude` and `longitude` (coordinates only, no
+postcode) and a `radius` of 15 (the default), 30, 50, 100 or 300 miles
+and gives the stores in order of distance as the site's store finder
+lists them: each store's id, name, link, address with postcode,
+coordinates, the distance shown (`distance_label`, and
+`distance_miles` where it is a figure), the store's own published phone
+number (`phone`), the week's opening hours and the site's lines for
+holiday dates. Prices are as shown on theworks.co.uk; the RRP, was price
+and "Save" line appear only where the site prints them and savings are
+never computed. Not offered: stock per store, a postcode store search
+and review texts. 4 endpoints on `client.theworks` (new in 0.127.0):
+`search`, `category`, `product`, `stores`. The Works is a trademark of
+its owner; Scavio is not affiliated with The Works. See the
+[docs](https://scavio.dev/docs/theworks-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 1 to 8 s: the request timeout is raised to
+  at least 45 s (`THEWORKS_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const theworks = client.theworks;
+const found = ((await theworks.search({ query: "notebook" })) as any).data;
+console.log(found.page_type, found.total, found.pages, found.count, found.has_next_page);
+console.log(found.facets.map((f: any) => [f.name, f.param, f.key, f.values.map((v: any) => [v.name, v.value, v.count])]));
+for (const i of found.items) console.log(i.ean, i.name, i.price, i.rrp, i.was_price, i.saving_label);
+for (const i of found.items) console.log(i.has_offer, i.in_stock, i.rating, i.rating_count);
+const narrowed = ((await theworks.search({
+  query: "notebook",
+  category_id: "art-paper",
+  min_price: 5,
+  max_price: 10,
+  sort: "price_asc",
+})) as any).data;
+console.log(narrowed.filters, narrowed.items.map((i: any) => i.price));
+const jigsaws = ((await theworks.category({
+  category: "toys-and-games/jigsaws",
+  filters: { brand: "Corner Piece", numOfPieces: ["1000", "500"] },
+  sort: "best_selling",
+  per_page: 100,
+})) as any).data;
+console.log(jigsaws.name, jigsaws.category_id, jigsaws.total, jigsaws.pages, jigsaws.count);
+const item = ((await theworks.product({ ean: "5052089426665" })) as any).data;
+console.log(item.name, item.item_number, item.brand, item.format, item.authors);
+console.log(item.price, item.rrp, item.was_price, item.saving_label, item.offers);
+console.log(item.in_stock, item.availability, item.stock_label, item.rating, item.rating_count);
+console.log(item.details, item.features, item.breadcrumb.map((s: any) => s.name), item.category);
+const near = ((await theworks.stores({ latitude: 53.7997, longitude: -1.5492, radius: 15 })) as any).data;
+console.log(near.radius_miles, near.count);
+for (const s of near.stores) console.log(s.store_id, s.name, s.address.postcode, s.distance_label, s.distance_miles);
+for (const s of near.stores) console.log(s.opening_hours, s.special_hours);
+```
+
+Captured on December 13, 2026: the search `notebook` answered 20 of
+104 items (6 pages), from £1.50 to £10.00, all 20 flagged in stock by
+the site, 2 with a was price and none with an RRP, with 2 filters
+(Categories with 16 values, e.g. Art Paper and Diaries, and Price with
+3 ranges). The category `toys-and-games/jigsaws` (Jigsaw Puzzles, id
+`jigsaws`) in the site's own order answered 20 of 243 items (13 pages),
+from £2.50 to £25.00, 13 of them with a multi-buy badge, 5 with a was
+price and one with an RRP and its "Save" line as shown, with 5 filters
+(Product Type, Number of Pieces, Offer, Brand and Price); the Offer
+filter listed 2 for £12 Jigsaw Puzzles (85) and 2 for £16 Jigsaw Puzzles
+(76). The product page of the Teatime Trouble 1000 Piece Jigsaw Puzzle
+(`ean` `5052089426665`, brand Corner Piece) showed £9.00 with a was
+price of £12.00, the offer 2 for £16 Jigsaw Puzzles, the stock line "We
+may have this product in stock at your local store", 1000 pieces,
+68 x 48cm when complete, under Toys & Games > Jigsaw Puzzles. The point
+53.7997, -1.5492 (Leeds) with `radius` 15 answered 14 stores, from
+"less than a mile" (Leeds, Merrion Centre) to 14.4 miles (Huddersfield),
+each with its published phone number and the week's opening hours.
+Failed calls and refused inputs are not charged; a not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

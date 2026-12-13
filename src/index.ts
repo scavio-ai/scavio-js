@@ -2598,6 +2598,17 @@ export type {
   WaterstonesCategorySort,
   WaterstonesMinRating,
 } from "./namespaces/waterstones.js";
+export { TheworksNamespace, THEWORKS_TIMEOUT } from "./namespaces/theworks.js";
+export type {
+  TheworksListingOptions,
+  TheworksSearchOptions,
+  TheworksCategoryOptions,
+  TheworksProductOptions,
+  TheworksStoresOptions,
+  TheworksSort,
+  TheworksRadius,
+  TheworksFilterValue,
+} from "./namespaces/theworks.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
