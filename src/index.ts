@@ -2623,6 +2623,8 @@ export { HmvNamespace, HMV_TIMEOUT } from "./namespaces/hmv.js";
 export type { HmvListingOptions, HmvSearchOptions, HmvCategoryOptions, HmvProductOptions, HmvSort } from "./namespaces/hmv.js";
 export { CostwayNamespace, COSTWAY_TIMEOUT } from "./namespaces/costway.js";
 export type { CostwaySearchOptions, CostwayProductOptions, CostwayCountry, CostwaySort } from "./namespaces/costway.js";
+export { OverstockNamespace, OVERSTOCK_TIMEOUT } from "./namespaces/overstock.js";
+export type { OverstockCategoryOptions, OverstockProductOptions } from "./namespaces/overstock.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

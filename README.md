@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 334 platforms on one API key, plus `extract()` to read
+data across 335 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -16139,6 +16139,70 @@ null, 0 reviews), free shipping to the US with 0 to 1 handling days and
 Black selected and Gray and Pink offered, 12 rows of specifications and
 the category path Furniture > Home Office > Office Chairs. Failed calls
 and refused inputs are not charged; a not-found is charged.
+
+### [Overstock](https://scavio.dev/overstock-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Overstock (overstock.com), the online furniture, rugs and home store.
+One market: the United States, prices in USD. Scavio fetches the public
+page on request. There is no keyword search: `category` takes a category
+link `url` (`/c/<name>?t=<number>`, as the site's menus and a product's
+`categories[].url` give it) or its `path` (e.g. `/c/lighting?t=31087`)
+and returns the first page only: up to 69 items in the site's own order
+(`sort` gives its name, e.g. Best Selling), the category name, `pages`
+(the page count the site states, returned as stated), `count` and each
+item's `product_id`, `item_id`, name, link (`url`; null where the tile
+has no link), price, `rating`, `review_count` and image. A link without
+an item list is a charged 404. `product` takes a product `url` (as
+`items[].url` gives it, `/<department>/<name>/<number>/product.html`)
+and gives the name, brand, SKU, the price as shown, `reference_price`
+(the struck-through figure with its `type`, e.g. MSRP, and the
+`savings` and `savings_percent` exactly as the page prints them; null
+where the page shows none), `on_sale`, `availability`, `in_stock`,
+`rating` and `review_count` (null and 0 on an item without reviews),
+every option (`variations`: size, colour or set, each with its own
+price, reference price, sale flag, `status`, `units_available` and
+`low_stock_warning` as the site gives them), the `specifications`, the
+category path (`categories`) and the images. An unknown item is a
+charged 404. The reference price is the one shown on Overstock, never a
+figure of ours; savings are never computed. Not offered: keyword search,
+category pages after the first, sort, and review or Q&A texts. 2
+endpoints on `client.overstock` (new in 0.127.0): `category`, `product`.
+Overstock is a trademark of its owner; Scavio is not affiliated with
+Overstock. See the
+[docs](https://scavio.dev/docs/overstock-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 3 to 12 s: the request timeout is raised to
+  at least 60 s (`OVERSTOCK_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const overstock = client.overstock;
+const rugs = ((await overstock.category({ url: "https://www.overstock.com/c/rugs?t=17602" })) as any).data;
+console.log(rugs.category, rugs.currency, rugs.sort, rugs.pages, rugs.count);
+for (const i of rugs.items) console.log(i.product_id, i.name, i.price, i.rating, i.review_count, i.url);
+const lighting = ((await overstock.category({ path: "/c/lighting?t=31087" })) as any).data;
+console.log(lighting.category, lighting.per_page);
+const url = "https://www.overstock.com/Home-Garden/Alexander-Home-Charlotte-Modern-Ombre-Area-Rug/33416090/product.html";
+const item = ((await overstock.product({ url })) as any).data;
+console.log(item.name, item.brand, item.sku, item.price, item.reference_price, item.on_sale);
+console.log(item.availability, item.in_stock, item.rating, item.review_count);
+for (const o of item.variations) console.log(o.option, o.price, o.status, o.units_available, o.low_stock_warning);
+console.log(item.specifications.map((s: any) => s.name), item.categories.map((c: any) => c.name));
+```
+
+Captured on December 13, 2026 (overstock.com, USD): the Rugs category
+(`/c/rugs?t=17602`) answered page 1 of the 84 pages the site states,
+69 items in the site's Best Selling order, from $17.59 to $208.41, the
+first a Nourison Sandy Indoor / Outdoor Solid Area Rug at $21.33 rated
+4.39 from 49 reviews. The product page of the Alexander Home Charlotte
+Modern Ombre Area Rug (SKU 37854616) showed $49.71 with a reference
+price of $99 of type MSRP and the saving as printed ($49.29, 49%), on
+sale, InStock, rated 4.48 from 267 reviews, 10 size options each with
+its own price and status (e.g. 5' 3" x 7' 6" at $113.36, SELLABLE, 109
+units available), 16 rows of specifications and the category path Rugs
+> Area Rugs. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
