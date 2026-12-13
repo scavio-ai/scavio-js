@@ -249,6 +249,7 @@ import { WootNamespace } from "./namespaces/woot.js";
 import { UggNamespace } from "./namespaces/ugg.js";
 import { RevolveNamespace } from "./namespaces/revolve.js";
 import { AsusNamespace } from "./namespaces/asus.js";
+import { DellNamespace } from "./namespaces/dell.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -656,6 +657,7 @@ export class Scavio extends ScavioCore {
   readonly ugg: UggNamespace;
   readonly revolve: RevolveNamespace;
   readonly asus: AsusNamespace;
+  readonly dell: DellNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -980,6 +982,7 @@ export class Scavio extends ScavioCore {
     this.ugg = new UggNamespace(this);
     this.revolve = new RevolveNamespace(this);
     this.asus = new AsusNamespace(this);
+    this.dell = new DellNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

@@ -2477,6 +2477,15 @@ export type {
 } from "./namespaces/revolve.js";
 export { AsusNamespace, ASUS_TIMEOUT, ASUS_LISTING_TIMEOUT } from "./namespaces/asus.js";
 export type { AsusCountry, AsusSort, AsusCategoryOptions, AsusProductOptions } from "./namespaces/asus.js";
+export { DellNamespace, DELL_TIMEOUT } from "./namespaces/dell.js";
+export type {
+  DellCountry,
+  DellSort,
+  DellDealCategory,
+  DellSearchOptions,
+  DellProductOptions,
+  DellDealsOptions,
+} from "./namespaces/dell.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
