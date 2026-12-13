@@ -2535,6 +2535,8 @@ export type {
   PishopCategoryOptions,
   PishopProductOptions,
 } from "./namespaces/pishop.js";
+export { HpstoreNamespace, HPSTORE_TIMEOUT } from "./namespaces/hpstore.js";
+export type { HpstoreSort, HpstoreCategoryOptions, HpstoreProductOptions } from "./namespaces/hpstore.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

@@ -255,6 +255,7 @@ import { CanadacomputersNamespace } from "./namespaces/canadacomputers.js";
 import { UbiquitiNamespace } from "./namespaces/ubiquiti.js";
 import { SparkfunNamespace } from "./namespaces/sparkfun.js";
 import { PishopNamespace } from "./namespaces/pishop.js";
+import { HpstoreNamespace } from "./namespaces/hpstore.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -668,6 +669,7 @@ export class Scavio extends ScavioCore {
   readonly ubiquiti: UbiquitiNamespace;
   readonly sparkfun: SparkfunNamespace;
   readonly pishop: PishopNamespace;
+  readonly hpstore: HpstoreNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -998,6 +1000,7 @@ export class Scavio extends ScavioCore {
     this.ubiquiti = new UbiquitiNamespace(this);
     this.sparkfun = new SparkfunNamespace(this);
     this.pishop = new PishopNamespace(this);
+    this.hpstore = new HpstoreNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
