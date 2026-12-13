@@ -2495,6 +2495,16 @@ export type {
   CorsairCategoryOptions,
   CorsairProductOptions,
 } from "./namespaces/corsair.js";
+export { CanadacomputersNamespace, CANADACOMPUTERS_TIMEOUT } from "./namespaces/canadacomputers.js";
+export type {
+  CanadacomputersLanguage,
+  CanadacomputersCountry,
+  CanadacomputersSort,
+  CanadacomputersListingOptions,
+  CanadacomputersSearchOptions,
+  CanadacomputersCategoryOptions,
+  CanadacomputersProductOptions,
+} from "./namespaces/canadacomputers.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
