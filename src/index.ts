@@ -2619,6 +2619,8 @@ export type {
   VidaxlSort,
   VidaxlFilterValue,
 } from "./namespaces/vidaxl.js";
+export { HmvNamespace, HMV_TIMEOUT } from "./namespaces/hmv.js";
+export type { HmvListingOptions, HmvSearchOptions, HmvCategoryOptions, HmvProductOptions, HmvSort } from "./namespaces/hmv.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

@@ -267,6 +267,7 @@ import { OnbuyNamespace } from "./namespaces/onbuy.js";
 import { WaterstonesNamespace } from "./namespaces/waterstones.js";
 import { TheworksNamespace } from "./namespaces/theworks.js";
 import { VidaxlNamespace } from "./namespaces/vidaxl.js";
+import { HmvNamespace } from "./namespaces/hmv.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -692,6 +693,7 @@ export class Scavio extends ScavioCore {
   readonly waterstones: WaterstonesNamespace;
   readonly theworks: TheworksNamespace;
   readonly vidaxl: VidaxlNamespace;
+  readonly hmv: HmvNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -1034,6 +1036,7 @@ export class Scavio extends ScavioCore {
     this.waterstones = new WaterstonesNamespace(this);
     this.theworks = new TheworksNamespace(this);
     this.vidaxl = new VidaxlNamespace(this);
+    this.hmv = new HmvNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

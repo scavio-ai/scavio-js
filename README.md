@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 332 platforms on one API key, plus `extract()` to read
+data across 333 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15975,6 +15975,90 @@ return period, 12 specifications, under Furniture > Sofas, with 3
 colour variants (Light grey, Dark grey and Black), each with its own
 EAN and in stock. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [HMV](https://scavio.dev/hmv-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+HMV (hmv.com), the UK music, film and pop-culture retailer: vinyl, CDs,
+4K Ultra HD and Blu-ray, DVDs and merchandise. One market, the United
+Kingdom, prices in GBP, so there is no `country` option. Scavio fetches
+the public page on request. `search` takes `query` (keywords as typed
+in the site's search box: a title, an artist, a film or a kind of item,
+e.g. `star wars`; up to 150 characters) and `category` takes exactly
+one of a `category` (a listing path as the site's links name it after
+`/store/`, e.g. `artists/taylor-swift`, `music/all-music-pre-orders`,
+`promotions/colouredvinyl`) or a listing `url` (e.g.
+`https://hmv.com/store/artists/oasis`). Both give one page of 24 items
+(`page` 1 to 500) and `sort` `relevance` (the site's own order, the
+default), `price_asc`, `price_desc`, `release_date` or `best_sellers`;
+there are no filters. The answer has `page_type`, the listing's name,
+path and link, the sort, `total` (the site's own count), `pages`,
+`count` and `has_next_page`, and each item's product id, SKU number,
+name, artist, link, department, format, release date (ISO and as
+shown) where the card shows one, image, price, `availability`
+(`InStock`, `OutOfStock`, `PreOrder`, `BackOrder`), the line the card
+shows (`stock_label`, e.g. Sold out), the countries it ships to
+(`ships_to`, ISO codes as shown), the offer badge with its promotion
+page (`promotion`) and `was_price` only where the badge prints a "Was"
+price. Where the site opens an artist page for a keyword, the answer is
+that page's list (`page_type` `artist`); a search that matches nothing
+is an empty answer (charged); a path without a product list, or a page
+past the last, is a charged 404. `product` takes a `url` (as
+`items[].url` gives it, e.g.
+`https://hmv.com/store/music/vinyl/knebworth-1996`) or its `path` after
+`/store/` (department, format, name, e.g. `music/vinyl/knebworth-1996`)
+and gives the name, artist, department, format, price, availability,
+release date (pre-orders included), `ships_to`, the offer badge and
+`was_price` as shown, the barcode, the page's Details list (`details`:
+released, category, studio or label, certification, region, duration,
+extras), the other formats the page links with their prices
+(`alternative_formats`), the track listing by disc (`track_listing`)
+and images. An unknown item is a charged 404. Prices are as shown on
+hmv.com; savings are never computed. Not offered: filters, a store
+finder, review texts and prices per destination. 3 endpoints on
+`client.hmv` (new in 0.127.0): `search`, `category`, `product`. HMV is
+a trademark of its owner; Scavio is not affiliated with HMV. See the
+[docs](https://scavio.dev/docs/hmv-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 3 to 9 s: the request timeout is raised to
+  at least 45 s (`HMV_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const hmv = client.hmv;
+const found = ((await hmv.search({ query: "star wars" })) as any).data;
+console.log(found.page_type, found.total, found.pages, found.count, found.has_next_page);
+for (const i of found.items) console.log(i.name, i.artist, i.department, i.format, i.price);
+for (const i of found.items) console.log(i.availability, i.stock_label, i.ships_to, i.promotion, i.was_price);
+const byPrice = ((await hmv.search({ query: "star wars", sort: "price_asc", page: 2 })) as any).data;
+console.log(byPrice.items.map((i: any) => i.price));
+const preOrders = ((await hmv.category({ category: "music/all-music-pre-orders", sort: "release_date" })) as any).data;
+console.log(preOrders.name, preOrders.total, preOrders.pages);
+for (const i of preOrders.items) console.log(i.name, i.artist, i.format, i.release_date, i.price);
+const artist = ((await hmv.category({ url: "https://hmv.com/store/artists/oasis" })) as any).data;
+console.log(artist.name, artist.count);
+const item = ((await hmv.product({ url: "https://hmv.com/store/music/vinyl/knebworth-1996" })) as any).data;
+console.log(item.name, item.artist, item.format, item.price, item.availability);
+console.log(item.release_date, item.release_date_label, item.ships_to, item.barcode);
+console.log(item.details, item.alternative_formats);
+for (const d of item.track_listing) console.log(d.disc, d.tracks.map((t: any) => [t.number, t.title]));
+```
+
+Captured on December 13, 2026: the search `star wars` answered 24 of
+460 items (20 pages), from £7.99 to £224.99, 15 from Film & TV and 9
+from pop culture (11 in 4K Ultra HD Blu-ray), 19 in stock, 3 sold out
+and 2 on back order, 13 with an offer badge (e.g. 3 For £50 4K Ultra
+HD, 20% Off - Code: FILM20, and "Was £14.99 Now £7.99" on a wall art
+print, given as `price` 7.99 and `was_price` 14.99). The listing
+`music/all-music-pre-orders` answered 24 of 1,857 pre-orders (78
+pages), from £12.99 to £189.99, 13 of them 12" vinyl albums and 8 CD
+albums, each with its release date, with badges such as Coloured Vinyl
+and hmv Exclusive. The product page of Knebworth 1996 by Oasis (Vinyl
+12" Album) showed £34.99, in stock, released 19th November 2021,
+shipping to 6 countries (GBR, FRA, BEL, DEU, NLD, IRL), its barcode,
+the CD Album at £11.99 as the other format, and 20 tracks on 3 discs.
+Failed calls and refused inputs are not charged; a not-found is
+charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
