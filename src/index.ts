@@ -2505,6 +2505,15 @@ export type {
   CanadacomputersCategoryOptions,
   CanadacomputersProductOptions,
 } from "./namespaces/canadacomputers.js";
+export { UbiquitiNamespace, UBIQUITI_TIMEOUT } from "./namespaces/ubiquiti.js";
+export type {
+  UbiquitiCountry,
+  UbiquitiLanguage,
+  UbiquitiStoreOptions,
+  UbiquitiSearchOptions,
+  UbiquitiCategoryOptions,
+  UbiquitiProductOptions,
+} from "./namespaces/ubiquiti.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
