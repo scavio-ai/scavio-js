@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 326 platforms on one API key, plus `extract()` to read
+data across 327 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15374,6 +15374,72 @@ from the 1GB kit at $149.95 to the 16GB kit at $479.95, each with its
 SKU and orderable, 8 bullet features, a 2-level category path and 8
 related items. Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [Samsung US Store](https://scavio.dev/samsung-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+The Samsung US Store, Samsung's own US online store: phones, tablets,
+watches, TVs, monitors, appliances, storage. Scavio fetches the public
+page on request. One store, www.samsung.com/us, prices in USD; no
+`language`. Keyword search and category listings are not offered: look
+up a product by its link. `product` takes a `url`, a samsung.com/us
+product link (a buy page such as
+`https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/` or a
+model page whose link ends in `-sku-<model code>/`) or its path after
+`/us/` (`smartphones/galaxy-s26-ultra/buy`), an optional `model_code`
+to pick another model the page lists (`variants[].model_code`, e.g.
+another colour, storage or size) and `country` optional (`us` only). It
+gives `requested_url`, the model's own `url`, the `page_url` it was
+read from and `redirected` (an older model's link that Samsung now
+sends to the current model answers that model, with `redirected`
+true), the `model_code`, name, family, `price`, `msrp` as listed,
+`in_stock` (the store's own stock flag), availability,
+`price_valid_until`, the store's `badge` while it shows one, the
+`delivery_estimate` text (e.g. "Get it by Dec. 16"), the
+`selected_options`, image, key features, `rating` (value and review
+count), `banners` (the store's public sales banners shown that day,
+text as shown with their dates: the store's own offer text, never the
+device price), the breadcrumb, `options` (e.g. Color, Carrier,
+Storage, each with its values) and `variants`: every model the page
+lists with its own code, link, options, price, MSRP, stock flag, badge
+and delivery text (`variant_count` gives how many). An unknown
+product, or a `model_code` the page does not list, is a charged 404.
+Prices are as shown on samsung.com/us, before tax and trade-in;
+savings are never computed. Not offered: keyword search, category
+listings, review texts, stock units, trade-in values, financing
+figures, other countries and the business store. 1 endpoint on
+`client.samsung` (new in 0.127.0): `product`. Samsung and Galaxy are
+trademarks of Samsung Electronics; Scavio is not affiliated with
+Samsung. See the
+[docs](https://scavio.dev/docs/samsung-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call.
+- `product` usually takes 2 to 10 s: the request timeout is raised to
+  at least 45 s (`SAMSUNG_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const samsung = client.samsung;
+const link = "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/";
+const body = ((await samsung.product({ url: link })) as any).data;
+console.log(body.model_code, body.name, body.price, body.msrp, body.in_stock);
+console.log(body.delivery_estimate, body.selected_options, body.rating, body.redirected);
+for (const b of body.banners) console.log(b.text, b.starts, b.ends);
+console.log(body.options, body.variant_count);
+for (const v of body.variants) console.log(v.model_code, v.name, v.price, v.msrp, v.in_stock);
+const other = ((await samsung.product({ url: link, model_code: "SM-S948UZKFXAA" })) as any).data;
+console.log(other.name, other.price, other.url);
+```
+
+Captured on December 13, 2026: the Galaxy S26 Ultra buy page
+(`smartphones/galaxy-s26-ultra/buy/`) answered the Galaxy S26 Ultra
+512GB (Unlocked), model SM-S948UZVEXAA in Cobalt Violet, at $1,299.99
+with an MSRP of $1,599.99, in stock, "Get it by Dec. 16", rated 4.8
+from 20,034 reviews, 3 key features, 3 sales banners with their dates
+(among them the store's offer "Up to $300 off without trade-in"), a
+5-level breadcrumb, 3 options (Color with 6 values, Carrier with 4,
+Storage with 3) and 45 models from $1,199.99 to $1,699.99, 44 of them
+in stock. Failed calls and refused inputs are not charged; a not-found
+is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

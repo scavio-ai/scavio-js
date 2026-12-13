@@ -2569,6 +2569,8 @@ export type {
   CanakitCategoryCountry,
   CanakitCountry,
 } from "./namespaces/canakit.js";
+export { SamsungNamespace, SAMSUNG_TIMEOUT } from "./namespaces/samsung.js";
+export type { SamsungProductOptions, SamsungCountry } from "./namespaces/samsung.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
