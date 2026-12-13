@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 327 platforms on one API key, plus `extract()` to read
+data across 328 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15440,6 +15440,78 @@ from 20,034 reviews, 3 key features, 3 sales banners with their dates
 Storage with 3) and 45 models from $1,199.99 to $1,699.99, 44 of them
 in stock. Failed calls and refused inputs are not charged; a not-found
 is charged.
+
+### [Razer Store](https://scavio.dev/razer-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+The Razer Store, Razer's own online store: gaming mice, keyboards,
+headsets, laptops, chairs and accessories. Scavio fetches the public
+page on request. Eight English storefronts, each with its own prices,
+currency and SKUs: `country` `us` (USD, the default), `ca` (CAD), `gb`
+(GBP), `eu` (EUR), `au` (AUD), `sg` (SGD), `ap` (Asia-Pacific, NZD) or
+`hk` (HKD); a link from one of them (e.g. `/gb-en/...`) sets it by
+itself; no `language`. Keyword search and category listings are not
+offered: look up a product by its link. `product` takes a `url`, a
+razer.com product link (e.g.
+`https://www.razer.com/gaming-mice/razer-viper-v3-pro`), a variant's
+own link ending in its SKU, or its path (`gaming-mice/razer-viper-v3-pro`),
+an optional `sku` to pick another variant the page lists
+(`variants[].sku`, e.g. another colour, edition, configuration or
+bundle; SKUs differ by storefront) and `country` optional. It gives the
+`storefront` and `currency`, `requested_url`, the page `url` and
+`redirected`, the `product_code` and name, and for the variant the
+link or `sku` names its `sku`, `variant_name`, `variant_url`, `price`
+as shown (the sale price when there is one), `was_price` (the store's
+regular price shown next to a sale price, else null), the store's own
+`price_range` (low and high) for the product, `in_stock` and
+`stock_status` (`in_stock`, `low_stock`, `out_of_stock` or `pre_order`
+with `preorder_ship_date` as shown), the store's `badge` and
+`offer_text` line as shown, the `selected_options`, category, summary,
+image, key features, `specs` (group, name, value), `delivery` options
+as listed with their cost, `free_shipping`, `rating` (the average
+only), the store's `early_access` and `vip_only` flags (prices shown to
+members are never returned as a price), `options` (each with its
+values) and `variants`: every variant the page lists with its own SKU,
+link, options, price, regular price, stock status, pre-order ship date,
+badge and rating (`variant_count` gives how many). An unknown product,
+or a `sku` the page does not list, is a charged 404. Prices are as
+shown on razer.com; savings are never computed. Not offered: keyword
+search, category listings, review counts and texts, stock units,
+member-only prices and storefronts in other languages. 1 endpoint on
+`client.razer` (new in 0.127.0): `product`. Razer is a trademark of
+its owner; Scavio is not affiliated with Razer. See the
+[docs](https://scavio.dev/docs/razer-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call.
+- `product` usually takes 2 to 10 s: the request timeout is raised to
+  at least 45 s (`RAZER_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const razer = client.razer;
+const link = "https://www.razer.com/gaming-mice/razer-viper-v3-pro";
+const body = ((await razer.product({ url: link })) as any).data;
+console.log(body.storefront, body.currency, body.product_code, body.name);
+console.log(body.sku, body.variant_name, body.price, body.was_price, body.price_range);
+console.log(body.stock_status, body.preorder_ship_date, body.rating, body.free_shipping);
+for (const s of body.specs) console.log(s.group, s.name, s.value);
+console.log(body.options, body.variant_count);
+for (const v of body.variants) console.log(v.sku, v.name, v.price, v.was_price, v.stock_status);
+const white = ((await razer.product({ url: link, sku: "RZ01-05120200-R3U1" })) as any).data;
+console.log(white.variant_name, white.price, white.variant_url);
+const uk = ((await razer.product({ url: link, country: "gb" })) as any).data;
+console.log(uk.currency, uk.sku, uk.price);
+```
+
+Captured on December 13, 2026: the Razer Viper V3 Pro page on the US
+storefront (`gaming-mice/razer-viper-v3-pro`, product code
+Viper-V3-Pro-Base) answered the variant the store opens the page with,
+Razer Viper V3 Pro - Black (RZ01-05120100-R3U1), at $129.99 with a
+regular price of $159.99, in stock, rated 4.93, in the Mice category,
+with 3 key features, 20 specifications, free Standard Shipping, a
+price range of $129.99 to $219.98, 2 options (Color / Design with 6
+values, Model with 2) and 7 variants (colours, editions and a mouse
+and mouse mat bundle), 6 of them in stock. Failed calls and refused
+inputs are not charged; a not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
