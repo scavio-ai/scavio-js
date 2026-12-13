@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 328 platforms on one API key, plus `extract()` to read
+data across 329 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15512,6 +15512,117 @@ price range of $129.99 to $219.98, 2 options (Color / Design with 6
 values, Model with 2) and 7 variants (colours, editions and a mouse
 and mouse mat bundle), 6 of them in stock. Failed calls and refused
 inputs are not charged; a not-found is charged.
+
+### [OnBuy](https://scavio.dev/onbuy-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+OnBuy, a UK online marketplace where business sellers list their
+products. Scavio fetches the public page on request. Two storefronts,
+each with its own listings and prices: `country` `gb` (the United
+Kingdom, GBP, the default) or `ie` (Ireland, EUR); an OnBuy link from
+one of them (`/gb/` or `/ie/`) sets it by itself; no `language`.
+`search` takes `query` (keywords as typed in the site's search box,
+e.g. `kettle`; up to 150 characters and 15 words), `category` takes a
+category as the site names it (`slug~c<id>`, e.g. `kettles~c2584` or
+`headphones~c3241`), its id alone (e.g. `2584`) or a category link (a
+product's `breadcrumb` gives them), and `brand` takes a brand page name
+(e.g. `sony`, `russell-hobbs`, `lego`) or a brand link (a product's
+`brand_page` gives it). All three give one page of up to 60 products
+(`page` 1 to 10) in the site's relevance order (`sort` `relevance`, the
+default) or by `price_asc` or `price_desc`, narrowed by the site's own
+filters, each sent back from `facets[].values[].value` in the field
+named by `facets[].param`: `brand_ids` (up to 10; not on `brand`),
+`category_id` (not on `category`), `condition` (`new` or
+`refurbished`), `min_price` and `max_price` in the storefront's
+currency, `min_rating` (2 to 5 stars and up), `delivery_days` (1, 3 or
+5), `hot` (products the site tags Hot) and `features` (up to 10, e.g.
+`1-122` for the colour Black). The answer has the listing's name and
+breadcrumb, the applied `filters`, `total`, `total_label`, `pages`,
+`count` and `has_next_page`, the site's filters with their counts
+(`facets`) and its own price span (`price_range`). Where the site shows
+an exact figure, `total` is that figure; where it shows "600+", `total`
+is null and `total_label` carries the text as shown: that is the most
+the site lists for one request (10 pages of 60), not a count of
+matching products. Each item has its product id, listing id, OnBuy
+product code (`sku`), name, brand, link, image, the price, was price
+and saving label as the site shows them, condition, delivery label
+(`free_delivery`, or `delivery_price` where the site shows a charge),
+stars (`rating`; results show no review count), badges, whether it
+has options and its category path with ids. A search that matches
+nothing with the chosen filters is an empty page (charged); an unknown
+category or brand page is a charged 404. `product` takes a `url`
+(`items[].url`) or a `product_id` (`items[].product_id`), with an
+optional `condition` (`new`, the default, or `refurbished`: the
+sellers of that condition), and gives the name, product code, brand
+and brand page, GTIN, MPN, category path and breadcrumb, the buy box
+(condition, stock label, price, was price and saving label as shown,
+delivery label and line, returns, cashback label, and the selling
+store with its orders figure as shown), the condition tabs with their
+"from" figures, `options`, every seller the site lists for the
+condition (`offers`, `sellers_count`): store, the store's stars and
+reviews figure as shown, dispatch country, warranty, returns, price,
+delivery, estimated delivery, total and the site's Recommended tag,
+plus the rating average, count and breakdown by stars, features,
+details and tags. Sellers are business stores; store names that read
+like a person's name are withheld (`name_withheld`). An unknown product
+is a charged 404. Prices are as shown on onbuy.com; savings are never
+computed. Not offered: review texts, seller store pages and
+storefronts in other languages. 4 endpoints on `client.onbuy` (new in 0.127.0): `search`, `category`,
+`brand`, `product`. OnBuy is a trademark of its owner; Scavio is not
+affiliated with OnBuy. See the
+[docs](https://scavio.dev/docs/onbuy-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 1 to 5 s: the request timeout is raised to
+  at least 30 s (`ONBUY_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const onbuy = client.onbuy;
+const found = ((await onbuy.search({ query: "kettle" })) as any).data;
+console.log(found.total, found.total_label, found.pages, found.count, found.has_next_page);
+console.log(found.facets.map((f: any) => [f.name, f.param, f.values.map((v: any) => [v.name, v.value, v.count])]));
+for (const i of found.items) console.log(i.product_id, i.sku, i.brand, i.name, i.price, i.was_price, i.saving_label);
+for (const i of found.items) console.log(i.condition, i.delivery_label, i.free_delivery, i.rating, i.badges);
+const narrowed = ((await onbuy.search({
+  query: "kettle",
+  brand_ids: ["4032"],
+  min_rating: 4,
+  delivery_days: 1,
+  sort: "price_asc",
+})) as any).data;
+console.log(narrowed.filters, narrowed.sort, narrowed.items.map((i: any) => i.price));
+const headphones = ((await onbuy.category({ category: "headphones~c3241", sort: "price_desc", page: 2 })) as any).data;
+console.log(headphones.name, headphones.breadcrumb, headphones.price_range, headphones.count);
+const lego = ((await onbuy.brand({ brand: "lego", category_id: 2164 })) as any).data;
+console.log(lego.name, lego.brand_id, lego.total_label, lego.items.slice(0, 3).map((i: any) => i.name));
+const body = ((await onbuy.product({ product_id: "42511267" })) as any).data;
+console.log(body.name, body.sku, body.brand, body.gtin, body.category_path);
+console.log(body.price, body.was_price, body.saving_label, body.stock_label, body.delivery_line);
+console.log(body.returns, body.cashback_label, body.conditions, body.sellers_count);
+for (const o of body.offers) console.log(o.seller.name_withheld, o.seller_rating, o.seller_reviews_label);
+for (const o of body.offers) console.log(o.price, o.delivery_label, o.delivery_estimate, o.total, o.recommended);
+console.log(body.rating.average, body.rating.count, body.rating.breakdown);
+const ireland = ((await onbuy.search({ query: "kettle", country: "ie" })) as any).data;
+console.log(ireland.currency, ireland.items.slice(0, 3).map((i: any) => i.price));
+```
+
+Captured on December 13, 2026 on the UK storefront: the search `kettle`
+showed "600+" (`total_label`, so `total` was null and `pages` 10: the
+most the site lists for one request, not a count) and answered 60
+products from £3.36 to £162.95, 15 of them with a was price and a
+saving label, 58 with free delivery and 8 tagged Hot, with 10 filters
+(Category, Brand, Colour, Features, Material, Type, Product Rating,
+Condition, Delivery Time and Product Tags). The category
+`headphones~c3241` sorted by `price_desc` answered 60 products from
+£4,787.20 down to £499.00 with a 4-level breadcrumb and 9 filters; the
+brand page `lego` answered 60 LEGO products from £12.99 to £239.24.
+The product page of the Sony DualSense Midnight Black Wireless
+Controller PS5 (`product_id` `42511267`) showed £74.48, In stock, FREE
+Delivery, 30 days returns, a 1% cashback label, one condition tab (New
+from £74.48), 3 sellers with totals of £74.48, £74.67 and £77.62 (one
+tagged Recommended) and a rating of 5 from 24 ratings (23 five-star, 1
+four-star). Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

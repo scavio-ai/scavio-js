@@ -2573,6 +2573,19 @@ export { SamsungNamespace, SAMSUNG_TIMEOUT } from "./namespaces/samsung.js";
 export type { SamsungProductOptions, SamsungCountry } from "./namespaces/samsung.js";
 export { RazerNamespace, RAZER_TIMEOUT } from "./namespaces/razer.js";
 export type { RazerProductOptions, RazerCountry } from "./namespaces/razer.js";
+export { OnbuyNamespace, ONBUY_TIMEOUT } from "./namespaces/onbuy.js";
+export type {
+  OnbuyListingOptions,
+  OnbuySearchOptions,
+  OnbuyCategoryOptions,
+  OnbuyBrandOptions,
+  OnbuyProductOptions,
+  OnbuyCountry,
+  OnbuySort,
+  OnbuyCondition,
+  OnbuyMinRating,
+  OnbuyDeliveryDays,
+} from "./namespaces/onbuy.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
