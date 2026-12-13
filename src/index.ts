@@ -2525,6 +2525,16 @@ export type {
   SparkfunCategoryOptions,
   SparkfunProductOptions,
 } from "./namespaces/sparkfun.js";
+export { PishopNamespace, PISHOP_TIMEOUT } from "./namespaces/pishop.js";
+export type {
+  PishopCountry,
+  PishopSearchSort,
+  PishopCategorySort,
+  PishopListingOptions,
+  PishopSearchOptions,
+  PishopCategoryOptions,
+  PishopProductOptions,
+} from "./namespaces/pishop.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
