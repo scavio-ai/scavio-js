@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 322 platforms on one API key, plus `extract()` to read
+data across 323 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15014,6 +15014,101 @@ of $24.44 under Verizon's upgrade offer), every SKU in stock with 516
 to 2,017 units available, 3 box items, 44 spec lines in 8 groups and a
 3-level category path. Failed calls and refused inputs are not
 charged; a not-found is charged.
+
+### [Canon USA Store](https://scavio.dev/canon-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Canon U.S.A.'s own online store, the Canon USA Store: cameras, lenses,
+printers, ink and paper, scanners and refurbished items. Scavio fetches
+the public page on request. One store, www.usa.canon.com, prices in USD
+(`country` optional, `us` only; no `language`). Keyword search is not
+offered: browse with `category`. `category` takes a category path as
+the store's links name it (`digital-cameras/mirrorless-cameras`,
+`camera-lenses/mirrorless-lenses`, `printers/megatank-printers`,
+`ink-toner/ink`, `printer-paper/photo-paper`, `office/scanners`,
+`digital-cameras/refurbished-cameras`, `deals/lens-deals` or
+`printers`) or a Canon USA Store category link (its page, page size,
+sort and filters are read from the link). It gives one page of 24
+products (`per_page` 12, 24 or 36; `page` 1 to 100) with the store's
+total, page count and `has_next_page`, in the store's recommended order
+or by `sort` `price_asc`, `price_desc` or `rating`; up to 8 `filters`
+from `facets[].values[].id` (e.g. `current_deals=1000`,
+`facet_ink_color=924` or a price range `price=500-1000`; several ids of
+one filter match any of them; one price range, and at most 2 different
+filters of one `facet_printer`, `facet_lens` or `facet_cameras`
+family) and `in_stock_only` for the items the store shows as in stock.
+Every facet comes with its values and counts, plus the in-stock count
+and the category path. A category with no products (or none for the
+filters) answers `total` 0 with no items; an unknown category or a page
+past the last is a charged 404. Each item has its product id, item
+code, name, slug, link, price with its own label (`price_label`, e.g.
+`Special Price`, or `As low as` for items with options), the struck
+regular price where shown, `sellable` (false for items the store lists
+without an online price: no price is returned for them), the store's
+in-stock flag and stock label and its offer lines as written (e.g. an
+instant-savings line or free shipping). `product` takes a `slug`
+(`items[].slug`, e.g. `eos-r6-mark-iii`), a `url` (`items[].url`) or a
+`product_id` (`items[].product_id`) and gives the SKU, item code, the
+same price and stock fields, rating and review count, the offer blocks
+with their terms as written and every option of the item (`variants`:
+options such as new or refurbished and color, item code, UPC, price,
+struck regular price, tier prices, stock flag and label,
+`units_in_stock`, the store's own stock quantity where it shows the
+option in stock, else null, discontinued and free-shipping flags,
+per-order limit and the offers that apply); plus overview, spec table,
+box contents and the category path. An unknown product is a charged
+404. Prices are as shown on the Canon USA store, before tax and
+shipping; savings are never computed. Not offered: keyword search,
+review texts, images, store stock, other countries and ordering. 2 endpoints on `client.canon` (new in 0.127.0): `category`,
+`product`. Canon is a trademark of its owner; Scavio is not affiliated
+with Canon. See the
+[docs](https://scavio.dev/docs/canon-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every endpoint usually takes 5 to 60 s: the request timeout is raised
+  to at least 180 s (`CANON_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const canon = client.canon;
+const cams = ((await canon.category({ category: "digital-cameras/mirrorless-cameras" })) as any).data;
+console.log(cams.name, cams.total, cams.pages, cams.has_next_page, cams.in_stock_count);
+console.log(cams.facets.map((f: any) => [f.id, f.values.map((v: any) => [v.id, v.count])]));
+for (const i of cams.items) console.log(i.name, i.item_code, i.price, i.price_label, i.regular_price);
+for (const i of cams.items) console.log(i.sellable, i.in_stock, i.stock_label, i.offers);
+const deals = ((await canon.category({
+  category: "printers/megatank-printers",
+  sort: "price_asc",
+  per_page: 36,
+  filters: ["current_deals=1000"],
+  in_stock_only: true,
+})) as any).data;
+console.log(deals.sort, deals.applied_filters, deals.total, deals.items.map((i: any) => i.slug));
+const body = ((await canon.product({ slug: "eos-r6-mark-iii" })) as any).data;
+console.log(body.name, body.sku, body.price, body.price_label, body.regular_price);
+console.log(body.in_stock, body.stock_label, body.rating, body.review_count);
+for (const o of body.offers) console.log(o.name, o.terms);
+for (const v of body.variants) console.log(v.item_code, v.upc, v.options, v.price, v.units_in_stock, v.max_order_quantity);
+console.log(body.overview, body.specs.length, body.in_the_box, body.breadcrumb.map((b: any) => b.name));
+const byId = ((await canon.product({ product_id: 203033 })) as any).data;
+console.log(byId.slug, byId.has_options);
+```
+
+Captured on December 13, 2026: the category
+`digital-cameras/mirrorless-cameras` (Mirrorless Cameras) had the
+store's total of 55 over 5 pages at 12 a page and answered 12 cameras
+and kits from $1,899 to $6,799, all sellable and shown In Stock; 5
+carried the `Special Price` label and 7 `As low as`, 6 showed a struck
+regular price, and the offer lines were the store's own (free standard
+shipping on all 12, instant-savings lines on 6, a free battery pack on
+2). `facets` listed 15 filters (the deals filter: On Sale 47, Free
+Shipping 55, Gift with Purchase 2) and `in_stock_count` was 48. The
+product page of the EOS R6 Mark III Body (item code 7084C002) showed
+$2,599 as the `Special Price` with a struck regular price of $2,799, In
+Stock, 4.17 stars from 6 reviews, 2 offer blocks with their validity
+dates and limits, one variant (the item itself, with its UPC and a
+per-order limit of 5), 9 overview lines, 138 spec lines in 25 groups,
+7 box items and a 2-level category path. Failed calls and refused
+inputs are not charged; a not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

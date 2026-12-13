@@ -2539,6 +2539,14 @@ export { HpstoreNamespace, HPSTORE_TIMEOUT } from "./namespaces/hpstore.js";
 export type { HpstoreSort, HpstoreCategoryOptions, HpstoreProductOptions } from "./namespaces/hpstore.js";
 export { VerizonNamespace, VERIZON_TIMEOUT } from "./namespaces/verizon.js";
 export type { VerizonCategoryOptions, VerizonProductOptions } from "./namespaces/verizon.js";
+export { CanonNamespace, CANON_TIMEOUT } from "./namespaces/canon.js";
+export type {
+  CanonCategoryOptions,
+  CanonProductOptions,
+  CanonCountry,
+  CanonPerPage,
+  CanonSort,
+} from "./namespaces/canon.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
