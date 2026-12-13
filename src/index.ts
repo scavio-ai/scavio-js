@@ -2586,6 +2586,18 @@ export type {
   OnbuyMinRating,
   OnbuyDeliveryDays,
 } from "./namespaces/onbuy.js";
+export { WaterstonesNamespace, WATERSTONES_TIMEOUT } from "./namespaces/waterstones.js";
+export type {
+  WaterstonesListingOptions,
+  WaterstonesSearchOptions,
+  WaterstonesCategoryOptions,
+  WaterstonesProductOptions,
+  WaterstonesBookshopsOptions,
+  WaterstonesBookshopOptions,
+  WaterstonesSort,
+  WaterstonesCategorySort,
+  WaterstonesMinRating,
+} from "./namespaces/waterstones.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

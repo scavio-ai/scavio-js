@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 329 platforms on one API key, plus `extract()` to read
+data across 330 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15623,6 +15623,133 @@ from £74.48), 3 sellers with totals of £74.48, £74.67 and £77.62 (one
 tagged Recommended) and a rating of 5 from 24 ratings (23 five-star, 1
 four-star). Failed calls and refused inputs are not charged; a
 not-found is charged.
+
+### [Waterstones](https://scavio.dev/waterstones-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Waterstones, the UK bookseller (books, stationery, games and gifts),
+online and in its bookshops. Scavio fetches the public page on request.
+One market, the United Kingdom, prices in GBP, so the namespace takes no
+`country` and no `language` option. `search` takes `query` (keywords as typed
+in the site's search box: a title, an author, a subject or an ISBN, e.g.
+`dune`; up to 150 characters and 15 words) and `category` takes exactly
+one of a `category` path as the site's category links name it (e.g.
+`fiction/science-fiction-fantasy-horror/science-fiction`,
+`non-fiction/food-drink`; a product's `category_paths` and a category's
+`subcategories` give them), a `collection` (e.g. `special-editions` for
+Signed & Special Editions, `great-book-deals`) or a category or
+collection link. Both give one page of up to 24 items (`page` 1 to 100),
+`sort` `relevance` (search only, its default), `bestselling` (the
+category default), `price_asc`, `price_desc`, `rating`, `pub_date_asc`
+or `pub_date_desc`, narrowed by the site's own filters, each sent back
+from `facets[].values[].value` in the field named by `facets[].param`:
+`format` (`paperback`, `hardback`, `board_book`, `spiral_bound`,
+`game`, `vinyl`, `calendar`, `cards` or a format id), `category_id` and
+`publisher_id` (search and collections; a category page refuses them),
+`facets` (up to 5 ids for the other filters, e.g. `732` Signed Edition,
+`352` French, `499` Ages 9-12), `min_price` and `max_price` in whole
+pounds and `min_rating` (1 to 5 stars and up). The answer has
+`page_type`, the listing's name and link, the applied filters, `total`,
+`total_label`, `pages`, `count` and `has_next_page`, the site's filter
+panel (`facets`) and, for a category, its `subcategories`. `total` is
+the site's own count where it is below 2400; where the site shows "2400
+items", `total` is null and `total_label` carries the text as shown:
+that is the most the site lists for one listing (100 pages of 24), not
+a count of matching items. A collection shows no total. Each item has
+its ISBN, product id, title, authors, link, image, format, the price and
+RRP as shown, the card's stock label (e.g. In stock online, Pre-order)
+and the stars shown in half stars (listings show no review count). An
+ISBN or an exact title can open one item's page (`page_type`
+`product`, with that one item); a search that matches nothing is an
+empty answer (`page_type` `no_results`, charged); an unknown category or
+collection, or a page past the last, is a charged 404. `product` takes
+an `isbn` (ISBN-13 or EAN-13 as `items[].isbn` gives it, hyphens
+allowed, or an ISBN-10) or a `url` (`items[].url`) and gives the title
+as shown, format, contributors with their roles (author, illustrator,
+translator ...), publisher, publication date, pages, language,
+dimensions in mm and weight in g, the price, RRP and "Save" line as
+shown, availability, `orderable`, the stock and dispatch labels shown
+beside the price, the stars and review count shown, the site's subject
+categories and category paths, images and `other_formats_query` (the
+site's own search for the title's other formats and editions: send it
+as `query` to `search`). An unknown ISBN is a charged 404. `bookshops`
+takes a `location` (a town, city or postcode, e.g. `Leeds` or
+`EH2 2AN`) and gives the 10 nearest shops with the distance shown in
+miles, or, without a location, the A-Z shop directory by `page` (1 to
+30): each shop's name, `shop` name for `bookshop`, link, address,
+opening line for today or tomorrow and facilities (Café, Step-free
+access, Wi-Fi, Toilets). `bookshop` takes a `shop` (`shops[].shop`,
+e.g. `leeds-93`) or a bookshop `url` and gives the address, latitude
+and longitude, facilities, the opening times the shop page lists for
+the coming days (about two and a half weeks) with the site's notes for
+special days, and the shop's own published phone number; an unknown
+shop is a charged 404. Prices are as shown on waterstones.com; the RRP
+and "Save" line appear only where the site prints them and savings are
+never computed. Not offered: stock per shop, author pages and review
+texts. 5 endpoints on `client.waterstones` (new in 0.127.0): `search`, `product`,
+`category`, `bookshops`, `bookshop`. Waterstones is a trademark of its
+owner; Scavio is not affiliated with Waterstones. See the
+[docs](https://scavio.dev/docs/waterstones-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 3 to 20 s: the request timeout is raised to
+  at least 60 s (`WATERSTONES_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const waterstones = client.waterstones;
+const found = ((await waterstones.search({ query: "dune" })) as any).data;
+console.log(found.page_type, found.total, found.total_label, found.pages, found.count, found.has_next_page);
+console.log(found.facets.map((f: any) => [f.name, f.param, f.values.map((v: any) => [v.name, v.value])]));
+for (const i of found.items) console.log(i.isbn, i.name, i.authors.map((a: any) => a.name), i.format);
+for (const i of found.items) console.log(i.price, i.rrp, i.stock_label, i.rating);
+const narrowed = ((await waterstones.search({
+  query: "dune",
+  format: "hardback",
+  category_id: "4899",
+  min_rating: 4,
+  sort: "price_asc",
+})) as any).data;
+console.log(narrowed.filters, narrowed.applied_filters, narrowed.items.map((i: any) => i.price));
+const editions = ((await waterstones.category({ collection: "special-editions" })) as any).data;
+console.log(editions.name, editions.sort, editions.total, editions.pages, editions.count);
+const scifi = ((await waterstones.category({
+  category: "fiction/science-fiction-fantasy-horror/science-fiction",
+  sort: "pub_date_desc",
+})) as any).data;
+console.log(scifi.name, scifi.total, scifi.total_label, scifi.subcategories);
+const book = ((await waterstones.product({ isbn: "9780340960196" })) as any).data;
+console.log(book.name, book.title_shown, book.format, book.publisher, book.published, book.pages);
+console.log(book.contributors.map((c: any) => [c.name, c.role]), book.dimensions_mm, book.weight_g);
+console.log(book.price, book.rrp, book.saving_label, book.availability, book.orderable);
+console.log(book.availability_label, book.dispatch_label, book.rating, book.rating_count);
+console.log(book.category_paths.map((p: any) => p.map((s: any) => s.name)), book.other_formats_query);
+const near = ((await waterstones.bookshops({ location: "Leeds" })) as any).data;
+for (const s of near.shops) console.log(s.shop, s.name, s.distance_miles, s.opening_label, s.facilities);
+const leeds = ((await waterstones.bookshop({ shop: "leeds-93" })) as any).data;
+console.log(leeds.shop_id, leeds.name, leeds.address, leeds.latitude, leeds.longitude, leeds.phone);
+for (const d of leeds.opening_times) console.log(d.date_label, d.opens, d.closes, d.closed, d.note);
+```
+
+Captured on December 13, 2026: the search `dune` showed "2400 items"
+(`total_label`, so `total` was null and `pages` 100: the most the site
+lists for one listing, not a count) and answered 24 items from £9.99 to
+£99.99 (13 hardbacks, 9 paperbacks, a game and a vinyl record), 9 of
+them labelled In stock online, with 9 filters (Category, Format, Price,
+Interest age / level, Review ratings, Publisher, Language, Location and
+Educational qualifications). The collection `special-editions` sorted
+by `bestselling` answered 24 items on the first of 21 pages (a
+collection shows no total), from £7.49 to £55.00, 6 of them with an RRP
+printed, 11 labelled In stock online and 7 Pre-order. The product page
+of Dune by Frank Herbert (`isbn` `9780340960196`) showed the Paperback
+from Hodder & Stoughton, published 2015-07-16, 592 pages, £10.99 with no
+RRP, Available, Usually dispatched within 6 days, 4.5 stars from 36
+reviews, filed under Fiction > Science Fiction, Fantasy and Horror >
+Science Fiction. The location `Leeds` answered the 10 nearest shops,
+from 0.2 to 27.24 miles away; the shop `leeds-93` listed 17 days of
+opening times, among them Late Night Shopping on 17 December, Christmas
+Eve, Christmas Day (closed) and Boxing Day, with its published phone
+number. Failed calls and refused inputs are not charged; a not-found is
+charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

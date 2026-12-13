@@ -264,6 +264,7 @@ import { CanakitNamespace } from "./namespaces/canakit.js";
 import { SamsungNamespace } from "./namespaces/samsung.js";
 import { RazerNamespace } from "./namespaces/razer.js";
 import { OnbuyNamespace } from "./namespaces/onbuy.js";
+import { WaterstonesNamespace } from "./namespaces/waterstones.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -686,6 +687,7 @@ export class Scavio extends ScavioCore {
   readonly samsung: SamsungNamespace;
   readonly razer: RazerNamespace;
   readonly onbuy: OnbuyNamespace;
+  readonly waterstones: WaterstonesNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -1025,6 +1027,7 @@ export class Scavio extends ScavioCore {
     this.samsung = new SamsungNamespace(this);
     this.razer = new RazerNamespace(this);
     this.onbuy = new OnbuyNamespace(this);
+    this.waterstones = new WaterstonesNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
