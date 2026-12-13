@@ -2609,6 +2609,16 @@ export type {
   TheworksRadius,
   TheworksFilterValue,
 } from "./namespaces/theworks.js";
+export { VidaxlNamespace, VIDAXL_TIMEOUT } from "./namespaces/vidaxl.js";
+export type {
+  VidaxlListingOptions,
+  VidaxlSearchOptions,
+  VidaxlCategoryOptions,
+  VidaxlProductOptions,
+  VidaxlCountry,
+  VidaxlSort,
+  VidaxlFilterValue,
+} from "./namespaces/vidaxl.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

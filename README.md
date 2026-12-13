@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 331 platforms on one API key, plus `extract()` to read
+data across 332 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15865,6 +15865,116 @@ may have this product in stock at your local store", 1000 pieces,
 "less than a mile" (Leeds, Merrion Centre) to 14.4 miles (Huddersfield),
 each with its published phone number and the week's opening hours.
 Failed calls and refused inputs are not charged; a not-found is charged.
+
+### [vidaXL](https://scavio.dev/vidaxl-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+vidaXL, the online home, garden and furniture store, on its English
+storefronts, each with its own range and prices (never a conversion):
+`country` `gb` (vidaxl.co.uk, GBP, the default), `ie` (vidaxl.ie, EUR),
+`au` (vidaxl.com.au, AUD) or `ae` (en.vidaxl.ae, AED); a vidaXL link
+sets it by itself and a different `country` beside a link is refused;
+no `language` option. The same EAN can be sold on one storefront and
+not on another. Scavio fetches the public page on request. `search`
+takes `query` (keywords as typed in the site's search box: a kind of
+item, a material, a colour, a size or an EAN, e.g. `planter`; up to
+150 characters) and `category` takes exactly one of a `category_id`
+(as a `/g/<id>/` link, a product's `breadcrumb` or the Categories
+filter gives it, e.g. `460` Sofas, `721` Pots & Planters, `436`
+Furniture) or a category link. Both give one page of 30 items (`page`
+1 to 400), `sort` `recommended` (the site's own order, the default),
+`best_selling`, `price_asc`, `price_desc`, `newest`, `a_to_z` or
+`z_to_a`, narrowed by the site's own filters as `facets` gives them: a
+value whose `param` is `filters` goes in `filters` under its `key`
+(e.g. `{ colourText: "Light Grey", materialText: ["Plastic",
+"Polyester"] }`; several values of one key match any of them; up to 5
+keys and 10 values a key), a Categories value in `category_id`
+(search), and `min_price` / `max_price` in the storefront's currency
+(`price_range` gives the span of the site's price filter). The answer
+has `page_type`, the listing's name, category id and link, the sort
+and its label as shown, the applied filters, `total` (the site's own
+count), `pages`, `count` and `has_next_page`, the site's filter panel
+(`facets`, with counts) and each item's EAN, SKU, product group, name,
+link, image, the price and the 30-day lowest price
+(`lowest_price_30_days`) as shown, the site's labels (e.g. New lower
+price, Less than 3 left), the unit price line, the variation chips,
+the colour swatches (each colour's own EAN, link and the price the tile
+shows for it) and the category trail. Where the site opens one of its
+categories for a keyword (e.g. `sofa`), the answer is that category's
+list (`page_type` `category`); a search that matches nothing is an
+empty answer (charged); an unknown category, or a page past the last,
+is a charged 404. `product` takes an `ean` (an EAN-13 as `items[].ean`
+or `variants[].ean` gives it) or a `url` (`items[].url`) and gives the
+SKU, product group, name, brand, colour, the price, the 30-day lowest
+price and the "You save" line (`saving_label`) as shown, the tax line,
+the unit price line, the site's product status (`availability`,
+`in_stock`) and labels, condition, the delivery time in days
+(`delivery_days` min and max) and the return period the page states,
+the Specifications list (`details`, `features`), the category trail
+(`breadcrumb`), images, the item's options (`variant_attributes`) and
+every variant (`variants`, `variant_count`: up to 200, the one asked
+for always among them) with its own EAN and the storefront's stock
+status; send a variant's `ean` to `product` for its price. An EAN the
+storefront does not sell is a charged 404. Prices are as shown on
+vidaXL in the storefront's currency; the 30-day lowest price and the
+"You save" line appear only where the site prints them (listings carry
+the 30-day lowest price, not the "You save" line) and savings are
+never computed. Not offered: ratings and reviews, every variant's price
+in one call, the US store and the storefronts in other languages. 3
+endpoints on `client.vidaxl` (new in 0.127.0): `search`, `category`,
+`product`. vidaXL is a trademark of its owner; Scavio is not affiliated
+with vidaXL. See the
+[docs](https://scavio.dev/docs/vidaxl-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every method usually takes 3 to 15 s: the request timeout is raised to
+  at least 60 s (`VIDAXL_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const vidaxl = client.vidaxl;
+const found = ((await vidaxl.search({ query: "planter" })) as any).data;
+console.log(found.page_type, found.total, found.pages, found.count, found.has_next_page, found.price_range);
+console.log(found.facets.map((f: any) => [f.name, f.param, f.key, f.values.slice(0, 3).map((v: any) => [v.name, v.value, v.count])]));
+for (const i of found.items) console.log(i.ean, i.sku, i.name, i.price, i.lowest_price_30_days, i.labels);
+for (const i of found.items) console.log(i.colour_swatches.map((s: any) => [s.colour, s.ean, s.price]), i.categories.map((c: any) => c.name));
+const narrowed = ((await vidaxl.search({
+  query: "planter",
+  category_id: "721",
+  filters: { colourText: "Black" },
+  min_price: 10,
+  max_price: 50,
+  sort: "price_asc",
+})) as any).data;
+console.log(narrowed.filters, narrowed.items.map((i: any) => i.price));
+const sofas = ((await vidaxl.category({ category_id: "460", sort: "best_selling" })) as any).data;
+console.log(sofas.name, sofas.category_id, sofas.total, sofas.pages, sofas.count);
+const item = ((await vidaxl.product({ ean: "8721364635661" })) as any).data;
+console.log(item.name, item.sku, item.brand, item.colour, item.condition);
+console.log(item.price, item.lowest_price_30_days, item.saving_label, item.tax_label);
+console.log(item.availability, item.in_stock, item.labels, item.delivery_days, item.return_days);
+console.log(item.details, item.features, item.breadcrumb.map((s: any) => s.name));
+console.log(item.variant_attributes, item.variant_count);
+for (const v of item.variants) console.log(v.ean, v.attributes, v.selected, v.in_stock);
+const ireland = ((await vidaxl.search({ query: "planter", country: "ie" })) as any).data;
+console.log(ireland.currency, ireland.items.slice(0, 3).map((i: any) => i.price));
+```
+
+Captured on December 13, 2026 on the UK storefront: the search
+`planter` answered 30 of 535 items (18 pages), from £15.40 to £367.99,
+3 of them labelled New lower price with the 30-day lowest price as
+shown (e.g. £45.48 beside £47.71) and 16 with colour swatches, with 7
+filters (Categories with 24 values, Type, Colour, Material, Brand,
+Quantity and Shape). The category `460` (Sofas) in the site's own
+order answered all 26 items on one page, from £58.85 to £872.99, 8 of
+them labelled Less than 3 left, with 7 filters (Categories, Type,
+Colour, Material, Brand, Quantity and Interior Design Style). The
+product page of the vidaXL 2-Seater Folding Sofa Bed Black 124 x 71 x
+78 cm Fabric (`ean` `8721364635661`) showed £203.99 Incl. VAT, in
+stock, the label Less than 3 left, delivery in 3 to 7 days, a 30-day
+return period, 12 specifications, under Furniture > Sofas, with 3
+colour variants (Light grey, Dark grey and Black), each with its own
+EAN and in stock. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
