@@ -2486,6 +2486,15 @@ export type {
   DellProductOptions,
   DellDealsOptions,
 } from "./namespaces/dell.js";
+export { CorsairNamespace, CORSAIR_TIMEOUT } from "./namespaces/corsair.js";
+export type {
+  CorsairCountry,
+  CorsairLanguage,
+  CorsairSort,
+  CorsairSearchOptions,
+  CorsairCategoryOptions,
+  CorsairProductOptions,
+} from "./namespaces/corsair.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

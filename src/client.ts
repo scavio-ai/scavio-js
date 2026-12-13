@@ -250,6 +250,7 @@ import { UggNamespace } from "./namespaces/ugg.js";
 import { RevolveNamespace } from "./namespaces/revolve.js";
 import { AsusNamespace } from "./namespaces/asus.js";
 import { DellNamespace } from "./namespaces/dell.js";
+import { CorsairNamespace } from "./namespaces/corsair.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -658,6 +659,7 @@ export class Scavio extends ScavioCore {
   readonly revolve: RevolveNamespace;
   readonly asus: AsusNamespace;
   readonly dell: DellNamespace;
+  readonly corsair: CorsairNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -983,6 +985,7 @@ export class Scavio extends ScavioCore {
     this.revolve = new RevolveNamespace(this);
     this.asus = new AsusNamespace(this);
     this.dell = new DellNamespace(this);
+    this.corsair = new CorsairNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
