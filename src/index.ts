@@ -2537,6 +2537,8 @@ export type {
 } from "./namespaces/pishop.js";
 export { HpstoreNamespace, HPSTORE_TIMEOUT } from "./namespaces/hpstore.js";
 export type { HpstoreSort, HpstoreCategoryOptions, HpstoreProductOptions } from "./namespaces/hpstore.js";
+export { VerizonNamespace, VERIZON_TIMEOUT } from "./namespaces/verizon.js";
+export type { VerizonCategoryOptions, VerizonProductOptions } from "./namespaces/verizon.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

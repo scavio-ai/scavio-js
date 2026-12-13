@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 321 platforms on one API key, plus `extract()` to read
+data across 322 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -14919,6 +14919,100 @@ ready to ship, 4.2 stars from 1,029 reviews; its product page added
 UPC 199485544946, 5 key points, 5 offers, "Ships in 1 business day",
 a 1-Year Standard Warranty, Thailand as the country of origin and a
 4-level category path. Failed calls and refused inputs are not
+charged; a not-found is charged.
+
+### [Verizon](https://scavio.dev/verizon-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Verizon's own US online device shop: phones, smartwatches, tablets,
+hotspots and accessories. Scavio fetches the public page on request.
+One shop, www.verizon.com, prices in USD (there is no `country` or
+`language`). Keyword search and sorting are not offered: browse with
+`category` and `brand`. `category` takes a category as the shop's
+links name it (`smartphones`, `basic-phones`,
+`connected-smartwatches`, `tablets`, `internet-devices`,
+`certified-pre-owned`, `accessories`, or an accessory category such as
+`phone-cases`, `audio`, `chargers` or `screen-protectors`) or a
+Verizon category link (its brand and page are read from the link). It
+gives one page of up to 24 products (`page` 1 to 100) in the shop's
+featured order with Verizon's total, page count and `has_next_page`,
+optionally for one brand (`brand`, as `facets.brands[].value` gives
+it, e.g. `apple`, `samsung` or `otterbox`); `facets.brands` lists the
+category's brands with their counts. A category with no products
+answers `total` 0 with no items; an unknown category or brand, or a
+page past the last, is a charged 404. Each item has its product id,
+name, brand, slug, link, default SKU and model, storage, colors with
+the shop's out-of-stock flag, the certified pre-owned flag, rating and
+review count, the full retail price (`full_retail_price`, original and
+discounted where shown), the monthly device-payment price with its
+term and down payment (`monthly_price`; accessories show none),
+Verizon's promotion lines (`promotions`: text, type and the buying
+paths they apply to, `new_customer`, `add_a_line`, `upgrade`) and the
+release date. `product` takes a `slug` (`items[].slug`, e.g.
+`smartphones/apple-iphone-18-pro`) or a `url` (`items[].url`) and
+gives the operating system, the certified pre-owned, coming-soon and
+out-of-stock flags, rating, review count, release date, conditions,
+the promotions (text, type such as `trade_in`, `bill_credit`, `deal`,
+`buy_more_save_more` or `featured`, the buying paths and the line and
+plan requirement as written) and every SKU (color, capacity,
+condition) with its UPC, full retail price and device-payment terms
+(`device_payment`: monthly price per term, down payment, the offer
+monthly price with the offer it needs and its buying paths, and
+`terms_text`, Verizon's own payment disclosure as written), the shop's
+in-stock flag, units available (only where the SKU shows in stock,
+else null), back-order and pre-order flags, ship date and store-pickup
+flag; plus box contents, specs and the category path. An unknown
+product is a charged 404. Prices are as shown by Verizon, before tax:
+the full retail price and the monthly device-payment price as Verizon
+shows them; promotions are Verizon's own offer lines with their plan,
+line and trade-in conditions. Savings are never computed and a plan
+price is never part of a device price. Not offered: keyword search,
+sorting, review texts, images, store stock, prepaid prices, the
+business shop, other countries and ordering. 2 endpoints on `client.verizon` (new in 0.127.0): `category`,
+`product`. Verizon is a trademark of its owner; Scavio is not
+affiliated with Verizon. See the
+[docs](https://scavio.dev/docs/verizon-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every endpoint usually takes 3 to 25 s: the request timeout is raised
+  to at least 90 s (`VERIZON_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const vz = client.verizon;
+const phones = ((await vz.category({ category: "smartphones" })) as any).data;
+console.log(phones.name, phones.total, phones.pages, phones.has_next_page);
+console.log(phones.facets.brands.map((b: any) => [b.value, b.count]));
+for (const i of phones.items) console.log(i.name, i.brand, i.full_retail_price.original_price);
+for (const i of phones.items) console.log(i.monthly_price, i.promotions.map((p: any) => p.text));
+const apple = ((await vz.category({ category: "smartphones", brand: "apple", page: 2 })) as any).data;
+console.log(apple.brand, apple.page, apple.items.map((i: any) => i.slug));
+const cases = ((await vz.category({ category: "phone-cases", brand: "otterbox" })) as any).data;
+console.log(cases.category, cases.total, cases.items.map((i: any) => i.name));
+const fold = ((await vz.product({ slug: "smartphones/samsung-galaxy-z-fold8" })) as any).data;
+console.log(fold.name, fold.operating_system, fold.rating, fold.review_count);
+for (const p of fold.promotions) console.log(p.text, p.type, p.for, p.plan_requirement);
+for (const s of fold.skus) console.log(s.color, s.capacity, s.upc, s.in_stock, s.units_available, s.full_retail_price.original_price);
+for (const t of fold.skus[0].device_payment) console.log(t.term_months, t.monthly_price, t.offer_monthly_price, t.offer);
+console.log(fold.in_the_box, Object.keys(fold.specs), fold.breadcrumb.map((b: any) => b.name));
+```
+
+Captured on December 13, 2026: the category `smartphones`
+(Smartphones) had Verizon's total of 129 over 6 pages and answered 24
+phones from 4 brands with full retail prices from $269.99 to
+$1,999.99; 23 showed a monthly device-payment price for 36 months with
+$0 down ($7.49 to $58.33 a month), 23 carried Verizon's promotion lines
+(trade-in, bill credit, deal and buy-more-save-more offers), 16 had a
+rating and one showed every color out of stock; `facets.brands` listed
+9 brands (Samsung 49, Apple 37, Motorola 19, Google 17 and 5 more).
+The product page of the Samsung Galaxy Z Fold8 (Android, released July
+22, 2026, 4.8 stars from 2,856 reviews) carried 6 promotions with
+their buying paths and plan requirements and 6 SKUs (Graphite, Cream
+and Lavender in 256 GB and 512 GB) at a full retail price of $1,899.99
+or $2,099.99, each with 12-, 24-, 36- and 48-month device-payment terms
+(the 256 GB: $52.77 a month for 36 months, with an offer monthly price
+of $24.44 under Verizon's upgrade offer), every SKU in stock with 516
+to 2,017 units available, 3 box items, 44 spec lines in 8 groups and a
+3-level category path. Failed calls and refused inputs are not
 charged; a not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
