@@ -2554,6 +2554,14 @@ export type {
   BrotherCountry,
   BrotherSort,
 } from "./namespaces/brother.js";
+export { AntonlineNamespace, ANTONLINE_SEARCH_TIMEOUT, ANTONLINE_PRODUCT_TIMEOUT } from "./namespaces/antonline.js";
+export type {
+  AntonlineSearchOptions,
+  AntonlineProductOptions,
+  AntonlineCountry,
+  AntonlinePerPage,
+  AntonlineSort,
+} from "./namespaces/antonline.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

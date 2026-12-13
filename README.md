@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 324 platforms on one API key, plus `extract()` to read
+data across 325 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15207,6 +15207,102 @@ minimum and step quantity of 1, 2 options (New without an online price
 and not orderable, Refurbished orderable), 3 highlights, 76 spec lines
 in 11 groups and 2 box rows (contents and warranty). Failed calls and
 refused inputs are not charged; a not-found is charged.
+
+### [ANTOnline](https://scavio.dev/antonline-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+ANTOnline, a US online electronics store: graphics cards, consoles,
+computers, monitors and networking. Scavio fetches the public page on
+request. One store, www.antonline.com, prices in USD (`country`
+optional, `us` only; no `language`). `search` takes exactly one of
+`query` (keywords as typed in the store's search box, up to 8 words,
+e.g. `rtx 5070`), `category` (a category path as the store's links name
+it, e.g. `Computers/Computer_Displays/Monitors`,
+`Computers/Computer_Systems/Notebooks`, `Electronics/Gaming_Devices`)
+or `url` (a listing link as `facets[].values[].url`,
+`subcategories[].url` or `breadcrumb[].url` give it, without
+`?parameters`), optionally narrowed by a `brand` (the Brand filter's
+`facets[].values[].value`) and up to 6 `filters` values from
+`facets[].values[].value`, sent as a list (e.g. `Product Type=Notebook`,
+`Operating System=Windows 11 Pro`, or a category value such as
+`Computer Systems`; several narrow the list together). It gives one
+page of 20, 40, 60 or 80 products (`per_page`, default 20; `page` 1 to
+100) with the store's total, page count and `has_next_page`, in the
+store's own order (`sort` `relevance`, the default) or by `price_asc`
+or `price_desc`, plus the store's filter panel (`facets`, each value
+with its link and its count where the store prints one), subcategories
+and the breadcrumb. The store sends some keywords on to one of its own
+pages, and the answer says so: `page_type` is `results`,
+`landing_page` (a curated page with its products but no total, sort or
+further pages), `product` or `no_results`, and `name`, `url` and
+`redirected` say where the listing landed, so a caller always knows
+what came back. A page past the last, or an unknown category or link,
+is a charged 404. Each item has its product id, name, brand, link,
+image, the price, the struck MSRP and the "Save" amount as the store
+prints them, `available` (with the store's own label when it is not),
+bullet points (`highlights`) and badges. `product` takes a `url`
+(`items[].url`), or a `product_id` (`items[].product_id`) with its
+`brand` (`items[].brand`, required with `product_id`), and gives the
+name, brand, MPN, GTIN, UPC, condition, availability, the same price
+fields, the page's price date (`price_valid_until`), stock and shipping
+labels, the most one order can hold (`max_order_quantity`) and the
+store's limit line (`purchase_limit`), badges, highlights, the spec
+table by group, images and the category path. An item the store shows
+as not available has no price fields; an unknown product is a charged
+404. Prices are as shown on ANTOnline, before tax and shipping; savings
+are never computed. Not offered: search suggestions, ratings and
+reviews (ANTOnline product pages show none), bundles, shipping
+estimates, other countries and ordering. 2 endpoints on `client.antonline` (new in 0.127.0): `search`,
+`product`. ANTOnline is a trademark of its owner; Scavio is not
+affiliated with ANTOnline. See the
+[docs](https://scavio.dev/docs/antonline-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- `search` usually takes 3 to 35 s: the request timeout is raised to at
+  least 180 s (`ANTONLINE_SEARCH_TIMEOUT`).
+- `product` usually takes 3 to 10 s: the request timeout is raised to at
+  least 60 s (`ANTONLINE_PRODUCT_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const antonline = client.antonline;
+const found = ((await antonline.search({ query: "rtx 5070" })) as any).data;
+console.log(found.page_type, found.total, found.pages, found.per_page, found.has_next_page);
+console.log(found.facets.map((f: any) => [f.name, f.values.map((v: any) => [v.value, v.count])]));
+for (const i of found.items) console.log(i.product_id, i.brand, i.name, i.price, i.msrp, i.save_amount);
+for (const i of found.items) console.log(i.available, i.availability_label, i.highlights, i.badges);
+const laptops = ((await antonline.search({
+  query: "rtx 5070",
+  brand: "HP",
+  filters: ["Product Type=Notebook"],
+  sort: "price_asc",
+})) as any).data;
+console.log(laptops.brand, laptops.filters, laptops.sort, laptops.total, laptops.items.map((i: any) => i.product_id));
+const monitors = ((await antonline.search({ category: "Computers/Computer_Displays/Monitors", per_page: 40, page: 2 })) as any).data;
+console.log(monitors.page_type, monitors.count, monitors.subcategories, monitors.breadcrumb);
+const body = ((await antonline.product({ product_id: "1578372", brand: "HP" })) as any).data;
+console.log(body.name, body.mpn, body.gtin, body.upc, body.condition, body.availability);
+console.log(body.price, body.msrp, body.save_amount, body.price_valid_until);
+console.log(body.stock_label, body.shipping_label, body.max_order_quantity, body.purchase_limit);
+console.log(body.badges, body.highlights, body.specs.length, body.images.slice(0, 2), body.breadcrumb);
+const byUrl = ((await antonline.product({
+  url: "https://www.antonline.com/HP/Computers/Computer_Systems/Notebooks/1578372",
+})) as any).data;
+console.log(byUrl.product_id, byUrl.price);
+```
+
+Captured on December 13, 2026: the search `rtx 5070` answered a
+results page (`page_type` `results`) with the store's total of 22 over
+2 pages at 20 a page and gave 20 products from $1,449.99 to $5,468.93,
+all available, 9 of them with a struck MSRP and a "Save" amount;
+`facets` listed 53 filters (Brand, Categories, Product Type, Processor
+Manufacturer and more), with 1 subcategory and a 2-level breadcrumb.
+The product page of the HyperX OMEN 15.3" gaming laptop (`product_id`
+`1578372`, brand `HP`) showed $1,449.99 with an MSRP of $2,389.00 and
+a "Save" amount of $939.01, condition New, In Stock, Free Ground
+Shipping, at most 947 to one order, its MPN, GTIN and UPC, 1 badge, 9
+highlights, 121 spec lines in 17 groups, 6 images and a 5-level
+category path. Failed calls and refused inputs are not charged; a
+not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 

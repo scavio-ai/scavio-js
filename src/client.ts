@@ -259,6 +259,7 @@ import { HpstoreNamespace } from "./namespaces/hpstore.js";
 import { VerizonNamespace } from "./namespaces/verizon.js";
 import { CanonNamespace } from "./namespaces/canon.js";
 import { BrotherNamespace } from "./namespaces/brother.js";
+import { AntonlineNamespace } from "./namespaces/antonline.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -676,6 +677,7 @@ export class Scavio extends ScavioCore {
   readonly verizon: VerizonNamespace;
   readonly canon: CanonNamespace;
   readonly brother: BrotherNamespace;
+  readonly antonline: AntonlineNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -1010,6 +1012,7 @@ export class Scavio extends ScavioCore {
     this.verizon = new VerizonNamespace(this);
     this.canon = new CanonNamespace(this);
     this.brother = new BrotherNamespace(this);
+    this.antonline = new AntonlineNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
