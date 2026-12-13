@@ -2562,6 +2562,13 @@ export type {
   AntonlinePerPage,
   AntonlineSort,
 } from "./namespaces/antonline.js";
+export { CanakitNamespace, CANAKIT_TIMEOUT } from "./namespaces/canakit.js";
+export type {
+  CanakitCategoryOptions,
+  CanakitProductOptions,
+  CanakitCategoryCountry,
+  CanakitCountry,
+} from "./namespaces/canakit.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

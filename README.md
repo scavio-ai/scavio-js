@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 325 platforms on one API key, plus `extract()` to read
+data across 326 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -15302,6 +15302,77 @@ a "Save" amount of $939.01, condition New, In Stock, Free Ground
 Shipping, at most 947 to one order, its MPN, GTIN and UPC, 1 badge, 9
 highlights, 121 spec lines in 17 groups, 6 images and a 5-level
 category path. Failed calls and refused inputs are not charged; a
+not-found is charged.
+
+### [CanaKit](https://scavio.dev/canakit-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+CanaKit's own online store: Raspberry Pi kits and boards, Arduino,
+electronic kits and parts. Scavio fetches the public page on request.
+One store, www.canakit.com; no `language`. Keyword search is not
+offered: browse with `category`. `category` takes a category path as
+the store's links name it (`raspberry-pi-5`, `raspberry-pi/pi-pico`,
+`raspberry-pi/pi-4-kits`, `raspberry-pi/pi-500`, `arduino/boards`,
+`arduino/arduino-kits`, `accessories/cables`,
+`accessories/breadboards`, `electronic-kits/color-organs`) or a CanaKit
+category link without a query, and `country` optional (`us` only:
+category prices are in USD). It gives the whole category in one answer
+(the store shows no pages, sorting, filters or stock on a category)
+with its name, link, `count` and category path; each item has its page
+name (`slug`), name, link, the price as shown (`price_is_from` true for
+a "From" price; `price` null where the tile shows none, most often on
+kits with several options) and the store's own badge (e.g. BEST SELLER,
+NEW). A parent category (`raspberry-pi`, `arduino`, `electronic-kits`,
+`accessories` or `categories`) lists `subcategories` with their paths
+instead of products. An unknown category is a charged 404. `product`
+takes a `slug` (`items[].slug`) or a `url` (`items[].url`) and
+`country` `us` (the default, prices in USD) or `ca` (prices in CAD, the
+store's own Canadian prices as canakit.com shows them for Canada), and
+gives the name, brand, SKU, the price as shown, the store's stock label
+(e.g. In Stock) where the page shows one, `orderable` (an order option
+is shown), the option selector (`option_groups`, e.g. memory size,
+linking sibling pages), every option the page lists (`variants`: name,
+SKU, its own page where the store links one, price, `orderable` and the
+store's label where it shows one instead, e.g. Sold Out), bullet
+features, the category path and related items. An unknown product is a
+charged 404. Prices are as shown on canakit.com, before tax and
+shipping; savings are never computed. Not offered: keyword search,
+stock units, was or sale prices, ratings and reviews, descriptions,
+images, Canadian prices on `category`, other countries and ordering. 2 endpoints on `client.canakit` (new in 0.127.0): `category`,
+`product`. CanaKit and Raspberry Pi are trademarks of their owners;
+Scavio is not affiliated with CanaKit or Raspberry Pi. See the
+[docs](https://scavio.dev/docs/canakit-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- Credits: 1 per call on every endpoint.
+- Every endpoint usually takes 1 to 5 s: the request timeout is raised
+  to at least 30 s (`CANAKIT_TIMEOUT`).
+- A longer client timeout is never lowered.
+
+```typescript
+const canakit = client.canakit;
+const pi5 = ((await canakit.category({ category: "raspberry-pi-5" })) as any).data;
+console.log(pi5.name, pi5.count, pi5.breadcrumb);
+for (const i of pi5.items) console.log(i.slug, i.name, i.price, i.price_is_from, i.badge);
+const parent = ((await canakit.category({ category: "raspberry-pi" })) as any).data;
+console.log(parent.subcategories.map((s: any) => [s.name, s.category]));
+const body = ((await canakit.product({ slug: "canakit-raspberry-pi-5-starter-kit-turbine-black" })) as any).data;
+console.log(body.name, body.brand, body.sku, body.price, body.stock_label, body.orderable);
+for (const v of body.variants) console.log(v.name, v.sku, v.price, v.orderable, v.stock_label);
+console.log(body.option_groups, body.features, body.breadcrumb, body.related.length);
+const canada = ((await canakit.product({ url: "https://www.canakit.com/raspberry-pi-5-8gb.html", country: "ca" })) as any).data;
+console.log(canada.currency, canada.price);
+```
+
+Captured on December 13, 2026: the category `raspberry-pi-5` (Raspberry
+Pi 5) answered all 41 products in one answer, 25 with a price from
+$1.00 to $489.95 (9 of them "From" prices) and 16 without a price on
+the tile, 14 with a store badge such as BEST SELLER or NEW, and a
+2-level category path. The product page of the CanaKit Raspberry Pi 5
+Starter Kit - Turbine Black
+(`canakit-raspberry-pi-5-starter-kit-turbine-black`) showed brand
+CanaKit, $149.95 (the option listed at the top), orderable, 5 options
+from the 1GB kit at $149.95 to the 16GB kit at $479.95, each with its
+SKU and orderable, 8 bullet features, a 2-level category path and 8
+related items. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
