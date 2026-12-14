@@ -41,6 +41,22 @@ export type {
   ExtractJobSummaryResponse,
 } from "./namespaces/extract.js";
 
+export { BatchNamespace } from "./namespaces/batch.js";
+export type {
+  BatchItemStatus,
+  BatchStatus,
+  BatchRequestItem,
+  BatchMatrix,
+  BatchCreateOptions,
+  BatchCreateRequest,
+  BatchSummary,
+  BatchItemResult,
+  BatchCreatedResponse,
+  BatchStatusQuery,
+  BatchStatusResponse,
+  BatchWaitOptions,
+} from "./namespaces/batch.js";
+
 export { GoogleNamespace } from "./namespaces/google.js";
 export { AmazonNamespace } from "./namespaces/amazon.js";
 export { WalmartNamespace } from "./namespaces/walmart.js";

@@ -69,7 +69,7 @@ function stripUndefined(
   return result;
 }
 
-function handleError(statusCode: number, body: Record<string, unknown>): never {
+export function handleError(statusCode: number, body: Record<string, unknown>): never {
   let error = body.error ?? "Unknown error";
   if (typeof error === "object" && error !== null && "message" in error) {
     error = (error as { message: string }).message;

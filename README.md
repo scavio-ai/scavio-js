@@ -278,6 +278,52 @@ export async function POST(req: Request) {
 `verifyWebhook` returns `false` (never throws) for a missing, malformed,
 tampered or stale signature.
 
+### Batch API: any endpoint as one background job (new in 0.128.0)
+
+Run thousands of calls to any data endpoint as one job instead of looping:
+a list of `requests`, a `matrix` (one item per combination of values, e.g.
+every product at every store), or both. Each item is billed exactly like the
+single call when it runs; failed and skipped items, creating, polling,
+downloading and cancelling are free. Results are kept 7 days.
+
+```ts
+import { Scavio } from "scavio";
+
+const scavio = new Scavio({ apiKey: "sk_live_your_key" });
+
+// 3 products x 2 stores = 6 items
+const batch = await scavio.batch.create({
+  matrix: {
+    endpoint: "/api/v1/walmart/product",
+    body: { delivery_zip: "72712" },
+    expand: {
+      product_id: ["13544111159", "15714556693", "19974261469"],
+      store_id: ["100", "5260"],
+    },
+  },
+  webhook_url: "https://example.com/scavio-webhook", // optional
+});
+
+await scavio.batch.wait(batch.data.id); // polls until nothing is queued or running
+for await (const item of scavio.batch.results(batch.data.id)) {
+  console.log(item.index, item.status, item.credits_used, item.response);
+}
+
+// Or page yourself, filter by status, cancel, list
+await scavio.batch.get(batch.data.id, { status: "failed", include_response: false, limit: 100 });
+await scavio.batch.cancel(batch.data.id); // 409 once finished
+await scavio.batch.list(); // your 50 most recent batches
+```
+
+Items per batch: Free 25, PAYG 2,000, Hobby 1,000, Project 2,000, Bootstrap
+5,000, Startup and above 10,000. A batch runs at your plan's concurrency minus
+one, so your live calls keep a slot. `results()` streams the JSON-lines
+download, so memory stays flat on a 10,000-item batch, and breaking out of the
+loop early closes the download. Every create sends an `Idempotency-Key` (pass
+`{ idempotencyKey }` as the second argument, or one is generated per call). The
+completion webhook uses the same signed envelope as crawl jobs
+(`verifyWebhook`). Docs: https://scavio.dev/docs/batch
+
 ### Google
 
 Each method hits its own `/api/v2/google*` endpoint and returns Google's full

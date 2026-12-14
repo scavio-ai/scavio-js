@@ -1,5 +1,5 @@
-import { MissingAPIKeyError, ScavioError } from "./errors.js";
-import { BASE_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT, request } from "./http.js";
+import { MissingAPIKeyError, ScavioConnectionError, ScavioError, ScavioTimeoutError } from "./errors.js";
+import { BASE_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT, buildHeaders, buildQuery, handleError, request } from "./http.js";
 import { RateLimiter } from "./rate-limiter.js";
 import { AmazonNamespace } from "./namespaces/amazon.js";
 import type { GoogleSearchOptions } from "./namespaces/google.js";
@@ -315,6 +315,7 @@ import { PoshmarkNamespace } from "./namespaces/poshmark.js";
 import { OfferupNamespace } from "./namespaces/offerup.js";
 import { ThredupNamespace } from "./namespaces/thredup.js";
 import { CompanyNamespace } from "./namespaces/company.js";
+import { BatchNamespace } from "./namespaces/batch.js";
 import { TrustpilotNamespace } from "./namespaces/trustpilot.js";
 import { ChatgptNamespace } from "./namespaces/chatgpt.js";
 import { GeminiNamespace } from "./namespaces/gemini.js";
@@ -743,6 +744,8 @@ export class Scavio extends ScavioCore {
   readonly offerup: OfferupNamespace;
   readonly thredup: ThredupNamespace;
   readonly company: CompanyNamespace;
+  /** The Batch API: many calls to any data endpoint as one background job. */
+  readonly batch: BatchNamespace;
   readonly trustpilot: TrustpilotNamespace;
   readonly chatgpt: ChatgptNamespace;
   readonly gemini: GeminiNamespace;
@@ -1088,6 +1091,7 @@ export class Scavio extends ScavioCore {
     this.offerup = new OfferupNamespace(this);
     this.thredup = new ThredupNamespace(this);
     this.company = new CompanyNamespace(this);
+    this.batch = new BatchNamespace(this);
     this.trustpilot = new TrustpilotNamespace(this);
     this.chatgpt = new ChatgptNamespace(this);
     this.gemini = new GeminiNamespace(this);
@@ -1146,6 +1150,46 @@ export class Scavio extends ScavioCore {
       rateLimiter: this.rateLimiter,
       query,
     });
+  }
+
+  /**
+   * @internal A streamed GET (the Batch API's JSON-lines results). The timeout
+   * covers only the wait for response headers, so a long download is never
+   * cut off; a non-2xx answer throws the usual typed error.
+   */
+  async _stream(
+    path: string,
+    query?: Record<string, string | number | boolean | undefined>,
+  ): Promise<Response> {
+    await this.rateLimiter.wait();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+    let response: Response;
+    try {
+      response = await fetch(`${this.baseUrl}${path}${buildQuery(query)}`, {
+        method: "GET",
+        headers: { ...buildHeaders(this.apiKey), Accept: "application/x-ndjson" },
+        signal: controller.signal,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
+        throw new ScavioTimeoutError(msg);
+      }
+      throw new ScavioConnectionError(msg);
+    } finally {
+      clearTimeout(timeoutId);
+    }
+    if (!response.ok) {
+      let body: Record<string, unknown> = {};
+      try {
+        body = (await response.json()) as Record<string, unknown>;
+      } catch {
+        // ignore parse failures
+      }
+      handleError(response.status, body);
+    }
+    return response;
   }
 
   /** @internal */

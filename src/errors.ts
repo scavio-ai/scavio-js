@@ -123,10 +123,12 @@ export class ScavioJobTimeoutError extends ScavioError {
     public readonly jobId: string,
     public readonly statusUrl: string,
     public readonly lastStatus: string,
+    /** What to call to keep polling; defaults to the Extract job status method. */
+    pollWith: string = `extract.${jobType}Status("${jobId}")`,
   ) {
     super(
       `${jobType} ${jobId} was still ${lastStatus} when the wait timed out. ` +
-        `It keeps running: poll extract.${jobType}Status("${jobId}") or cancel it.`,
+        `It keeps running: poll ${pollWith} or cancel it.`,
     );
     this.name = "ScavioJobTimeoutError";
   }
