@@ -70,6 +70,21 @@ describe("homeDepot namespace", () => {
     expect(body()).toEqual(args);
   });
 
+  it("ca deals accept clearance, alone or with all four values", async () => {
+    await client.homeDepot.search({ country: "ca", deals: "clearance", store_id: "7080" });
+    expect(body()).toEqual({ country: "ca", deals: "clearance", store_id: "7080" });
+
+    vi.mocked(fetch).mockClear();
+    await client.homeDepot.category({
+      category_id: "661103",
+      deals: ["special_buy", "new_lower_price", "savings", "clearance"],
+    });
+    expect(body()).toEqual({
+      category_id: "661103",
+      deals: ["special_buy", "new_lower_price", "savings", "clearance"],
+    });
+  });
+
   it("US search sends no country", async () => {
     await client.homeDepot.search({ query: "cordless drill" });
     expect(body()).toEqual({ query: "cordless drill" });

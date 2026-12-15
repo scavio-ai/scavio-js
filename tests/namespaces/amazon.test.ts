@@ -89,6 +89,34 @@ describe("AmazonNamespace", () => {
     );
   });
 
+  it("search forwards min_price and max_price", async () => {
+    await client.amazon.search({ query: "laptop", min_price: 200, max_price: 800 });
+
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    const body = JSON.parse((call[1] as RequestInit).body as string);
+    expect(body).toEqual({ query: "laptop", min_price: 200, max_price: 800 });
+  });
+
+  it("offers forwards seller, min_price and max_price next to query", async () => {
+    await client.amazon.offers({
+      asin: "B09V3KXJPB",
+      country: "ca",
+      seller: "amazon",
+      min_price: 0,
+      max_price: 120.5,
+    });
+
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    const body = JSON.parse((call[1] as RequestInit).body as string);
+    expect(body).toEqual({
+      query: "B09V3KXJPB",
+      country: "ca",
+      seller: "amazon",
+      min_price: 0,
+      max_price: 120.5,
+    });
+  });
+
   it("options sends a GET to /api/v1/amazon/options with no body", async () => {
     // `languages` and `currencies` are always empty now: neither is a request
     // param any more, they stay in the payload only so old parsers keep working.

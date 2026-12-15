@@ -441,6 +441,8 @@ await client.amazon.search({
   query: "laptop",
   country: "de",           // optional, marketplace
   page: 2,                 // optional, 1-based
+  min_price: 200,          // optional, filters the returned page (0.128.1)
+  max_price: 800,          // optional, marketplace currency
 });
 
 // Get product by ASIN
@@ -455,6 +457,11 @@ const res = await client.amazon.offers({ asin: "B09V3KXJPB" });
 // res.data.offers[i] -> { price, currency, condition, seller_name,
 //                         is_buy_box_winner, is_fulfilled_by_amazon,
 //                         shipping_price, list_price, delivery, prime_delivery }
+
+// Only Amazon's own offers under 50 (0.128.1). seller is "amazon" or an exact
+// seller_name / seller_id, case ignored. Same 1 credit; the list can come back
+// shorter and res.data.removed_by_filters says by how many.
+await client.amazon.offers({ asin: "B09V3KXJPB", seller: "amazon", max_price: 50 });
 
 // Supported marketplaces (no API key required)
 await client.amazon.options();
@@ -572,7 +579,8 @@ await client.costco.reviews({ product_id: "100334960", sort_by: "most_helpful" }
 await client.costco.autocomplete({ query: "kirk" });
 
 // Online vs in-warehouse price at up to 10 warehouses, with discount, final
-// price, promotion dates and price code.
+// price, promotion dates and price code. On costco.ca, Business Centres
+// (e.g. "595", "1740") are priced at their own Business Centre shelf price.
 await client.costco.prices({ item_id: "1492456", warehouse_ids: ["1062", "1107"] });
 
 // In-warehouse stock status (never a quantity), pickup and same-day delivery.
@@ -13347,8 +13355,10 @@ online price can differ from a store's price. Search takes `store_id` (default
 store 7274; `data.store` says which), `page_size` 1-40, the sorts
 `best_match`, `price_low`, `price_high` and `top_rated` (`top_sellers` is a 400
 for Canada), facet `filters` from `include_facets`, and `deals`
-(`special_buy`, `new_lower_price`, `savings`); with `category_id` or `deals`
-the query is optional. `reviews` returns the first 8 reviews per language and
+(`special_buy`, `new_lower_price`, `savings`, `clearance`; one or a list);
+with `category_id` or `deals` the query is optional, so
+`deals: "clearance"` with a `store_id` lists every clearance product priced at
+that store. `reviews` returns the first 8 reviews per language and
 the first page of questions (page 2 is a 400; no reviewer names). When Home
 Depot Canada has no store record for an item that exists, `product` returns the
 online price with `store_price_returned: false`, and `availability` and `stock`

@@ -141,7 +141,8 @@ export interface CostcoPricesOptions {
   item_ids?: string[];
   /**
    * Warehouses to price (1-10, e.g. ["1062", "1107"]). The online price is
-   * always included.
+   * always included. Canadian Business Centres (e.g. "595", "1740") are
+   * priced at their own Business Centre shelf price.
    */
   warehouse_ids: string[];
   country?: CostcoNaCountry;

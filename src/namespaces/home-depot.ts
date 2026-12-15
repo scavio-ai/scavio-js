@@ -26,7 +26,7 @@ export type HomeDepotCountry = "us" | "ca";
 export type HomeDepotCaLanguage = "en" | "fr";
 
 /** Home Depot Canada Special Offers filter values. */
-export type HomeDepotCaDeal = "special_buy" | "new_lower_price" | "savings";
+export type HomeDepotCaDeal = "special_buy" | "new_lower_price" | "savings" | "clearance";
 
 /** A Home Depot Canada facet filter, from `facets` (include_facets). */
 export interface HomeDepotCaFilter {
@@ -47,7 +47,12 @@ export interface HomeDepotCaListingOptions {
   page_size?: number;
   /** Up to 10 facet filters, values from an earlier response's `facets`. */
   filters?: Array<HomeDepotCaFilter | string>;
-  /** Special Offers filter. With no query, every product with that offer. */
+  /**
+   * Special Offers filter: special_buy, new_lower_price, savings or clearance
+   * (one or a list of up to 4). With no query, every product with that offer
+   * priced at `store_id` - e.g. deals "clearance" lists every clearance product
+   * at that store.
+   */
   deals?: HomeDepotCaDeal | HomeDepotCaDeal[];
   /** Also return `facets` to filter on. */
   include_facets?: boolean;
