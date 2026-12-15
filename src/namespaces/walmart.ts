@@ -51,6 +51,12 @@ export interface WalmartSearchOptions {
   /** Fulfillment type filter. */
   fulfillment_type?: "in_store";
   /**
+   * Only items sold by Walmart itself, no marketplace sellers (Walmart's own
+   * "Retailer: Walmart" filter). walmart.com and walmart.ca only; "com.mx"
+   * answers 400.
+   */
+  sold_by_walmart?: boolean;
+  /**
    * Shopper's postal code for store targeting: a 5-digit US ZIP, or a Canadian
    * postal code ("M5V 2T6") with domain "ca". Must be sent together with
    * `store_id`. Store-targeted calls cost 2 credits.
@@ -190,6 +196,12 @@ export interface WalmartCategoryOptions {
    * 3-4 day items) and there is no "anytime" - omit the param instead.
    */
   fulfillment_speed?: "today" | "tomorrow";
+  /**
+   * Only items sold by Walmart itself, no marketplace sellers (Walmart's own
+   * "Retailer: Walmart" filter). walmart.com and walmart.ca only; "com.mx"
+   * answers 400.
+   */
+  sold_by_walmart?: boolean;
   [key: string]: unknown;
 }
 

@@ -131,9 +131,13 @@ export interface CostcoProductOptions {
 }
 
 export interface CostcoPricesOptions {
-  /** Costco item number or product id. Pass this or item_ids. */
+  /**
+   * Costco item number, product id or product URL (costco.com / costco.ca).
+   * A product id or URL is priced per variant item number; each row then
+   * carries product_id. Pass this or item_ids.
+   */
   item_id?: string;
-  /** Up to 20 ids in one call. */
+  /** Up to 20 item numbers / product ids / product URLs in one call. */
   item_ids?: string[];
   /**
    * Warehouses to price (1-10, e.g. ["1062", "1107"]). The online price is
