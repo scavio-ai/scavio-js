@@ -1,7 +1,7 @@
 import type { Scavio } from "../client.js";
 
 // 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY): 3
-// endpoints, 1 credit each, on client.alibaba1688 (an identifier cannot start with a digit; the API
+// endpoints, 1 credit each (product 2 with premium), on client.alibaba1688 (an identifier cannot start with a digit; the API
 // path stays /api/v1/1688/...). Every option and its doc mirrors the API's own request schema.
 // search returns CNY for zh / zh-tw and the site's overseas language views in USD; product is in
 // Chinese with CNY prices. productReviews returns the first page of reviews the offer shows (no star
@@ -65,6 +65,14 @@ export interface Alibaba1688OfferOptions {
   [key: string]: unknown;
 }
 
+export interface Alibaba1688ProductOptions extends Alibaba1688OfferOptions {
+  /**
+   * true: fetch the offer with higher reliability for 2 credits instead of 1 (default false). Use it
+   * to resend a request that failed with a 502.
+   */
+  premium?: boolean;
+}
+
 export class Alibaba1688Namespace {
   constructor(private client: Scavio) {}
 
@@ -84,9 +92,9 @@ export class Alibaba1688Namespace {
   /**
    * One 1688.com offer by id or link, in Chinese with CNY prices: price breaks by order quantity,
    * MOQ, total stock, the SKU table with stock, pack sizes, shipping promise and the supplier's
-   * business card. Costs 1 credit.
+   * business card. Costs 1 credit, or 2 with premium: true.
    */
-  async product(options: Alibaba1688OfferOptions): Promise<Record<string, unknown>> {
+  async product(options: Alibaba1688ProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);
   }
 

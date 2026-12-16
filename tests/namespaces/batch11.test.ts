@@ -47,6 +47,7 @@ const ENDPOINTS: Row[] = [
   ["alibaba1688", "search", { query: "thermos cup", language: "en", moq_min: 10, city: "义乌市" }, C + "search", 180_000],
   ["alibaba1688", "product", { offer_id: "844959449618" }, C + "product", 180_000],
   ["alibaba1688", "product", { url: "https://detail.1688.com/offer/844959449618.html" }, C + "product", 180_000],
+  ["alibaba1688", "product", { offer_id: "844959449618", premium: true }, C + "product", 180_000],
   ["alibaba1688", "productReviews", { offer_id: 821623781953 }, C + "product-reviews", 180_000],
   ["mercato", "search", { query: "olive oil", zip: "11201" }, M + "search", 120_000],
   ["mercato", "stores", { zip: "94110", page: 2 }, M + "stores", 120_000],

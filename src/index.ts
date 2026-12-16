@@ -1450,6 +1450,7 @@ export type {
   Alibaba1688Sort,
   Alibaba1688SearchOptions,
   Alibaba1688OfferOptions,
+  Alibaba1688ProductOptions,
 } from "./namespaces/alibaba1688.js";
 export {
   MercatoNamespace,

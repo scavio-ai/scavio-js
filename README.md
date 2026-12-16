@@ -6994,6 +6994,8 @@ Taobao and Tmall, search suggestions and the category tree. 3 endpoints on
 `search`, `product`, `productReviews`. See the [docs](https://scavio.dev/docs/1688-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
 
 - Credits: 1 per call. `credits_used` in the response is what was charged.
+- If a product request fails with a 502, you can resend it with `premium: true`,
+  which is more reliable and costs 2 credits (0.128.2).
 
 ```typescript
 const res = (await client.alibaba1688.search({ query: "保温杯", sort: "sales" })) as any;
