@@ -2642,6 +2642,18 @@ export { CostwayNamespace, COSTWAY_TIMEOUT } from "./namespaces/costway.js";
 export type { CostwaySearchOptions, CostwayProductOptions, CostwayCountry, CostwaySort } from "./namespaces/costway.js";
 export { OverstockNamespace, OVERSTOCK_TIMEOUT } from "./namespaces/overstock.js";
 export type { OverstockCategoryOptions, OverstockProductOptions } from "./namespaces/overstock.js";
+export { KleinanzeigenNamespace, KLEINANZEIGEN_TIMEOUT } from "./namespaces/kleinanzeigen.js";
+export type {
+  KleinanzeigenRadius,
+  KleinanzeigenAdType,
+  KleinanzeigenSellerType,
+  KleinanzeigenShipping,
+  KleinanzeigenSort,
+  KleinanzeigenSearchOptions,
+  KleinanzeigenAdOptions,
+  KleinanzeigenCategoriesOptions,
+  KleinanzeigenLocationsOptions,
+} from "./namespaces/kleinanzeigen.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
