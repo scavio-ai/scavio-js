@@ -2654,6 +2654,19 @@ export type {
   KleinanzeigenCategoriesOptions,
   KleinanzeigenLocationsOptions,
 } from "./namespaces/kleinanzeigen.js";
+export { TraderaNamespace, TRADERA_TIMEOUT } from "./namespaces/tradera.js";
+export type {
+  TraderaLanguage,
+  TraderaItemType,
+  TraderaSellerType,
+  TraderaStatus,
+  TraderaCounty,
+  TraderaCondition,
+  TraderaSort,
+  TraderaSearchOptions,
+  TraderaItemOptions,
+  TraderaCategoriesOptions,
+} from "./namespaces/tradera.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
