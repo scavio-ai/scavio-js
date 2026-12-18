@@ -16748,7 +16748,7 @@ Trade Me. See the
   its Trade Me Store link where it has one; phone numbers, email
   addresses and bank account numbers written into listings are replaced
   with `[phone removed]` / `[email removed]` / `[bank account removed]`.
-- Every method usually takes 6 to 10 s, up to 20 s: the request timeout
+- Every method usually takes 6 to 10 s: the request timeout
   is raised to at least 90 s (`TRADEME_TIMEOUT`).
 - A longer client timeout is never lowered.
 

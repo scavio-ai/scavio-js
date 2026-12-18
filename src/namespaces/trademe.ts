@@ -15,7 +15,7 @@ import type { Scavio } from "../client.js";
 // raises the request timeout to TRADEME_TIMEOUT; a longer client timeout is never lowered.
 // Credits: 1 per call. Failed calls and refused inputs are not charged; a not-found is charged.
 
-/** Minimum request timeout (ms) for every trademe method (usually 6 to 10 s, up to 20 s; allow 90 s). */
+/** Minimum request timeout (ms) for every trademe method (usually 6 to 10 s; allow 90 s). */
 export const TRADEME_TIMEOUT = 90_000;
 
 /**
@@ -138,7 +138,7 @@ export class TrademeNamespace {
    * shipping price, pick-up, the Afterpay, clearance and sponsored flags and the seller's Trade Me member id and region
    * only. A search without a category covers all of Trade Me: rows from Motors, Property and Jobs are left out
    * (left_out counts them on this page) and total includes them. A page past the last answers an empty list with a
-   * note. Usually 6 to 10 s, up to 20 s; allow 90 s. Costs 1 credit.
+   * note. Usually 6 to 10 s; allow 90 s. Costs 1 credit.
    */
   async search(options: TrademeSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -150,7 +150,7 @@ export class TrademeNamespace {
    * bid, closing time, quantity, page views and watchers, shipping options with prices, payment options, photos, the
    * category path and the seller. seller.type is private or business (an in-trade seller or dealer); the business name
    * is set for in-trade sellers only and the store link where the seller has a Trade Me Store. Questions and answers
-   * are not returned. A listing Trade Me does not have is a charged 404. Usually 6 to 10 s, up to 20 s; allow 90 s.
+   * are not returned. A listing Trade Me does not have is a charged 404. Usually 6 to 10 s; allow 90 s.
    * Costs 1 credit.
    */
   async listing(options: TrademeListingOptions): Promise<Record<string, unknown>> {

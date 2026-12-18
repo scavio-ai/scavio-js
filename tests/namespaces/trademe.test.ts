@@ -112,8 +112,8 @@ describe("trademe namespace", () => {
     expect(flat.match(/Costs 1 credit\./g)?.length).toBe(2);
     expect(flat).toContain("Credits: 1 per call. Failed calls and refused inputs are not charged; a not-found is charged.");
     // the backend TIME const, verbatim: once per method, plus the const doc
-    expect(flat.match(/Usually 6 to 10 s, up to 20 s; allow 90 s\./g)?.length).toBe(2);
-    expect(flat.match(/usually 6 to 10 s, up to 20 s; allow 90 s\)/g)?.length).toBe(1);
+    expect(flat.match(/Usually 6 to 10 s; allow 90 s\./g)?.length).toBe(2);
+    expect(flat.match(/usually 6 to 10 s; allow 90 s\)/g)?.length).toBe(1);
     expect(flat).toContain("Scavio fetches the public page on request");
     // the route's MARKET and PRICES consts
     expect(flat).toContain(
