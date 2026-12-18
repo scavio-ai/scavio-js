@@ -2674,6 +2674,14 @@ export type {
   DhgateProductOptions,
   DhgateStoreOptions,
 } from "./namespaces/dhgate.js";
+export { LondondrugsNamespace, LONDONDRUGS_TIMEOUT } from "./namespaces/londondrugs.js";
+export type {
+  LondondrugsSort,
+  LondondrugsSearchOptions,
+  LondondrugsProductOptions,
+  LondondrugsCategoriesOptions,
+  LondondrugsStoresOptions,
+} from "./namespaces/londondrugs.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
