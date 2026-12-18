@@ -2667,6 +2667,13 @@ export type {
   TraderaItemOptions,
   TraderaCategoriesOptions,
 } from "./namespaces/tradera.js";
+export { DhgateNamespace, DHGATE_TIMEOUT } from "./namespaces/dhgate.js";
+export type {
+  DhgateSort,
+  DhgateSearchOptions,
+  DhgateProductOptions,
+  DhgateStoreOptions,
+} from "./namespaces/dhgate.js";
 export type {
   LululemonCountry,
   LululemonLanguage,

@@ -272,6 +272,7 @@ import { CostwayNamespace } from "./namespaces/costway.js";
 import { OverstockNamespace } from "./namespaces/overstock.js";
 import { KleinanzeigenNamespace } from "./namespaces/kleinanzeigen.js";
 import { TraderaNamespace } from "./namespaces/tradera.js";
+import { DhgateNamespace } from "./namespaces/dhgate.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -703,6 +704,7 @@ export class Scavio extends ScavioCore {
   readonly overstock: OverstockNamespace;
   readonly kleinanzeigen: KleinanzeigenNamespace;
   readonly tradera: TraderaNamespace;
+  readonly dhgate: DhgateNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -1052,6 +1054,7 @@ export class Scavio extends ScavioCore {
     this.overstock = new OverstockNamespace(this);
     this.kleinanzeigen = new KleinanzeigenNamespace(this);
     this.tradera = new TraderaNamespace(this);
+    this.dhgate = new DhgateNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
