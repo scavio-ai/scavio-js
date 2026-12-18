@@ -2682,6 +2682,16 @@ export type {
   LondondrugsCategoriesOptions,
   LondondrugsStoresOptions,
 } from "./namespaces/londondrugs.js";
+export { TrademeNamespace, TRADEME_TIMEOUT } from "./namespaces/trademe.js";
+export type {
+  TrademeSort,
+  TrademeCondition,
+  TrademeShipping,
+  TrademeClearance,
+  TrademeRegion,
+  TrademeSearchOptions,
+  TrademeListingOptions,
+} from "./namespaces/trademe.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
