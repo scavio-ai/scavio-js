@@ -276,6 +276,7 @@ import { DhgateNamespace } from "./namespaces/dhgate.js";
 import { LondondrugsNamespace } from "./namespaces/londondrugs.js";
 import { TrademeNamespace } from "./namespaces/trademe.js";
 import { ShoppersdrugmartNamespace } from "./namespaces/shoppersdrugmart.js";
+import { SimilarwebNamespace } from "./namespaces/similarweb.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -711,6 +712,7 @@ export class Scavio extends ScavioCore {
   readonly londondrugs: LondondrugsNamespace;
   readonly trademe: TrademeNamespace;
   readonly shoppersdrugmart: ShoppersdrugmartNamespace;
+  readonly similarweb: SimilarwebNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -1064,6 +1066,7 @@ export class Scavio extends ScavioCore {
     this.londondrugs = new LondondrugsNamespace(this);
     this.trademe = new TrademeNamespace(this);
     this.shoppersdrugmart = new ShoppersdrugmartNamespace(this);
+    this.similarweb = new SimilarwebNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);

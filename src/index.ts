@@ -2701,6 +2701,8 @@ export type {
   ShoppersdrugmartCategoryOptions,
   ShoppersdrugmartProductOptions,
 } from "./namespaces/shoppersdrugmart.js";
+export { SimilarwebNamespace, SIMILARWEB_TIMEOUT } from "./namespaces/similarweb.js";
+export type { SimilarwebWebsiteOptions } from "./namespaces/similarweb.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
