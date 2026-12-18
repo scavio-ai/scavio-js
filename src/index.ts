@@ -2692,6 +2692,15 @@ export type {
   TrademeSearchOptions,
   TrademeListingOptions,
 } from "./namespaces/trademe.js";
+export { ShoppersdrugmartNamespace, SHOPPERSDRUGMART_TIMEOUT } from "./namespaces/shoppersdrugmart.js";
+export type {
+  ShoppersdrugmartSort,
+  ShoppersdrugmartDeal,
+  ShoppersdrugmartListingOptions,
+  ShoppersdrugmartSearchOptions,
+  ShoppersdrugmartCategoryOptions,
+  ShoppersdrugmartProductOptions,
+} from "./namespaces/shoppersdrugmart.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
