@@ -1,14 +1,13 @@
 import type { Scavio } from "../client.js";
 
-// eBay is 1 credit flat on all three endpoints.
+// eBay is 1 credit per call, except sold: true (3 credits per 20 results, free when none).
 //
 // `seller` (the method) is a PROFILE endpoint - it returns the storefront card
 // and cannot enumerate a catalogue. To page a seller's inventory, call
 // search() with the `seller` option set and no `query` at all.
 //
-// `sold: true` searches completed listings that actually sold, which is the
-// price-research surface. eBay publishes no headline count on that view, so
-// `total_results` comes back null there.
+// `sold: true` searches completed sales, the price-research surface. It takes only
+// query, days, min_price, site, limit and page_token.
 
 export interface EbaySearchOptions {
   /**
@@ -45,10 +44,30 @@ export interface EbaySearchOptions {
   /** Free-shipping listings only. */
   free_shipping?: boolean;
   /**
-   * Search completed listings that SOLD rather than live inventory.
-   * `total_results` is null on this view - eBay publishes no headline count.
+   * Search completed sales rather than live listings. Needs `query`; takes only
+   * `days`, `min_price`, `site`, `limit` and `page_token`, any other filter is a
+   * free 400.
    */
   sold?: boolean;
+  /** With `sold`: how many days back to look, 1 to 90. Defaults to 30. */
+  days?: number;
+  /**
+   * With `sold`: the eBay site to search, prices in its currency. Defaults to
+   * "ebay.com". "ebay.co.uk" gives no sale dates.
+   */
+  site?:
+    | "ebay.com"
+    | "ebay.co.uk"
+    | "ebay.de"
+    | "ebay.fr"
+    | "ebay.it"
+    | "ebay.es"
+    | "ebay.ca"
+    | "ebay.com.au";
+  /** With `sold`: most listings to return, 1 to 200. Defaults to 20. */
+  limit?: number;
+  /** With `sold`: `next_page_token` from the last response, with the same options. */
+  page_token?: string;
   /**
    * eBay category id. Must be numeric: an unrecognised id is not an error,
    * it silently returns the UNFILTERED set under a 200.
@@ -85,13 +104,14 @@ export class EbayNamespace {
    * feedback, plus `count` and `total_results`.
    *
    * Either `query` or `seller` is required. Set `sold: true` to search
-   * completed listings that actually sold - on that view `total_results` is
-   * always null because eBay publishes no headline count for it.
+   * completed sales: each row carries the sold price and `sold_date`, and the
+   * response a `next_page_token`.
    *
-   * Paged with `page`; `per_page` accepts only 60, 120 or 240 and silently
-   * falls back to 60 for any other value.
+   * Live search is paged with `page`; `per_page` accepts only 60, 120 or 240 and
+   * silently falls back to 60 for any other value.
    *
-   * Costs 1 credit.
+   * Costs 1 credit; with `sold: true`, 3 credits per 20 results and free when
+   * nothing is found.
    */
   async search(
     options: EbaySearchOptions,
