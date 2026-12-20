@@ -2703,6 +2703,17 @@ export type {
 } from "./namespaces/shoppersdrugmart.js";
 export { SimilarwebNamespace, SIMILARWEB_TIMEOUT } from "./namespaces/similarweb.js";
 export type { SimilarwebWebsiteOptions } from "./namespaces/similarweb.js";
+export { ShopeeNamespace, SHOPEE_TIMEOUT } from "./namespaces/shopee.js";
+export type {
+  ShopeeSearchOptions,
+  ShopeeProductOptions,
+  ShopeeProductSpecsOptions,
+  ShopeeReviewsOptions,
+  ShopeeShopOptions,
+  ShopeeCategoriesOptions,
+  ShopeeTrendingOptions,
+  ShopeeSuggestionsOptions,
+} from "./namespaces/shopee.js";
 export type {
   LululemonCountry,
   LululemonLanguage,
