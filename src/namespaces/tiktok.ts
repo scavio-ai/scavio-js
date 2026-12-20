@@ -206,6 +206,46 @@ export interface TikTokUsernameOptions {
   [key: string]: unknown;
 }
 
+export interface TikTokAdsSearchOptions {
+  /** Keyword to match ad copy and creative by. */
+  keyword?: string;
+  /** Restrict results to a single industry. */
+  industry?: string;
+  /** Two-letter country the ad ran in (defaults to US). */
+  country?: string;
+  /** Restrict to ads with a given campaign objective. */
+  objective?: string;
+  /** Restrict to a given ad format. */
+  ad_format?: string;
+  /** Lookback window in days (7, 30 or 180; defaults to 180). */
+  period?: 7 | 30 | 180;
+  /** Result ordering. */
+  order_by?: string;
+  /** Page number */
+  page?: number;
+  /** Results per page */
+  limit?: number;
+  [key: string]: unknown;
+}
+
+export interface TikTokAdsDetailOptions {
+  /** The ad's numeric id, as carried by every search result. */
+  ad_id: string;
+  [key: string]: unknown;
+}
+
+export interface TikTokAdsTopOptions {
+  /** Restrict results to a single industry. */
+  industry?: string;
+  /** Two-letter country the ad ran in. */
+  country?: string;
+  /** Page number */
+  page?: number;
+  /** Results per page */
+  limit?: number;
+  [key: string]: unknown;
+}
+
 export class TikTokNamespace {
   constructor(private client: Scavio) {}
 
@@ -417,5 +457,29 @@ export class TikTokNamespace {
     options: TikTokUsernameOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/tiktok/user/region", options);
+  }
+
+  /**
+   * Search ads running on TikTok by keyword, industry and country. Returns each ad's title, brand, objective,
+   * click-through rate, likes and cover, with pagination. Provide a keyword or an industry. Costs 1 credit.
+   */
+  async adsSearch(options: TikTokAdsSearchOptions = {}): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/tiktok/ads/search", options);
+  }
+
+  /**
+   * Get full detail for a single TikTok ad by its id: title, brand, objective, engagement, the countries it
+   * ran in, its landing page and playable creative. Costs 1 credit.
+   */
+  async adsDetail(options: TikTokAdsDetailOptions): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/tiktok/ads/detail", options);
+  }
+
+  /**
+   * Get the top-performing ads on TikTok, optionally filtered by industry and country. Returns each ad's
+   * click-through rate, likes, a performance highlight and cover, with pagination. Costs 1 credit.
+   */
+  async adsTop(options: TikTokAdsTopOptions = {}): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/tiktok/ads/top", options);
   }
 }

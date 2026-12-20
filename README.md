@@ -117,6 +117,50 @@ Every request carries `X-Client-Source: scavio-js`. From Node.js (and other
 server runtimes) it also sends `User-Agent: scavio-js/<version>` (since 0.18.1);
 browsers do not allow a script to set `User-Agent`, so it is omitted there.
 
+## Every endpoint by name -- `client.tools`
+
+Every endpoint has a named method (`client.etsy.search(...)`), and `client.tools` reaches all
+2,400+ of them by name: find the right one for a request, read its inputs, and call it. It is
+what agents and generic pipelines use. Searching, listing and describing run locally and are
+free; `call` bills the endpoint's credits. The tool list is bundled and decoded on first use,
+so every method is async.
+
+```ts
+import { Scavio } from "scavio";
+
+const client = new Scavio();
+
+await client.tools.search("walmart product reviews");   // best tools first, with their inputs
+// [{ name: "walmart_reviews", platform: "walmart", credits: 1,
+//    inputs: "product_id*, page, sort, ...", ... }, ...]
+
+await client.tools.describe("etsy_search");              // description, JSON Schema, sdk_method
+await client.tools.call("etsy_search", { query: "ceramic mug", sort: "lowest_price" });
+await client.tools.list("douyin");                       // every tool on one platform
+```
+
+### Give an LLM the tools
+
+`definitions` returns function definitions in OpenAI or Anthropic format. Pick a few platforms:
+every tool at once is far more than a model can take.
+
+```ts
+const tools = await client.tools.definitions({ platforms: ["costco", "walmart"], format: "openai" });
+// then run what the model picks: await client.tools.call(name, JSON.parse(args))
+```
+
+For an agent that may need any site, `agentTools` gives the model three tools instead --
+`search_tools`, `get_tool_details` and `call_tool` -- that reach every endpoint, the same design
+as the Scavio MCP server. `runAgentTool` runs whichever one the model picked and returns errors
+as `{ error }` for the model to read.
+
+```ts
+const tools = await client.tools.agentTools("anthropic");   // or "openai", "json_schema"
+const result = await client.tools.runAgentTool(block.name, block.input);
+```
+
+`toolCatalog` (exported) offers the same search, list, describe and definitions without a client.
+
 ## API Reference
 
 ### Extract (any URL)

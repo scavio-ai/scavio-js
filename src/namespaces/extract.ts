@@ -250,6 +250,20 @@ async function randomUUID(): Promise<string> {
  * `{ wait: true }`. Jobs bill per SUCCESSFUL page at Extract's price for the
  * tier (normal 1, advanced 1, ultra 2); failed and skipped pages are free.
  */
+export interface ExtractScreenshotOptions {
+  /**
+   * The page to capture. http(s) only; a bare host like example.com is upgraded to https. Internal/loopback
+   * hosts are rejected. Always captured as a full-page image.
+   */
+  url: string;
+  /**
+   * Capture tier. `normal` works for most sites; `advanced` waits longer for JavaScript-built pages to finish
+   * painting; `ultra` reaches the hardest anti-bot sites and costs more credits. Defaults to normal.
+   */
+  mode?: "normal" | "advanced" | "ultra";
+  [key: string]: unknown;
+}
+
 export class ExtractNamespace {
   constructor(private readonly client: Scavio) {}
 
@@ -386,5 +400,14 @@ export class ExtractNamespace {
       cursor = last.data.next_cursor ?? undefined;
     } while (cursor);
     return { data: { ...last.data, results, next_cursor: null } };
+  }
+
+  /**
+   * Give any public URL and get back a screenshot of the page as a PNG, returned inline as a base64 data URI
+   * ready to drop into an <img> tag. Size the viewport, capture the full page, or wait for late-painting
+   * content. Costs 1 credit.
+   */
+  async screenshot(options: ExtractScreenshotOptions): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/extract/screenshot", options);
   }
 }

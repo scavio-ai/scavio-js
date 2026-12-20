@@ -112,6 +112,26 @@ export interface LinkedInSearchPostsOptions {
   [key: string]: unknown;
 }
 
+export interface LinkedInAdsSearchOptions {
+  /** Keyword to search ads by. */
+  keyword?: string;
+  /** The advertiser's numeric LinkedIn company id. */
+  company_id?: string;
+  /** One or more 2-letter country codes to restrict results to. */
+  countries?: string | string[];
+  /** Restrict to ads seen within a given recent time window. */
+  date_option?: string;
+  [key: string]: unknown;
+}
+
+export interface LinkedInAdsDetailOptions {
+  /** The ad's numeric id, as carried by every search result. */
+  ad_id?: string;
+  /** A full ad detail URL, as an alternative to ad_id. */
+  url?: string;
+  [key: string]: unknown;
+}
+
 export class LinkedInNamespace {
   constructor(private client: Scavio) {}
 
@@ -233,5 +253,23 @@ export class LinkedInNamespace {
     options: LinkedInSearchPostsOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/linkedin/search/posts", options);
+  }
+
+  /**
+   * Search ads running across LinkedIn by keyword and/or advertiser. Returns the ads on the page with
+   * advertiser, ad copy, format, the promoted label and a detail link. Filter by one or more countries and by
+   * a recent time window. Provide keyword or company_id. Costs 6 credits.
+   */
+  async adsSearch(options: LinkedInAdsSearchOptions = {}): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/linkedin/ads/search", options);
+  }
+
+  /**
+   * Full detail for a single LinkedIn ad by its id: advertiser, who paid for it, ad copy, creative, and the
+   * about-the-ad breakdown. For ads covered by EU transparency rules it also returns estimated impressions and
+   * the advertiser's targeting; these are absent on other ads. Costs 6 credits.
+   */
+  async adsDetail(options: LinkedInAdsDetailOptions = {}): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/linkedin/ads/detail", options);
   }
 }

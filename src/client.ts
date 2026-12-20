@@ -1,6 +1,7 @@
 import { MissingAPIKeyError, ScavioConnectionError, ScavioError, ScavioTimeoutError } from "./errors.js";
 import { BASE_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT, buildHeaders, buildQuery, handleError, request } from "./http.js";
 import { RateLimiter } from "./rate-limiter.js";
+import { ToolsNamespace } from "./tools.js";
 import { AmazonNamespace } from "./namespaces/amazon.js";
 import type { GoogleSearchOptions } from "./namespaces/google.js";
 import { GoogleNamespace } from "./namespaces/google.js";
@@ -278,6 +279,14 @@ import { TrademeNamespace } from "./namespaces/trademe.js";
 import { ShoppersdrugmartNamespace } from "./namespaces/shoppersdrugmart.js";
 import { SimilarwebNamespace } from "./namespaces/similarweb.js";
 import { ShopeeNamespace } from "./namespaces/shopee.js";
+import { WeiboNamespace } from "./namespaces/weibo.js";
+import { TwitchNamespace } from "./namespaces/twitch.js";
+import { PinterestNamespace } from "./namespaces/pinterest.js";
+import { GitHubNamespace } from "./namespaces/github.js";
+import { FacebookNamespace } from "./namespaces/facebook.js";
+import { EtsyNamespace } from "./namespaces/etsy.js";
+import { DouyinNamespace } from "./namespaces/douyin.js";
+import { AdsNamespace } from "./namespaces/ads.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
 import { CvsNamespace } from "./namespaces/cvs.js";
@@ -715,6 +724,14 @@ export class Scavio extends ScavioCore {
   readonly shoppersdrugmart: ShoppersdrugmartNamespace;
   readonly similarweb: SimilarwebNamespace;
   readonly shopee: ShopeeNamespace;
+  readonly weibo: WeiboNamespace;
+  readonly twitch: TwitchNamespace;
+  readonly pinterest: PinterestNamespace;
+  readonly github: GitHubNamespace;
+  readonly facebook: FacebookNamespace;
+  readonly etsy: EtsyNamespace;
+  readonly douyin: DouyinNamespace;
+  readonly ads: AdsNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
   readonly cvs: CvsNamespace;
@@ -762,6 +779,15 @@ export class Scavio extends ScavioCore {
   readonly company: CompanyNamespace;
   /** The Batch API: many calls to any data endpoint as one background job. */
   readonly batch: BatchNamespace;
+  /**
+   * Every endpoint by name, including ones reached through a named method:
+   * `search` (rank tools for a plain-language request), `list`, `describe`
+   * (inputs as JSON Schema), `definitions` (function definitions for an LLM
+   * API), `call` (run one by name, billed like the endpoint), and
+   * `agentTools` / `runAgentTool`: search_tools, get_tool_details and
+   * call_tool, three tools that give an agent every endpoint.
+   */
+  readonly tools: ToolsNamespace;
   readonly trustpilot: TrustpilotNamespace;
   readonly chatgpt: ChatgptNamespace;
   readonly gemini: GeminiNamespace;
@@ -1070,6 +1096,14 @@ export class Scavio extends ScavioCore {
     this.shoppersdrugmart = new ShoppersdrugmartNamespace(this);
     this.similarweb = new SimilarwebNamespace(this);
     this.shopee = new ShopeeNamespace(this);
+    this.weibo = new WeiboNamespace(this);
+    this.twitch = new TwitchNamespace(this);
+    this.pinterest = new PinterestNamespace(this);
+    this.github = new GitHubNamespace(this);
+    this.facebook = new FacebookNamespace(this);
+    this.etsy = new EtsyNamespace(this);
+    this.douyin = new DouyinNamespace(this);
+    this.ads = new AdsNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
     this.cvs = new CvsNamespace(this);
@@ -1123,6 +1157,7 @@ export class Scavio extends ScavioCore {
     this.rightmove = new RightmoveNamespace(this);
     this.mercadolibre = new MercadoLibreNamespace(this);
 
+    this.tools = new ToolsNamespace(this);
     const extractNs = new ExtractNamespace(this);
     this.extract = Object.assign(ScavioCore.prototype.extract.bind(this), {
       map: extractNs.map.bind(extractNs),
@@ -1132,6 +1167,7 @@ export class Scavio extends ScavioCore {
       batch: extractNs.batch.bind(extractNs),
       batchStatus: extractNs.batchStatus.bind(extractNs),
       cancelBatch: extractNs.cancelBatch.bind(extractNs),
+      screenshot: extractNs.screenshot.bind(extractNs),
     }) as unknown as Extract;
   }
 

@@ -493,6 +493,30 @@ const CUSTOM_SEARCH_WIRE: Record<string, string> = {
   file_type: "fileType",
 };
 
+export interface GoogleMapsGeoGridOptions {
+  /** The search term to measure the business's local ranking for */
+  query: string;
+  /** Place ID of the business to track (exact match, preferred). Provide this and/or target_name. */
+  target_place_id?: string;
+  /** Business name to track (case-insensitive substring match). Used when no target_place_id is given. */
+  target_name?: string;
+  /** Geographic center of the grid */
+  center: { lat: number; lng: number };
+  /** Grid dimension N for an N x N lattice of points (3, 5, or 7) */
+  grid_size?: number;
+  /** Half-extent of the grid from the center, in kilometers */
+  radius_km?: number;
+  /** Map zoom level applied at every grid point */
+  zoom?: number;
+  /** UI language */
+  hl?: string;
+  /** Geo location country */
+  gl?: string;
+  /** Regional Google domain */
+  google_domain?: string;
+  [key: string]: unknown;
+}
+
 export class GoogleNamespace {
   constructor(private client: Scavio) {}
 
@@ -591,5 +615,16 @@ export class GoogleNamespace {
   /** Google Trending Now for a country. */
   async trending(options: GoogleTrendingOptions): Promise<Record<string, unknown>> {
     return this.client._post("/api/v2/google/trending", options);
+  }
+
+  /**
+   * Track where a business ranks in Google Maps local results across a grid of points around a location — the
+   * classic local-SEO geo-grid. Given a search term and a target business (by Place ID and/or name), returns
+   * the business's rank at each grid point plus an aggregate summary (average, best, worst rank and coverage).
+   * Billed per grid point: N x N points cost N^2 credits, and any point that returns no data is not charged.
+   * Costs 25 credits.
+   */
+  async mapsGeoGrid(options: GoogleMapsGeoGridOptions): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v2/google/maps/geo-grid", options);
   }
 }

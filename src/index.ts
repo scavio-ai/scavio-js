@@ -4075,3 +4075,145 @@ export type {
 } from "./namespaces/mercadolibre.js";
 export type { ChatgptPromptOptions } from "./namespaces/chatgpt.js";
 export type { GeminiPromptOptions } from "./namespaces/gemini.js";
+
+export { AdsNamespace } from "./namespaces/ads.js";
+export type {
+  AdsAdvertisersOptions,
+  AdsDossierOptions,
+  AdsSearchOptions,
+} from "./namespaces/ads.js";
+
+export { DouyinNamespace } from "./namespaces/douyin.js";
+export type {
+  DouyinHashtagOptions,
+  DouyinHashtagVideosOptions,
+  DouyinHomeFeedOptions,
+  DouyinLiveRoomOptions,
+  DouyinMusicOptions,
+  DouyinMusicVideosOptions,
+  DouyinRelatedOptions,
+  DouyinResolveUserIdOptions,
+  DouyinResolveVideoIdOptions,
+  DouyinSearchOptions,
+  DouyinSearchHashtagsOptions,
+  DouyinSearchLiveOptions,
+  DouyinSearchMusicOptions,
+  DouyinSearchUsersOptions,
+  DouyinSearchVideosOptions,
+  DouyinTrendingOptions,
+  DouyinUserFollowersOptions,
+  DouyinUserFollowingOptions,
+  DouyinUserLikesOptions,
+  DouyinUserLiveOptions,
+  DouyinUserPostsOptions,
+  DouyinUserProfileOptions,
+  DouyinVideoOptions,
+  DouyinVideoByShareUrlOptions,
+  DouyinVideoCommentRepliesOptions,
+  DouyinVideoCommentsOptions,
+  DouyinVideoStatisticsOptions,
+} from "./namespaces/douyin.js";
+
+export { EtsyNamespace } from "./namespaces/etsy.js";
+export type {
+  EtsyProductOptions,
+  EtsyReviewsOptions,
+  EtsySearchOptions,
+  EtsyShopOptions,
+  EtsyShopProductsOptions,
+} from "./namespaces/etsy.js";
+
+export { FacebookNamespace } from "./namespaces/facebook.js";
+export type {
+  FacebookEventOptions,
+  FacebookGroupOptions,
+  FacebookGroupPostsOptions,
+  FacebookHashtagOptions,
+  FacebookPostOptions,
+  FacebookPostCommentsOptions,
+  FacebookProfileOptions,
+  FacebookProfilePhotosOptions,
+  FacebookProfilePostsOptions,
+  FacebookProfileReelsOptions,
+  FacebookReelOptions,
+} from "./namespaces/facebook.js";
+
+export { GitHubNamespace } from "./namespaces/github.js";
+export type {
+  GitHubIssueOptions,
+  GitHubIssueCommentsOptions,
+  GitHubProfileOptions,
+  GitHubProfileReposOptions,
+  GitHubRepoOptions,
+  GitHubRepoDossierOptions,
+  GitHubRepoIssuesOptions,
+  GitHubRepoReadmeOptions,
+  GitHubRepoReleasesOptions,
+  GitHubRepoTopIssuesOptions,
+  GitHubSearchOptions,
+  GitHubUserEmailOptions,
+  GitHubUserProfileVelocityOptions,
+} from "./namespaces/github.js";
+
+export { PinterestNamespace } from "./namespaces/pinterest.js";
+export type {
+  PinterestBoardOptions,
+  PinterestPinOptions,
+  PinterestProfileOptions,
+  PinterestSearchOptions,
+  PinterestUrlStatsOptions,
+  PinterestUserBoardsOptions,
+} from "./namespaces/pinterest.js";
+
+export { TwitchNamespace } from "./namespaces/twitch.js";
+export type {
+  TwitchClipOptions,
+  TwitchProfileOptions,
+  TwitchUserScheduleOptions,
+  TwitchUserVideosOptions,
+} from "./namespaces/twitch.js";
+
+export { WeiboNamespace } from "./namespaces/weibo.js";
+export type {
+  WeiboHotSearchOptions,
+  WeiboHotSearchIndexOptions,
+  WeiboPostOptions,
+  WeiboPostCommentsOptions,
+  WeiboPostLikesOptions,
+  WeiboPostRepostsOptions,
+  WeiboPostSubCommentsOptions,
+  WeiboRankingsEntertainmentOptions,
+  WeiboRankingsHotTimelineOptions,
+  WeiboRankingsLifeOptions,
+  WeiboRankingsSocialOptions,
+  WeiboSearchAdvancedOptions,
+  WeiboSearchAiOptions,
+  WeiboSearchPicsOptions,
+  WeiboSearchRealtimeOptions,
+  WeiboSearchSimilarOptions,
+  WeiboSearchTopicsOptions,
+  WeiboSearchUsersOptions,
+  WeiboSearchVideosOptions,
+  WeiboUserFansOptions,
+  WeiboUserFollowingOptions,
+  WeiboUserInfoOptions,
+  WeiboUserInfoDetailOptions,
+  WeiboUserOriginalPostsOptions,
+  WeiboUserPostsOptions,
+  WeiboUserRecommendTimelineOptions,
+  WeiboUserSearchPostsOptions,
+  WeiboUserVideoCollectionOptions,
+  WeiboUserVideoCollectionsOptions,
+  WeiboUserVideosOptions,
+} from "./namespaces/weibo.js";
+export type { LinkedInAdsSearchOptions } from "./namespaces/linkedin.js";
+export type { LinkedInAdsDetailOptions } from "./namespaces/linkedin.js";
+export type { TikTokAdsSearchOptions } from "./namespaces/tiktok.js";
+export type { TikTokAdsDetailOptions } from "./namespaces/tiktok.js";
+export type { TikTokAdsTopOptions } from "./namespaces/tiktok.js";
+export type { HomeDepotClearanceOptions } from "./namespaces/home-depot.js";
+export type { GoogleMapsGeoGridOptions } from "./namespaces/google.js";
+export type { ExtractScreenshotOptions } from "./namespaces/extract.js";
+
+export { ToolsNamespace, ToolCatalog, toolCatalog, buildToolRequest, agentToolSpecs } from "./tools.js";
+export type { ToolFormat, CatalogTool, ToolSummary, ToolDetails, ToolListing, ToolRequest, JsonSchema } from "./tools.js";

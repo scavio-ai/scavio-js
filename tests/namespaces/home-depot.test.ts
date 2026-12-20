@@ -96,7 +96,7 @@ describe("homeDepot namespace", () => {
     expect(body()).toEqual({});
   });
 
-  it("has all 11 endpoints", () => {
+  it("has all 12 endpoints", () => {
     const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client.homeDepot)).filter(
       (m) => m !== "constructor",
     );
@@ -104,6 +104,7 @@ describe("homeDepot namespace", () => {
       "availability",
       "categories",
       "category",
+      "clearance",
       "product",
       "reviews",
       "search",

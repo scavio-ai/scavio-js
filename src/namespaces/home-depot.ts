@@ -213,6 +213,34 @@ export interface HomeDepotSuggestionsOptions {
   [key: string]: unknown;
 }
 
+export interface HomeDepotClearanceOptions {
+  /** us (default). Home Depot Canada stores are not supported here. */
+  country?: string;
+  /**
+   * Home Depot store number, as returned by /api/v1/homedepot/stores. The list, prices and units are that
+   * store's.
+   */
+  store_id: string;
+  /**
+   * Limit to one category: the N- value of a homedepot.com category URL (5yc1vZc1xy for Tools, from
+   * homedepot.com/b/Tools/N-5yc1vZc1xy), or the URL itself. Omit for every department.
+   */
+  category_id?: string;
+  /** Results page, 1-based. 24 per page, up to page 50. */
+  page?: number;
+  /**
+   * Only return items at least this percent off the regular price. Default 0 (every clearance item). Filters
+   * the page; the cost is the same.
+   */
+  min_percent_off?: number;
+  /**
+   * Only return items with at least one unit at the store. Default false. Filters the page; the cost is the
+   * same.
+   */
+  in_stock_only?: boolean;
+  [key: string]: unknown;
+}
+
 export class HomeDepotNamespace {
   constructor(private client: Scavio) {}
 
@@ -385,5 +413,17 @@ export class HomeDepotNamespace {
     options: HomeDepotSuggestionsOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/homedepot/suggestions", options);
+  }
+
+  /**
+   * One Home Depot store's in-store clearance list, optionally in one category: each item's regular price and
+   * clearance price at that store, percent and dollars off, units at the store, brand, model, rating and link.
+   * 24 items per page from Home Depot's clearance list; only items with a clearance price at the store are
+   * returned, so a page can hold fewer. Covers clearance Home Depot shows online for the store; shelf-only
+   * markdowns are not listed. An unknown store_id returns an empty list. A category Home Depot does not
+   * recognize is a charged 404. US stores only. Costs 2 credits.
+   */
+  async clearance(options: HomeDepotClearanceOptions): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/homedepot/clearance", options);
   }
 }
