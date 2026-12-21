@@ -1,6 +1,7 @@
 import type { Scavio } from "../client.js";
 
-// Walmart: search, product, reviews, category, offers, seller, sellerProducts
+// Walmart: search, product, reviews, category, offers, seller, sellerProducts,
+// suggestions, categories
 // and stores.
 //
 // `device` is the only retired param. It is no longer typed here; sending it
@@ -225,6 +226,14 @@ export interface WalmartSellerProductsOptions {
    * NUMERIC catalog seller id (`seller_catalog_id`). The GUID form returns 404.
    */
   seller_id: string;
+  /** Catalog page, 1-based, 40 items a page (default 1, max 100). */
+  page?: number;
+  [key: string]: unknown;
+}
+
+export interface WalmartSuggestionsOptions {
+  /** What a shopper has typed so far, a full or partial term (1-100 chars). */
+  query: string;
   [key: string]: unknown;
 }
 
@@ -312,16 +321,40 @@ export class WalmartNamespace {
   }
 
   /**
-   * A seller's catalog. Roughly the first 40 items are server-rendered and
-   * that is all this returns - there is no pagination. `total_count` reports
-   * the seller's real catalog size, which is usually far larger.
+   * A seller's catalog, 40 items a page. Pass `page` and keep going while
+   * `has_next_page` is true; `total_count` is the catalog size as Walmart
+   * counts it.
    *
-   * Costs 1 credit. `seller_id` must be the numeric catalog seller id.
+   * Costs 1 credit a page. `seller_id` must be the numeric catalog seller id.
    */
   async sellerProducts(
     options: WalmartSellerProductsOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/walmart/seller-products", options);
+  }
+
+  /**
+   * The completions walmart.com's search box offers for a partial term (about
+   * 10), plus Walmart's shortcut links into filtered category pages.
+   * walmart.com only.
+   *
+   * Costs 1 credit.
+   */
+  async suggestions(
+    options: WalmartSuggestionsOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/walmart/suggestions", options);
+  }
+
+  /**
+   * Every walmart.com department with the subcategories listed under it.
+   * Departments and browse links carry a `category_id` for `category()`;
+   * curated hub pages carry a `page_id` instead. walmart.com only.
+   *
+   * Costs 1 credit.
+   */
+  async categories(): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/walmart/categories", {});
   }
 
   /**

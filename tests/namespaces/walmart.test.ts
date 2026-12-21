@@ -104,4 +104,25 @@ describe("WalmartNamespace", () => {
       domain: "ca",
     });
   });
+
+  it("sellerProducts sends page", async () => {
+    await client.walmart.sellerProducts({ seller_id: "101480084", page: 2 });
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    expect(call[0]).toBe("https://api.scavio.dev/api/v1/walmart/seller-products");
+    expect(JSON.parse((call[1] as RequestInit).body as string)).toEqual({ seller_id: "101480084", page: 2 });
+  });
+
+  it("suggestions sends query to /api/v1/walmart/suggestions", async () => {
+    await client.walmart.suggestions({ query: "air fry" });
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    expect(call[0]).toBe("https://api.scavio.dev/api/v1/walmart/suggestions");
+    expect(JSON.parse((call[1] as RequestInit).body as string)).toEqual({ query: "air fry" });
+  });
+
+  it("categories sends an empty body to /api/v1/walmart/categories", async () => {
+    await client.walmart.categories();
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    expect(call[0]).toBe("https://api.scavio.dev/api/v1/walmart/categories");
+    expect(JSON.parse((call[1] as RequestInit).body as string)).toEqual({});
+  });
 });
