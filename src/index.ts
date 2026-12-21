@@ -3165,6 +3165,7 @@ export type {
   EbaySearchOptions,
   EbayProductOptions,
   EbaySellerOptions,
+  EbaySellerFeedbackOptions,
 } from "./namespaces/ebay.js";
 export type {
   TargetSearchOptions,

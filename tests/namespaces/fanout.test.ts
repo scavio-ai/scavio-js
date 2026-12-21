@@ -42,6 +42,7 @@ const ENDPOINTS: Row[] = [
   ["ebay", "search", { query: "x1" }, "/api/v1/ebay/search"],
   ["ebay", "product", { item_id: "x1" }, "/api/v1/ebay/product"],
   ["ebay", "seller", { seller: "x1" }, "/api/v1/ebay/seller"],
+  ["ebay", "sellerFeedback", { seller: "x1", sort: "recent", limit: 200 }, "/api/v1/ebay/seller-feedback"],
   ["target", "search", { keyword: "x1" }, "/api/v1/target/search"],
   ["target", "category", { category_id: "x1" }, "/api/v1/target/category"],
   ["target", "product", { tcin: "x1" }, "/api/v1/target/product"],
@@ -124,7 +125,7 @@ describe("fanout namespaces", () => {
   });
 
   it("covers every fanout endpoint", () => {
-    expect(ENDPOINTS).toHaveLength(93);
+    expect(ENDPOINTS).toHaveLength(94);
   });
 
   for (const [ns, method, args, path] of ENDPOINTS) {

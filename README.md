@@ -13331,6 +13331,7 @@ await client.ebay.search({ query: "airpods pro", sold: true, per_page: 120 });
 await client.ebay.search({ seller: "musicmagpie" });  // no keyword needed
 await client.ebay.product({ item_id: "126543210987" });
 await client.ebay.seller({ seller: "musicmagpie" });
+await client.ebay.sellerFeedback({ seller: "musicmagpie", sort: "recent", include_automated: false, limit: 200 });
 ```
 
 1 credit per call. `sold: true` searches completed listings that actually sold —

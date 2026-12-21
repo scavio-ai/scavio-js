@@ -96,6 +96,24 @@ export interface EbaySellerOptions {
   [key: string]: unknown;
 }
 
+export interface EbaySellerFeedbackOptions {
+  /** eBay username as it appears in ebay.com/usr/<name>. */
+  seller: string;
+  /** Received as a seller (default), received as a buyer, or all received. */
+  role?: "seller" | "buyer" | "all";
+  /** relevant (default, eBay's order) or recent (newest first). */
+  sort?: "relevant" | "recent";
+  /** Only feedback left in the last 1, 6 or 12 months. Defaults to all. */
+  period?: "all" | "1m" | "6m" | "12m";
+  /** Include eBay's automated positive feedback. Defaults to true. */
+  include_automated?: boolean;
+  /** Results page, 1-based. */
+  page?: number;
+  /** Feedback per page: 25 (default), 50, 100 or 200. */
+  limit?: 25 | 50 | 100 | 200;
+  [key: string]: unknown;
+}
+
 export class EbayNamespace {
   constructor(private client: Scavio) {}
 
@@ -144,5 +162,22 @@ export class EbayNamespace {
     options: EbaySellerOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/ebay/seller", options);
+  }
+
+  /**
+   * A member's feedback profile, a page at a time: feedback score, 12-month
+   * positive percentage, positive / neutral / negative counts for 1, 6 and 12
+   * months, detailed seller ratings, and each feedback with its rating,
+   * comment, item, price, masked buyer and verified-purchase flag.
+   *
+   * Page with `page`; `total_pages` and `has_next_page` say how far it goes at
+   * the `limit` asked for.
+   *
+   * Costs 1 credit per page.
+   */
+  async sellerFeedback(
+    options: EbaySellerFeedbackOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/ebay/seller-feedback", options);
   }
 }
