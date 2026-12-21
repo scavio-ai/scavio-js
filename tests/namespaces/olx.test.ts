@@ -33,6 +33,8 @@ const ENDPOINTS: Row[] = [
   ["search", { query: "velosiped", country: "uz", language: "uz" }, "/api/v1/olx/search"],
   ["offer", { offer_id: "1107557408" }, "/api/v1/olx/offer"],
   ["offer", { offer_id: 402863292, country: "kz", language: "kk" }, "/api/v1/olx/offer"],
+  ["search", { query: "iphone 13", country: "br", state: "sp", sort: "newest" }, "/api/v1/olx/search"],
+  ["offer", { offer_id: "1559427182", country: "br" }, "/api/v1/olx/offer"],
   ["seller", { user_id: "2547532895" }, "/api/v1/olx/seller"],
   ["sellerAds", { user_id: 2547532895, sort: "price_low_to_high", country: "ro" }, "/api/v1/olx/seller-ads"],
   ["filters", { category_id: 14, region_id: 2, query: "mieszkanie" }, "/api/v1/olx/filters"],

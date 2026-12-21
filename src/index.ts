@@ -4000,6 +4000,8 @@ export type {
 } from "./namespaces/allegro.js";
 export type {
   OlxCountry,
+  OlxSearchCountry,
+  OlxBrState,
   OlxFiltersCountry,
   OlxLanguage,
   OlxSort,

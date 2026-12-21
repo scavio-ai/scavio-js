@@ -1,8 +1,9 @@
 import type { Scavio } from "../client.js";
 
-// OLX: 9 endpoints, OLX Europe only (olx.pl, plus olx.ro, olx.pt, olx.bg,
-// olx.ua, olx.kz and olx.uz), 1 credit each. OLX Brasil, olx.in and other
-// OLX-branded sites are not covered.
+// OLX: 9 endpoints on OLX Europe (olx.pl, plus olx.ro, olx.pt, olx.bg,
+// olx.ua, olx.kz and olx.uz), 1 credit each; search() and offer() also on
+// OLX Brasil (country "br", olx.com.br). olx.in and other OLX-branded sites
+// are not covered.
 //
 // Every endpoint takes country (pl when omitted on the server); filters() and
 // similar() are pl, ro, pt, bg and ua only. language is kz / uz only (kk on
@@ -26,6 +27,14 @@ export const OLX_TIMEOUT = 120_000;
  * currency.
  */
 export type OlxCountry = "pl" | "ro" | "pt" | "bg" | "ua" | "kz" | "uz";
+
+/** search() and offer() also take br (olx.com.br, BRL, Portuguese). */
+export type OlxSearchCountry = OlxCountry | "br";
+
+/** Brazilian state codes for search() on br. */
+export type OlxBrState =
+  | "ac" | "al" | "am" | "ap" | "ba" | "ce" | "df" | "es" | "go" | "ma" | "mg" | "ms" | "mt" | "pa"
+  | "pb" | "pe" | "pi" | "pr" | "rj" | "rn" | "ro" | "rr" | "rs" | "sc" | "se" | "sp" | "to";
 
 /** The markets filters() and similar() serve: not kz or uz. */
 export type OlxFiltersCountry = Exclude<OlxCountry, "kz" | "uz">;
@@ -88,8 +97,16 @@ export interface OlxGridOptions {
   include_promoted?: boolean;
 }
 
-/** Pass query, category_id or both. */
-export interface OlxSearchOptions extends OlxGridOptions {
+/**
+ * Pass query, category_id or both. On country "br" (OLX Brasil) query is
+ * required and only query, page (1 to 100, 50 ads a page), sort, min_price,
+ * max_price and state apply; the server refuses the other fields there.
+ */
+export interface OlxSearchOptions extends Omit<OlxGridOptions, "country"> {
+  /** pl (default), ro, pt, bg, ua, kz, uz or br (OLX Brasil). */
+  country?: OlxSearchCountry;
+  /** br only: ads in one Brazilian state, e.g. "sp". Without it, all of Brazil. */
+  state?: OlxBrState;
   /** Search keywords, in any language, e.g. "iphone". A query with no exact match returns the closest ads. */
   query?: string;
   /** Search inside one category: categories[].id of categories() or an item's category_id, e.g. 84 = cars on olx.pl. */
@@ -101,10 +118,10 @@ export interface OlxSearchOptions extends OlxGridOptions {
 export interface OlxOfferOptions {
   /** An OLX ad id: items[].id of a search, e.g. "1107557408". */
   offer_id?: string | number;
-  /** An OLX ad link on any of the seven sites. Alternative to offer_id. */
+  /** An OLX ad link on any of the seven sites or on olx.com.br (br implied). Alternative to offer_id. */
   url?: string;
-  /** pl (default), ro, pt, bg, ua, kz or uz. */
-  country?: OlxCountry;
+  /** pl (default), ro, pt, bg, ua, kz, uz or br (OLX Brasil). */
+  country?: OlxSearchCountry;
   /** kz and uz only: kk (Kazakh) on kz or uz (Uzbek) on uz; both default to ru (Russian). */
   language?: OlxLanguage;
   [key: string]: unknown;
@@ -199,6 +216,8 @@ export class OlxNamespace {
    * reaches 1000 ads), total_capped, total_pages, page, page_size,
    * has_next_page, count, promoted_count, sort, applied_filters, country,
    * language and currency. No phone numbers, emails or private names.
+   * On br (OLX Brasil) items carry location (city, district, state),
+   * listed_at, photo_count and no seller.
    *
    * Costs 1 credit.
    */
@@ -214,6 +233,10 @@ export class OlxNamespace {
    * is_job and the seller (id, is_business, business_name for business
    * sellers, member_since). An ad that does not exist and an ad that has
    * ended answer the same 404 ("not found or no longer active", charged).
+   * On br (OLX Brasil, ad number or olx.com.br link) it adds pix_price,
+   * seller_pays_shipping, video_count, seller sales_count and
+   * average_dispatch_time, and on car ads vehicle (fipe_price and
+   * olx_price_reference: min, p25, median, p75, max, count).
    *
    * Costs 1 credit.
    */
