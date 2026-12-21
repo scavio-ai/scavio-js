@@ -36,6 +36,10 @@ const ENDPOINTS: Row[] = [
     180_000,
   ],
   ["alibaba", "product", { product_id: "11000028381310" }, A + "product", 180_000],
+  ["alibaba", "buyingRequests", { query: "led strip", country: "US", posted_within: "3d", sort: "newest", page: 2 }, A + "buying-requests", 180_000],
+  ["alibaba", "buyingRequest", { buying_request_id: "ID1VgqCSCuuC9axASlReOqEHKvKNUcFsj4BvVlRL8QKfZNZ6Q1zSzroJ9bgasHe8pcx" }, A + "buying-request", 180_000],
+  ["alibaba", "shipping", { product_id: "1601691744495" }, A + "shipping", 180_000],
+  ["alibaba", "related", { url: "https://www.alibaba.com/product-detail/_1601603779705.html" }, A + "related", 180_000],
   ["alibaba", "product", { url: "https://www.alibaba.com/product-detail/_11000028381310.html", currency: "GBP" }, A + "product", 180_000],
   ["alibaba", "suppliers", { query: "led strip lights", page: 2 }, A + "suppliers", 180_000],
   ["alibaba", "supplier", { supplier: "coxo" }, A + "supplier", 180_000],
@@ -103,7 +107,7 @@ describe("batch 11 namespaces: alibaba, alibaba1688, mercato", () => {
         .filter((m) => m !== "constructor" && m !== "post")
         .sort();
     expect(methods("alibaba")).toEqual(
-      ["category", "product", "search", "suggestions", "supplier", "supplierProducts", "suppliers"],
+      ["buyingRequest", "buyingRequests", "category", "product", "related", "search", "shipping", "suggestions", "supplier", "supplierProducts", "suppliers"],
     );
     expect(methods("alibaba1688")).toEqual(["product", "productReviews", "search"]);
     expect(methods("mercato")).toEqual([

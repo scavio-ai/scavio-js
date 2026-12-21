@@ -7005,10 +7005,14 @@ variants with stock per ships-from location, specs, certifications and the
 supplier's business metrics. `language` picks one of 16 display languages over
 the same catalogue and `currency` one of 10 display currencies; suppliers set
 prices in USD and every `*_usd` field keeps that price. `category` is shown in
-USD only. Not covered: review text, top-ranking and deals pages, and image
-search. 7 endpoints on `client.alibaba` (new in 0.118.0): `search`,
-`product`, `suppliers`, `supplier`, `supplierProducts`, `category`,
-`suggestions`. See the [docs](https://scavio.dev/docs/alibaba-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+USD only. New in 0.138.0: `buyingRequests` and `buyingRequest` read the
+Request for Quotation board (what buyers ask suppliers to quote on; never the
+buyer's name), `shipping` the shipping line a US buyer sees, and `related` the
+products recommended on a product's page (shown by the site without an id).
+Not covered: review text, top-ranking and deals pages, and image search. 11
+endpoints on `client.alibaba` (new in 0.118.0): `search`, `product`,
+`suppliers`, `supplier`, `supplierProducts`, `category`, `suggestions`,
+`buyingRequests`, `buyingRequest`, `shipping`, `related`. See the [docs](https://scavio.dev/docs/alibaba-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
 
 - Credits: 1 per call. `credits_used` in the response is what was charged.
 
@@ -7021,6 +7025,10 @@ console.log(item.data.trade_price_type, item.data.unit, item.data.moq, item.data
 for (const t of item.data.price.tiers) console.log(t.min_quantity, t.max_quantity, t.unit_price);
 const shop = (await client.alibaba.supplier({ supplier: item.data.supplier.shop_host })) as any;
 console.log(shop.data.years_on_platform, shop.data.performance.on_time_dispatch_rate);
+const rfqs = (await client.alibaba.buyingRequests({ query: "led strip", country: "US", sort: "newest" })) as any;
+for (const rq of rfqs.data.items.slice(0, 3)) console.log(rq.title, rq.quantity, rq.quotes_left, rq.posted);
+const ship = (await client.alibaba.shipping({ product_id: "1601691744495" })) as any;
+console.log(ship.data.method, ship.data.fee, ship.data.delivery);
 ```
 
 Captured 2026-12-02: "led strip lights" matched 311,878 products (48 a page).

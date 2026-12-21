@@ -1443,6 +1443,10 @@ export type {
   AlibabaSupplierProductsOptions,
   AlibabaCategoryOptions,
   AlibabaSuggestionsOptions,
+  AlibabaPostedWithin,
+  AlibabaBuyingRequestsOptions,
+  AlibabaBuyingRequestOptions,
+  AlibabaProductRefOptions,
 } from "./namespaces/alibaba.js";
 export { Alibaba1688Namespace, ALIBABA1688_TIMEOUT } from "./namespaces/alibaba1688.js";
 export type {
