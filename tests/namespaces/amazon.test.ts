@@ -141,4 +141,24 @@ describe("AmazonNamespace", () => {
     const call = vi.mocked(fetch).mock.calls[0]!;
     expect((call[1] as RequestInit).body).toBeUndefined();
   });
+
+  it.each([
+    ["bestsellers", { category: "electronics", list: "new_releases", page: 2 }, "bestsellers"],
+    ["categories", { category: "502394", country: "de" }, "categories"],
+    ["category", { node_id: "502394", page: 3 }, "category"],
+    ["seller", { seller_id: "A17MC6HOH9AVE6" }, "seller"],
+    ["sellerProducts", { seller_id: "A17MC6HOH9AVE6", page: 2 }, "seller-products"],
+    ["suggestions", { query: "air fry" }, "suggestions"],
+  ] as const)("%s posts its options to /api/v1/amazon/%s", async (method, body, path) => {
+    await (client.amazon as any)[method](body);
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    expect(call[0]).toBe(`https://api.scavio.dev/api/v1/amazon/${path}`);
+    expect(JSON.parse((call[1] as RequestInit).body as string)).toEqual(body);
+  });
+
+  it("bestsellers with no options asks for the top level", async () => {
+    await client.amazon.bestsellers();
+    const call = vi.mocked(fetch).mock.calls[0]!;
+    expect(JSON.parse((call[1] as RequestInit).body as string)).toEqual({});
+  });
 });

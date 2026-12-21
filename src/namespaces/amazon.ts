@@ -76,6 +76,56 @@ export interface AmazonOffersOptions {
   [key: string]: unknown;
 }
 
+/** Marketplace for the pages below: every Amazon marketplace except "cn"
+ *  (suggestions also not "in"; seller is "us" only). Defaults to "us". */
+type AmazonPageCountry = string;
+
+export interface AmazonBestsellersOptions {
+  /** Department slug ("electronics") or node id ("502394"), as returned in
+   *  `subcategories[].category`. Omit for the top level. */
+  category?: string;
+  /** "bestsellers" (default) or "new_releases". */
+  list?: "bestsellers" | "new_releases";
+  /** 1 (ranks 1-50, default) or 2 (ranks 51-100). */
+  page?: 1 | 2;
+  country?: AmazonPageCountry;
+}
+
+export interface AmazonCategoriesOptions {
+  /** Department slug or node id. Omit for the department list. */
+  category?: string;
+  country?: AmazonPageCountry;
+}
+
+export interface AmazonCategoryOptions {
+  /** Browse node id, e.g. "502394", from `categories()`. */
+  node_id: string;
+  /** Results page, 1-based, up to 400. */
+  page?: number;
+  country?: AmazonPageCountry;
+}
+
+export interface AmazonSellerOptions {
+  /** Amazon seller id, e.g. "A17MC6HOH9AVE6". */
+  seller_id: string;
+  /** "us" only. */
+  country?: "us";
+}
+
+export interface AmazonSellerProductsOptions {
+  /** Amazon seller id, e.g. "A17MC6HOH9AVE6". */
+  seller_id: string;
+  /** Results page, 1-based, up to 400. */
+  page?: number;
+  country?: AmazonPageCountry;
+}
+
+export interface AmazonSuggestionsOptions {
+  /** What a shopper has typed so far, 1-100 characters. */
+  query: string;
+  country?: AmazonPageCountry;
+}
+
 export class AmazonNamespace {
   constructor(private client: Scavio) {}
 
@@ -106,6 +156,51 @@ export class AmazonNamespace {
       query: asin,
       ...rest,
     });
+  }
+
+  /** Best Sellers or New Releases for a category: 50 ranks a page, 2 pages.
+   *  Ranks 31-50 of a page carry asin and rank only (Amazon renders them as you
+   *  scroll). Without a category: the top-level sections and the departments. */
+  async bestsellers(
+    options: AmazonBestsellersOptions = {},
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/amazon/bestsellers", options);
+  }
+
+  /** One level of the category tree, with node ids for `category()` and
+   *  `bestsellers()`. */
+  async categories(
+    options: AmazonCategoriesOptions = {},
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/amazon/categories", options);
+  }
+
+  /** Products in a browse node, a page at a time. */
+  async category(
+    options: AmazonCategoryOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/amazon/category", options);
+  }
+
+  /** A marketplace seller's profile: ratings for 30 days, 90 days, 12 months
+   *  and lifetime, the star breakdown and the latest 5 feedback entries.
+   *  amazon.com only. */
+  async seller(options: AmazonSellerOptions): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/amazon/seller", options);
+  }
+
+  /** A seller's storefront, a page at a time. */
+  async sellerProducts(
+    options: AmazonSellerProductsOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/amazon/seller-products", options);
+  }
+
+  /** The completions Amazon's search box offers for a partial term. */
+  async suggestions(
+    options: AmazonSuggestionsOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v1/amazon/suggestions", options);
   }
 
   /** Supported Amazon marketplaces, as `domains` and `countries`. `languages`

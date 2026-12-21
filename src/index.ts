@@ -3000,6 +3000,12 @@ export type {
   AmazonSearchOptions,
   AmazonProductOptions,
   AmazonOffersOptions,
+  AmazonBestsellersOptions,
+  AmazonCategoriesOptions,
+  AmazonCategoryOptions,
+  AmazonSellerOptions,
+  AmazonSellerProductsOptions,
+  AmazonSuggestionsOptions,
 } from "./namespaces/amazon.js";
 export type {
   WalmartSearchOptions,

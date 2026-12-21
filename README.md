@@ -510,6 +510,17 @@ await client.amazon.offers({ asin: "B09V3KXJPB", seller: "amazon", max_price: 50
 
 // Supported marketplaces (no API key required)
 await client.amazon.options();
+
+// Best Sellers / New Releases top 100 (0.135.0): 50 ranks a page, page 1-2.
+await client.amazon.bestsellers({ category: "electronics", list: "new_releases" });
+// One level of the category tree, then the products in a node.
+await client.amazon.categories({ category: "electronics" });
+await client.amazon.category({ node_id: "502394", page: 2 });
+// A seller's ratings by period (amazon.com), then their storefront.
+await client.amazon.seller({ seller_id: "A17MC6HOH9AVE6" });
+await client.amazon.sellerProducts({ seller_id: "A17MC6HOH9AVE6", page: 2 });
+// Search-box completions for a partial term.
+await client.amazon.suggestions({ query: "air fry" });
 ```
 
 There is no sort parameter: the marketplace was verified to ignore every sort
