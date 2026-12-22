@@ -1,4 +1,5 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
 // Douyin, 27 endpoints. Options and docs mirror the API's own request schemas.
 
@@ -18,8 +19,11 @@ export interface DouyinHashtagVideosOptions {
 }
 
 export interface DouyinHomeFeedOptions {
-  count?: number;
-  refresh_index?: number;
+  /**
+   * max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  max_cursor?: string;
   [key: string]: unknown;
 }
 
@@ -34,48 +38,53 @@ export interface DouyinLiveRoomOptions {
 }
 
 export interface DouyinMusicOptions {
-  /** Music id */
+  /** Music id (e.g. "7436614219480435506"). */
   music_id: string;
   [key: string]: unknown;
 }
 
 export interface DouyinMusicVideosOptions {
+  /** Music id. */
   music_id: string;
-  cursor?: number;
-  count?: number;
+  /**
+   * max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
 export interface DouyinRelatedOptions {
+  /** Video id (e.g. "7436613508646702348"). */
   aweme_id: string;
+  /** Most videos to return. */
   count?: number;
-  refresh_index?: number;
   [key: string]: unknown;
 }
 
 export interface DouyinResolveUserIdOptions {
-  /** A Douyin URL */
+  /** A Douyin profile link, full or v.douyin.com short link. */
   url: string;
   [key: string]: unknown;
 }
 
 export interface DouyinResolveVideoIdOptions {
-  /** A Douyin URL */
+  /**
+   * A Douyin video link, full or v.douyin.com short link (e.g.
+   * "https://www.douyin.com/video/7436613508646702348").
+   */
   url: string;
   [key: string]: unknown;
 }
 
 export interface DouyinSearchOptions {
-  /** Search keyword */
+  /** Search keyword (e.g. "美食"). */
   keyword: string;
-  /** Pagination offset from a previous response */
-  offset?: number;
-  /** Page number, from 1 */
-  page?: number;
-  /** Pagination cursor from a previous response */
-  cursor?: number;
-  /** Search id from a previous response, for pagination */
-  search_id?: string;
+  /**
+   * cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
@@ -102,16 +111,13 @@ export interface DouyinSearchLiveOptions {
 }
 
 export interface DouyinSearchMusicOptions {
-  /** Search keyword */
+  /** Search keyword (e.g. "美食"). */
   keyword: string;
-  /** Pagination offset from a previous response */
-  offset?: number;
-  /** Page number, from 1 */
-  page?: number;
-  /** Pagination cursor from a previous response */
-  cursor?: number;
-  /** Search id from a previous response, for pagination */
-  search_id?: string;
+  /**
+   * cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
@@ -130,20 +136,18 @@ export interface DouyinSearchUsersOptions {
 }
 
 export interface DouyinSearchVideosOptions {
-  /** Search keyword */
+  /** Search keyword (e.g. "美食"). */
   keyword: string;
-  /** Pagination offset from a previous response */
-  offset?: number;
-  /** Page number, from 1 */
-  page?: number;
-  /** Pagination cursor from a previous response */
-  cursor?: number;
-  /** Search id from a previous response, for pagination */
-  search_id?: string;
+  /**
+   * cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
 export interface DouyinTrendingOptions {
+
   [key: string]: unknown;
 }
 
@@ -177,43 +181,55 @@ export interface DouyinUserLiveOptions {
 }
 
 export interface DouyinUserPostsOptions {
+  /** User sec_user_id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0"). */
   sec_user_id: string;
-  /** Pagination cursor from a previous response */
+  /**
+   * max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
   max_cursor?: string;
-  count?: number;
   [key: string]: unknown;
 }
 
 export interface DouyinUserProfileOptions {
-  /** User sec_user_id */
+  /** User sec_user_id (e.g. "MS4wLjABAAAAPCnTQLqza4Xqu-uO7KZHcKuILkO7RRz2oapyOC04AQ0"). */
   sec_user_id: string;
   [key: string]: unknown;
 }
 
 export interface DouyinVideoOptions {
-  /** Video id */
+  /** Video id (e.g. "7436613508646702348"). */
   aweme_id: string;
   [key: string]: unknown;
 }
 
 export interface DouyinVideoByShareUrlOptions {
-  /** A douyin.com or v.douyin.com share link */
+  /** A douyin.com or v.douyin.com share link (e.g. "https://v.douyin.com/v1zNJi__Teg/"). */
   share_url: string;
   [key: string]: unknown;
 }
 
 export interface DouyinVideoCommentRepliesOptions {
+  /** Video id (e.g. "7436613508646702348"). */
   aweme_id: string;
+  /** Comment id. */
   comment_id: string;
-  cursor?: number;
-  count?: number;
+  /**
+   * cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
 export interface DouyinVideoCommentsOptions {
+  /** Video id (e.g. "7436613508646702348"). */
   aweme_id: string;
-  cursor?: number;
-  count?: number;
+  /**
+   * cursor from the previous response, sent with the same parameters (search: within 1 hour, other
+   * lists: within 24 hours).
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
@@ -230,6 +246,10 @@ export class DouyinNamespace {
     return this.client._post(`/api/v1/douyin/${endpoint}`, options);
   }
 
+  private sendV2(endpoint: string, options: object): Promise<Record<string, unknown>> {
+    return this.client._post(`/api/v2/douyin/${endpoint}`, options, undefined, SOCIAL_TIMEOUT);
+  }
+
   /** Details for a hashtag. Costs 1 credit. */
   async hashtag(options: DouyinHashtagOptions): Promise<Record<string, unknown>> {
     return this.send("hashtag", options);
@@ -240,9 +260,9 @@ export class DouyinNamespace {
     return this.send("hashtag/videos", options);
   }
 
-  /** The recommended home feed. Costs 1 credit. */
+  /** The recommended home feed. 1 credit; nothing found is free. */
   async homeFeed(options: DouyinHomeFeedOptions = {}): Promise<Record<string, unknown>> {
-    return this.send("home-feed", options);
+    return this.sendV2("home-feed", options);
   }
 
   /** Live room detail by web_rid: title, status, viewer count, stream URLs and anchor. Costs 1 credit. */
@@ -250,34 +270,34 @@ export class DouyinNamespace {
     return this.send("live/room", options);
   }
 
-  /** Details for a sound. Costs 1 credit. */
+  /** Details for a sound. 1 credit; nothing found is free. */
   async music(options: DouyinMusicOptions): Promise<Record<string, unknown>> {
-    return this.send("music", options);
+    return this.sendV2("music", options);
   }
 
-  /** Videos using a sound. Costs 1 credit. */
+  /** Videos using a sound. 1 credit; nothing found is free. */
   async musicVideos(options: DouyinMusicVideosOptions): Promise<Record<string, unknown>> {
-    return this.send("music/videos", options);
+    return this.sendV2("music/videos", options);
   }
 
-  /** Videos recommended alongside a given video. Costs 1 credit. */
+  /** Videos recommended alongside a given video. 1 credit; nothing found is free. */
   async related(options: DouyinRelatedOptions): Promise<Record<string, unknown>> {
-    return this.send("related", options);
+    return this.sendV2("related", options);
   }
 
-  /** Extract a user sec_user_id from a Douyin URL. Costs 1 credit. */
+  /** Extract a user sec_user_id from a Douyin URL. 1 credit; nothing found is free. */
   async resolveUserId(options: DouyinResolveUserIdOptions): Promise<Record<string, unknown>> {
-    return this.send("resolve/user-id", options);
+    return this.sendV2("resolve/user-id", options);
   }
 
-  /** Extract a video id from a Douyin URL. Costs 1 credit. */
+  /** Extract a video id from a Douyin URL. 1 credit; nothing found is free. */
   async resolveVideoId(options: DouyinResolveVideoIdOptions): Promise<Record<string, unknown>> {
-    return this.send("resolve/video-id", options);
+    return this.sendV2("resolve/video-id", options);
   }
 
-  /** General keyword search. Costs 10 credits. */
+  /** Keyword search over videos. 10 credits; nothing found is free. */
   async search(options: DouyinSearchOptions): Promise<Record<string, unknown>> {
-    return this.send("search", options);
+    return this.sendV2("search", options);
   }
 
   /** Search hashtags by keyword. Costs 10 credits. */
@@ -293,9 +313,9 @@ export class DouyinNamespace {
     return this.send("search/live", options);
   }
 
-  /** Search sounds by keyword. Costs 10 credits. */
+  /** Search sounds by keyword. 10 credits; nothing found is free. */
   async searchMusic(options: DouyinSearchMusicOptions): Promise<Record<string, unknown>> {
-    return this.send("search/music", options);
+    return this.sendV2("search/music", options);
   }
 
   /** Search users by keyword. Costs 10 credits. */
@@ -303,14 +323,14 @@ export class DouyinNamespace {
     return this.send("search/users", options);
   }
 
-  /** Search videos by keyword. Costs 10 credits. */
+  /** Search videos by keyword. 10 credits; nothing found is free. */
   async searchVideos(options: DouyinSearchVideosOptions): Promise<Record<string, unknown>> {
-    return this.send("search/videos", options);
+    return this.sendV2("search/videos", options);
   }
 
-  /** The current hot search board. Costs 1 credit. */
+  /** The current hot search board. 1 credit; nothing found is free. */
   async trending(options: DouyinTrendingOptions = {}): Promise<Record<string, unknown>> {
-    return this.send("trending", options);
+    return this.sendV2("trending", options);
   }
 
   /** A user's followers. Costs 1 credit. */
@@ -333,34 +353,34 @@ export class DouyinNamespace {
     return this.send("user/live", options);
   }
 
-  /** A user's published videos. Costs 1 credit. */
+  /** A user's published videos, about 20 a page. 1 credit; nothing found is free. */
   async userPosts(options: DouyinUserPostsOptions): Promise<Record<string, unknown>> {
-    return this.send("user/posts", options);
+    return this.sendV2("user/posts", options);
   }
 
-  /** Profile details for a user. Costs 1 credit. */
+  /** Profile details for a user. 1 credit; nothing found is free. */
   async userProfile(options: DouyinUserProfileOptions): Promise<Record<string, unknown>> {
-    return this.send("user/profile", options);
+    return this.sendV2("user/profile", options);
   }
 
-  /** Full detail for a single video by id. Costs 1 credit. */
+  /** Full detail for a single video by id. 1 credit; nothing found is free. */
   async video(options: DouyinVideoOptions): Promise<Record<string, unknown>> {
-    return this.send("video", options);
+    return this.sendV2("video", options);
   }
 
-  /** Resolve a share link to its video detail. Costs 1 credit. */
+  /** Resolve a share link to its video detail. 1 credit; nothing found is free. */
   async videoByShareUrl(options: DouyinVideoByShareUrlOptions): Promise<Record<string, unknown>> {
-    return this.send("video/by-share-url", options);
+    return this.sendV2("video/by-share-url", options);
   }
 
-  /** Replies under a comment. Costs 1 credit. */
+  /** Replies under a comment, up to 20 a page. 1 credit; nothing found is free. */
   async videoCommentReplies(options: DouyinVideoCommentRepliesOptions): Promise<Record<string, unknown>> {
-    return this.send("video/comment-replies", options);
+    return this.sendV2("video/comment-replies", options);
   }
 
-  /** Top-level comments on a video. Costs 1 credit. */
+  /** Top-level comments on a video, up to 20 a page. 1 credit; nothing found is free. */
   async videoComments(options: DouyinVideoCommentsOptions): Promise<Record<string, unknown>> {
-    return this.send("video/comments", options);
+    return this.sendV2("video/comments", options);
   }
 
   /** Play, like, share and download counts for one or more videos. Costs 1 credit. */

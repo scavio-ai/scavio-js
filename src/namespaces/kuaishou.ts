@@ -1,20 +1,14 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
-// Kuaishou (China) - kuaishou.com. This is NOT Kwai international: kwai.com
-// ids and links are not served by the source site and come back as an empty envelope,
-// so keep kwai.com URLs out of every call here.
+// Kuaishou in China (kuaishou.com), not Kwai: kwai.com ids and links are not served.
 //
-// CREDITS ARE PER-ENDPOINT, not a platform constant. profile costs 10,
-// video costs 2, videosBatch costs 40, the four search endpoints cost 10 each,
-// and everything else costs 1. Each method's own cost is on its JSDoc - read
-// it before looping, because the spread between the cheapest and the dearest
-// call is 40x.
+// search, searchVideos, searchUsers, userPosts, userLive, video and trending call /api/v2/kuaishou and
+// answer in one schema; nothing found is free there. profile, userResolve, videoComments, commentReplies,
+// videosBatch, searchLive and tagFeed have no v2 and stay on v1.
 //
-// videosBatch is hard-capped at 20 photo ids for that reason.
-//
-// Errors: Kuaishou hides failed calls inside HTTP 200 bodies; the API
-// detects those and surfaces them as 502. A missing or invalid identifier is
-// 422. There is no 400, no 404 and no 503 on this platform.
+// Credits are per endpoint: profile and the searches cost 10, video 2, videosBatch 40, the rest 1.
+// videosBatch takes at most 20 photo ids.
 
 export interface KuaishouProfileOptions {
   /** Kuaishou numeric user id, e.g. "5518803932". */
@@ -23,15 +17,18 @@ export interface KuaishouProfileOptions {
 }
 
 export interface KuaishouUserPostsOptions {
-  /** Kuaishou numeric user id. */
+  /** The account's user id: the 3x... id or the numeric id (e.g. "3xhvdbqizd2mpqq"). */
   user_id: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
   [key: string]: unknown;
 }
 
 export interface KuaishouUserLiveOptions {
-  /** Kuaishou numeric user id. */
+  /** The numeric user id, as search/users and trending return it (e.g. "40300058"). */
   user_id: string;
   [key: string]: unknown;
 }
@@ -48,9 +45,12 @@ export interface KuaishouUserResolveOptions {
 
 /** A video reference: the photo id, or a Kuaishou URL. One of the two. */
 export interface KuaishouVideoOptions {
-  /** Photo (video) id, e.g. "3xtdqvdnqd3psuc". */
+  /** The video id: 3x... or numeric (e.g. "3xtdqvdnqd3psuc"). */
   photo_id?: string;
-  /** A kuaishou.com or v.kuaishou.com video URL, as an alternative to photo_id. */
+  /**
+   * A kuaishou.com video link, instead of photo_id (e.g.
+   * "https://www.kuaishou.com/short-video/3xyfdezjct3snck").
+   */
   url?: string;
   [key: string]: unknown;
 }
@@ -84,7 +84,10 @@ export interface KuaishouVideosBatchOptions {
 export interface KuaishouSearchOptions {
   /** Search keyword (1-200 characters). */
   keyword: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -92,7 +95,10 @@ export interface KuaishouSearchOptions {
 export interface KuaishouSearchVideosOptions {
   /** Search keyword (1-200 characters). */
   keyword: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -100,7 +106,10 @@ export interface KuaishouSearchVideosOptions {
 export interface KuaishouSearchUsersOptions {
   /** Search keyword (1-200 characters). */
   keyword: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -122,8 +131,8 @@ export interface KuaishouTagFeedOptions {
 }
 
 export interface KuaishouTrendingOptions {
-  /** Which leaderboard to read (default "hot"). */
-  board?: "hot" | "live" | "shopping" | "brand" | "music";
+  /** Which leaderboard to read (default hot). */
+  board?: "hot" | "live" | "shopping" | "brand";
   [key: string]: unknown;
 }
 
@@ -143,25 +152,26 @@ export class KuaishouNamespace {
   }
 
   /**
-   * A user's top posts. Advance with the previous response's `next_cursor`.
-   *
-   * Costs 1 credit per page.
+   * An account's videos, newest first, 20 per page. Each video has its id, link, description, time,
+   * duration, view and like counts, cover, play link and author; comment and share counts come from the
+   * video endpoint only. The author carries follower and video counts. 1 credit per page. Nothing found,
+   * refused inputs and failed calls are free.
    */
   async userPosts(
     options: KuaishouUserPostsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/user/posts", options);
+    return this.client._post("/api/v2/kuaishou/user/posts", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * A user's current live-stream status.
-   *
-   * Costs 1 credit.
+   * Whether a Kuaishou account is live right now, with its live stream id, whether it is a shopping
+   * stream, and the account's name, bio and avatar. 1 credit. Nothing found, refused inputs and failed
+   * calls are free.
    */
   async userLive(
     options: KuaishouUserLiveOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/user/live", options);
+    return this.client._post("/api/v2/kuaishou/user/live", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -178,15 +188,14 @@ export class KuaishouNamespace {
   }
 
   /**
-   * A single video, addressed by `photo_id` or by its Kuaishou `url`.
-   * Sending neither returns 422.
-   *
-   * Costs 2 credits.
+   * One Kuaishou video by id or link: description, time, duration, view, like, comment and share counts,
+   * cover, play link and author. play_url is a signed file link that expires. 2 credits. Nothing found,
+   * refused inputs and failed calls are free.
    */
   async video(
     options: KuaishouVideoOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/video", options);
+    return this.client._post("/api/v2/kuaishou/video", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -226,37 +235,38 @@ export class KuaishouNamespace {
   }
 
   /**
-   * Mixed-result search across Kuaishou. Advance with the previous response's
-   * `next_cursor`.
-   *
-   * Costs 10 credits per page.
+   * Search Kuaishou by keyword: up to 20 videos per page. Each video has its id, link, description,
+   * time, duration, view and like counts, cover, play link and author; comment and share counts come
+   * from the video endpoint only. 10 credits per page. Nothing found, refused inputs and failed calls
+   * are free.
    */
   async search(
     options: KuaishouSearchOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/search", options);
+    return this.client._post("/api/v2/kuaishou/search", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Video search results. Advance with the previous response's `next_cursor`.
-   *
-   * Costs 10 credits per page.
+   * Search Kuaishou videos by keyword, up to 20 per page. Each video has its id, link, description,
+   * time, duration, view and like counts, cover, play link and author; comment and share counts come
+   * from the video endpoint only. 10 credits per page. Nothing found, refused inputs and failed calls
+   * are free.
    */
   async searchVideos(
     options: KuaishouSearchVideosOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/search/videos", options);
+    return this.client._post("/api/v2/kuaishou/search/videos", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * User search results. Advance with the previous response's `next_cursor`.
-   *
-   * Costs 10 credits per page.
+   * Search Kuaishou accounts by keyword: numeric user id, Kuaishou id, name, bio, gender, verified flag
+   * and follower count. Up to 30 per page. 10 credits per page. Nothing found, refused inputs and failed
+   * calls are free.
    */
   async searchUsers(
     options: KuaishouSearchUsersOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/search/users", options);
+    return this.client._post("/api/v2/kuaishou/search/users", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -284,13 +294,13 @@ export class KuaishouNamespace {
   }
 
   /**
-   * Leaderboards: hot, live, shopping, brand or music. Defaults to "hot".
-   *
-   * Costs 1 credit.
+   * A whole Kuaishou leaderboard, about 50 rows: hot (topics with heat and label), live (streamers with
+   * stream title), shopping (selling streamers) or brand (brand accounts). 1 credit. Nothing found,
+   * refused inputs and failed calls are free.
    */
   async trending(
     options: KuaishouTrendingOptions = {},
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/kuaishou/trending", options);
+    return this.client._post("/api/v2/kuaishou/trending", options, undefined, SOCIAL_TIMEOUT);
   }
 }

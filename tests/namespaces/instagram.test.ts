@@ -27,7 +27,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "instagram" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/profile",
+      "https://api.scavio.dev/api/v2/instagram/profile",
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -51,7 +51,7 @@ describe("InstagramNamespace", () => {
       cursor: "CUR",
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/user/posts",
+      "https://api.scavio.dev/api/v2/instagram/user/posts",
       expect.anything(),
     );
   });
@@ -61,7 +61,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "instagram" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/user/reels",
+      "https://api.scavio.dev/api/v2/instagram/user/reels",
       expect.anything(),
     );
   });
@@ -80,7 +80,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "instagram" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/user/stories",
+      "https://api.scavio.dev/api/v2/instagram/user/stories",
       expect.anything(),
     );
   });
@@ -90,7 +90,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ shortcode: "DUajw4YkorV" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/post",
+      "https://api.scavio.dev/api/v2/instagram/post",
       expect.anything(),
     );
   });
@@ -114,7 +114,7 @@ describe("InstagramNamespace", () => {
       sort_order: "newest",
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/post/comments",
+      "https://api.scavio.dev/api/v2/instagram/post/comments",
       expect.anything(),
     );
   });
@@ -132,7 +132,7 @@ describe("InstagramNamespace", () => {
       cursor: "CUR",
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/post/comments/replies",
+      "https://api.scavio.dev/api/v2/instagram/post/comments/replies",
       expect.anything(),
     );
   });
@@ -151,7 +151,7 @@ describe("InstagramNamespace", () => {
     await client.instagram.searchHashtags({ keyword: "fashion" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/search/hashtags",
+      "https://api.scavio.dev/api/v2/instagram/search/hashtags",
       expect.anything(),
     );
   });
@@ -161,7 +161,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "instagram", count: 50 });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/user/followers",
+      "https://api.scavio.dev/api/v2/instagram/user/followers",
       expect.anything(),
     );
   });
@@ -170,7 +170,7 @@ describe("InstagramNamespace", () => {
     await client.instagram.userFollowings({ username: "instagram" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/user/followings",
+      "https://api.scavio.dev/api/v2/instagram/user/followings",
       expect.anything(),
     );
   });
@@ -180,7 +180,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "natgeo" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/user/highlights",
+      "https://api.scavio.dev/api/v2/instagram/user/highlights",
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -190,7 +190,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ highlight_id: "highlight:18149897764550869" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/highlight/stories",
+      "https://api.scavio.dev/api/v2/instagram/highlight/stories",
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -220,7 +220,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ music_id: "1747512212697470", cursor: "MAX" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/music/posts",
+      "https://api.scavio.dev/api/v2/instagram/music/posts",
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -250,7 +250,7 @@ describe("InstagramNamespace", () => {
 
     expect(bodyOf()).toEqual({ shortcode: "DeJ28eTxo4s" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/instagram/post/likers",
+      "https://api.scavio.dev/api/v2/instagram/post/likers",
       expect.objectContaining({ method: "POST" }),
     );
   });

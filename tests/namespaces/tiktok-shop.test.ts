@@ -27,7 +27,7 @@ describe("TikTokShopNamespace", () => {
 
     expect(bodyOf()).toEqual({ search: "phone case", cursor: "CUR" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/tiktok-shop/search",
+      "https://api.scavio.dev/api/v2/tiktok-shop/search",
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -82,7 +82,7 @@ describe("TikTokShopNamespace", () => {
       verified_only: false,
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/tiktok-shop/product/reviews",
+      "https://api.scavio.dev/api/v2/tiktok-shop/product/reviews",
       expect.anything(),
     );
   });
@@ -92,7 +92,7 @@ describe("TikTokShopNamespace", () => {
 
     expect(bodyOf()).toEqual({});
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/tiktok-shop/categories",
+      "https://api.scavio.dev/api/v2/tiktok-shop/categories",
       expect.anything(),
     );
   });
@@ -110,7 +110,7 @@ describe("TikTokShopNamespace", () => {
       region: "GB",
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/tiktok-shop/category/products",
+      "https://api.scavio.dev/api/v2/tiktok-shop/category/products",
       expect.anything(),
     );
   });
@@ -128,7 +128,7 @@ describe("TikTokShopNamespace", () => {
       region: "US",
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/tiktok-shop/shop/products",
+      "https://api.scavio.dev/api/v2/tiktok-shop/shop/products",
       expect.anything(),
     );
   });
@@ -138,7 +138,7 @@ describe("TikTokShopNamespace", () => {
 
     expect(bodyOf()).toEqual({ url: "https://vt.tiktok.com/ZT2AHoGsE/" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/tiktok-shop/resolve",
+      "https://api.scavio.dev/api/v2/tiktok-shop/resolve",
       expect.anything(),
     );
   });

@@ -1,15 +1,10 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
-/** Comment / feed sort orders. */
+/** Sort orders of userComments(). */
 export type RedditSort = "HOT" | "NEW" | "TOP" | "BEST" | "CONTROVERSIAL";
 /** Subreddit feed sort orders. */
-export type RedditFeedSort =
-  | "BEST"
-  | "HOT"
-  | "NEW"
-  | "TOP"
-  | "CONTROVERSIAL"
-  | "RISING";
+export type RedditFeedSort = "BEST" | "HOT" | "NEW" | "TOP" | "RISING";
 
 /**
  * Search takes only `query` and `cursor`. There is no result-type or sort
@@ -18,7 +13,7 @@ export type RedditFeedSort =
 export interface RedditSearchOptions {
   /** Search query (1-500 characters). */
   query: string;
-  /** Pagination cursor from a prior response's next_cursor. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -30,7 +25,7 @@ export interface RedditSearchSuggestionsOptions {
 }
 
 export interface RedditPostOptions {
-  /** Post fullname (t3_...) or bare id. */
+  /** Post fullname (t3_...) or bare id (e.g. "t3_1ym8ska"). */
   post_id?: string;
   /** Full Reddit post URL. */
   url?: string;
@@ -40,9 +35,7 @@ export interface RedditPostOptions {
 export interface RedditPostCommentsOptions {
   /** Post fullname (t3_...). */
   post_id: string;
-  /** Comment sort order (default 'TOP'). */
-  sort?: RedditSort;
-  /** Pagination cursor from a prior response. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -50,10 +43,8 @@ export interface RedditPostCommentsOptions {
 export interface RedditCommentRepliesOptions {
   /** Post fullname (t3_...). */
   post_id: string;
-  /** reply_cursor from a comment in the comments endpoint. */
+  /** reply_cursor of a comment from postComments(). */
   cursor: string;
-  /** Comment sort order (default 'TOP'). */
-  sort?: RedditSort;
   [key: string]: unknown;
 }
 
@@ -66,9 +57,9 @@ export interface RedditSubredditOptions {
 export interface RedditSubredditPostsOptions {
   /** Subreddit name (without r/). */
   subreddit: string;
-  /** Feed sort order (default 'HOT'). */
-  sort?: RedditFeedSort;
-  /** Pagination cursor from a prior response. */
+  /** HOT (default), NEW, TOP, BEST or RISING. */
+  sort?: "BEST" | "HOT" | "NEW" | "TOP" | "RISING";
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -89,8 +80,18 @@ export interface RedditUserFeedOptions {
   [key: string]: unknown;
 }
 
+export interface RedditUserPostsOptions {
+  /** Redditor username (without u/). */
+  username: string;
+  /** NEW (default), HOT, TOP or BEST. */
+  sort?: "HOT" | "NEW" | "TOP" | "BEST";
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  cursor?: string;
+  [key: string]: unknown;
+}
+
 export interface RedditPopularOptions {
-  /** Pagination cursor from a prior response. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -118,59 +119,72 @@ export interface RedditSearchSubredditsOptions {
 export class RedditNamespace {
   constructor(private client: Scavio) {}
 
-  /** Returns `data.results` plus `next_cursor` / `has_more` (not `data.posts`). */
+  /** Search Reddit posts, with each post's text. 1 credit; nothing found is free. */
   async search(
     options: RedditSearchOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/search", options);
+    return this.client._post("/api/v2/reddit/search", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /** Autocomplete suggestions for a query. 1 credit; nothing found is free. */
   async searchSuggestions(
     options: RedditSearchSuggestionsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/search/suggestions", options);
+    return this.client._post("/api/v2/reddit/search/suggestions", options, undefined, SOCIAL_TIMEOUT);
+  }
+
+  /** Full details for a single post, by id, link or share link. 1 credit; nothing found is free. */
+  async post(options: RedditPostOptions): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v2/reddit/post", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Returns a flat post object under `data` (post_id, title, text, url,
-   * subreddit, author, score, ...). Comments are a separate call.
+   * Comments on a post, in Reddit's own order. Each comment carries a reply_cursor for its replies. 1
+   * credit; nothing found is free.
    */
-  async post(options: RedditPostOptions): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/post", options);
-  }
-
   async postComments(
     options: RedditPostCommentsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/post/comments", options);
+    return this.client._post("/api/v2/reddit/post/comments", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * Replies to a comment, including replies to replies, by the comment's reply_cursor. 1 credit; nothing
+   * found is free.
+   */
   async commentReplies(
     options: RedditCommentRepliesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/post/comments/replies", options);
+    return this.client._post("/api/v2/reddit/post/comments/replies", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * Metadata for a subreddit: members, weekly visitors, description, type, icon and creation date. 1
+   * credit; nothing found is free.
+   */
   async subreddit(
     options: RedditSubredditOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/subreddit", options);
+    return this.client._post("/api/v2/reddit/subreddit", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /** A subreddit's post feed. 1 credit; nothing found is free. */
   async subredditPosts(
     options: RedditSubredditPostsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/subreddit/posts", options);
+    return this.client._post("/api/v2/reddit/subreddit/posts", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /** A redditor's profile and karma. 1 credit; nothing found is free. */
   async user(options: RedditUserOptions): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/user", options);
+    return this.client._post("/api/v2/reddit/user", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /** A redditor's submitted posts. 1 credit; nothing found is free. */
   async userPosts(
-    options: RedditUserFeedOptions,
+    options: RedditUserPostsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/user/posts", options);
+    return this.client._post("/api/v2/reddit/user/posts", options, undefined, SOCIAL_TIMEOUT);
   }
 
   async userComments(
@@ -179,14 +193,16 @@ export class RedditNamespace {
     return this.client._post("/api/v1/reddit/user/comments", options);
   }
 
+  /** The site-wide popular feed. 1 credit; nothing found is free. */
   async popular(
     options: RedditPopularOptions = {},
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/popular", options);
+    return this.client._post("/api/v2/reddit/popular", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /** Current trending search queries. 1 credit; nothing found is free. */
   async trending(): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/reddit/trending", {});
+    return this.client._post("/api/v2/reddit/trending", {}, undefined, SOCIAL_TIMEOUT);
   }
 
   /**

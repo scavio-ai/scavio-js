@@ -22,11 +22,11 @@ describe("RedditNamespace", () => {
     return JSON.parse((call[1] as RequestInit).body as string);
   }
 
-  it("search sends POST to /api/v1/reddit/search", async () => {
+  it("search sends POST to /api/v2/reddit/search", async () => {
     await client.reddit.search({ query: "typescript" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/search",
+      "https://api.scavio.dev/api/v2/reddit/search",
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ query: "typescript" }),
@@ -34,7 +34,7 @@ describe("RedditNamespace", () => {
     );
   });
 
-  it("post sends url to /api/v1/reddit/post", async () => {
+  it("post sends url to /api/v2/reddit/post", async () => {
     await client.reddit.post({
       url: "https://reddit.com/r/typescript/comments/abc123",
     });
@@ -51,7 +51,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ post_id: "t3_1v6ngaf" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/post",
+      "https://api.scavio.dev/api/v2/reddit/post",
       expect.anything(),
     );
   });
@@ -61,7 +61,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ query: "python" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/search/suggestions",
+      "https://api.scavio.dev/api/v2/reddit/search/suggestions",
       expect.anything(),
     );
   });
@@ -71,7 +71,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ post_id: "t3_1v6ngaf", sort: "NEW" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/post/comments",
+      "https://api.scavio.dev/api/v2/reddit/post/comments",
       expect.anything(),
     );
   });
@@ -81,7 +81,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ post_id: "t3_1v6ngaf", cursor: "CUR" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/post/comments/replies",
+      "https://api.scavio.dev/api/v2/reddit/post/comments/replies",
       expect.anything(),
     );
   });
@@ -91,7 +91,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ subreddit: "AskReddit" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/subreddit",
+      "https://api.scavio.dev/api/v2/reddit/subreddit",
       expect.anything(),
     );
   });
@@ -101,7 +101,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ subreddit: "AskReddit", sort: "TOP" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/subreddit/posts",
+      "https://api.scavio.dev/api/v2/reddit/subreddit/posts",
       expect.anything(),
     );
   });
@@ -111,7 +111,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "spez" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/user",
+      "https://api.scavio.dev/api/v2/reddit/user",
       expect.anything(),
     );
   });
@@ -121,7 +121,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ username: "spez", sort: "TOP" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/user/posts",
+      "https://api.scavio.dev/api/v2/reddit/user/posts",
       expect.anything(),
     );
   });
@@ -140,7 +140,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({ cursor: "CUR" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/popular",
+      "https://api.scavio.dev/api/v2/reddit/popular",
       expect.anything(),
     );
   });
@@ -156,7 +156,7 @@ describe("RedditNamespace", () => {
 
     expect(bodyOf()).toEqual({});
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/reddit/trending",
+      "https://api.scavio.dev/api/v2/reddit/trending",
       expect.anything(),
     );
   });

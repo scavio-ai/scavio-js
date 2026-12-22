@@ -1,46 +1,36 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
-// Threads is body-priced. Addressing a user by `username` buys a second
-// lookup: 2 credits by `user_id`,
-// 4 credits by `username`. Only profile, userPosts and userReplies are
-// username-keyed - post, postComments and searchUsers are always 2 credits.
-// Resolve a handle once with searchUsers() or profile(), keep the returned
-// user_id, and every later call stays on the cheap path.
+// Threads, on /api/v2/threads. profile, userPosts and userReplies take a username and cost 4 credits;
+// post, postComments and searchUsers cost 2. Nothing found is free. A user_id is not accepted.
 //
-// There is NO Threads content search. Only people search exists
-// (searchUsers). Nothing here searches posts.
-//
-// Error codes differ from most platforms: 404 when no user matches,
-// 422 when the identifier is missing or conflicting, 502 when the source site fails. There is no
-// 400 and no 503.
+// There is no search of post texts, only of people (searchUsers).
 
-/** A user reference: the cheap numeric id, or the handle at double the cost. */
 export interface ThreadsProfileOptions {
-  /**
-   * Numeric user id, e.g. "63625256886". The cheap path: 2 credits.
-   */
-  user_id?: string;
-  /**
-   * Handle without the leading @ (1-60 characters). Costs 2 extra credits
-   * because the id has to be resolved first - prefer `user_id`.
-   */
-  username?: string;
+  /** A Threads handle, with or without the @ (e.g. "natgeo"). */
+  username: string;
   [key: string]: unknown;
 }
 
-export interface ThreadsUserPostsOptions extends ThreadsProfileOptions {
-  /** Opaque cursor from a previous response's next_cursor. */
+export interface ThreadsUserPostsOptions {
+  /** A Threads handle, with or without the @ (e.g. "natgeo"). */
+  username: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
+  [key: string]: unknown;
 }
 
-export interface ThreadsUserRepliesOptions extends ThreadsProfileOptions {
-  /** Opaque cursor from a previous response's next_cursor. */
+export interface ThreadsUserRepliesOptions {
+  /** A Threads handle, with or without the @ (e.g. "natgeo"). */
+  username: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
+  [key: string]: unknown;
 }
 
 /** A post reference: the post id, or its threads.net URL. */
 export interface ThreadsPostOptions {
-  /** Post id. */
+  /** Numeric post id, or the shortcode from the post link (e.g. "3959219802799869824"). */
   post_id?: string;
   /** Full threads.net post URL, as an alternative to post_id. */
   url?: string;
@@ -48,15 +38,15 @@ export interface ThreadsPostOptions {
 }
 
 export interface ThreadsPostCommentsOptions {
-  /** Post id. This endpoint takes the id only - no URL, no username. */
+  /** Numeric post id, or the shortcode from the post link (e.g. "3959219802799869824"). */
   post_id: string;
-  /** Opaque cursor from a previous response's next_cursor. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
 
 export interface ThreadsSearchUsersOptions {
-  /** Name or handle to search for (1-200 characters). */
+  /** Name or handle; the first 50 characters are used (e.g. "national geographic"). */
   query: string;
   [key: string]: unknown;
 }
@@ -64,78 +54,47 @@ export interface ThreadsSearchUsersOptions {
 export class ThreadsNamespace {
   constructor(private client: Scavio) {}
 
-  /**
-   * Profile details for a Threads user. Pass `user_id` or `username`;
-   * sending neither returns 422 and no match returns 404.
-   *
-   * Costs 2 credits by `user_id`, 4 credits by `username`.
-   */
+  /** Profile details for a Threads user. 4 credits. Nothing found is free. */
   async profile(
     options: ThreadsProfileOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/threads/profile", options);
+    return this.client._post("/api/v2/threads/profile", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /**
-   * A user's Threads posts. Advance with the previous response's
-   * `next_cursor`. Pass `user_id` or `username`.
-   *
-   * Costs 2 credits by `user_id`, 4 credits by `username` - and that surcharge
-   * applies to every page, so resolve the id once before paging.
-   */
+  /** A user's Threads posts, 10 per page. 4 credits. Nothing found is free. */
   async userPosts(
     options: ThreadsUserPostsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/threads/user/posts", options);
+    return this.client._post("/api/v2/threads/user/posts", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /**
-   * A user's replies. Advance with the previous response's `next_cursor`.
-   * Pass `user_id` or `username`.
-   *
-   * Costs 2 credits by `user_id`, 4 credits by `username` - and that surcharge
-   * applies to every page, so resolve the id once before paging.
-   */
+  /** A user's replies, each after the post it answers. 4 credits. Nothing found is free. */
   async userReplies(
     options: ThreadsUserRepliesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/threads/user/replies", options);
+    return this.client._post("/api/v2/threads/user/replies", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /**
-   * A single post, addressed by `post_id` or by its threads.net `url`.
-   * Sending neither returns 422.
-   *
-   * Costs 2 credits.
-   */
+  /** A single post by id or threads.net link. 2 credits. Nothing found is free. */
   async post(
     options: ThreadsPostOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/threads/post", options);
+    return this.client._post("/api/v2/threads/post", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Replies to a post. Advance with the previous response's `next_cursor`.
-   *
-   * Costs 2 credits - this endpoint is never username-keyed, so there is no
-   * handle surcharge.
+   * Replies to a post, including replies to replies, 10 per page. 2 credits. Nothing found is free.
    */
   async postComments(
     options: ThreadsPostCommentsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/threads/post/comments", options);
+    return this.client._post("/api/v2/threads/post/comments", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /**
-   * Threads profiles matching a name or handle. This is people search, and it
-   * is the only search Threads exposes - there is no content/post search.
-   * Use it to turn a handle into the `user_id` every other method prefers.
-   *
-   * Costs 2 credits. Single response, no pagination.
-   */
+  /** Search Threads profiles by name or handle. 2 credits. Nothing found is free. */
   async searchUsers(
     options: ThreadsSearchUsersOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/threads/search/users", options);
+    return this.client._post("/api/v2/threads/search/users", options, undefined, SOCIAL_TIMEOUT);
   }
 }

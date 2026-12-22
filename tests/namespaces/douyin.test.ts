@@ -31,6 +31,9 @@ const CALLS: [method: string, path: string, body: Record<string, unknown>][] = [
   ["videoStatistics", "video/statistics", {"aweme_ids": "7436613508646702348"}],
 ];
 
+// The paths with a v2; the others stay on v1.
+const V2 = new Set(["home-feed", "music", "music/videos", "related", "resolve/user-id", "resolve/video-id", "search", "search/music", "search/videos", "trending", "user/posts", "user/profile", "video", "video/by-share-url", "video/comment-replies", "video/comments"]);
+
 describe("douyin namespace", () => {
   let client: Scavio;
   beforeEach(() => {
@@ -42,12 +45,12 @@ describe("douyin namespace", () => {
   it.each(CALLS)("douyin.%s posts to %s", async (method, path, body) => {
     await (client.douyin as unknown as Record<string, (o: object) => Promise<unknown>>)[method]!(body);
     const [url, init] = vi.mocked(fetch).mock.calls[0]!;
-    expect(url).toBe(`https://api.scavio.dev/api/v1/douyin/${path}`);
+    expect(url).toBe(`https://api.scavio.dev/api/${V2.has(path) ? "v2" : "v1"}/douyin/${path}`);
     expect(JSON.parse((init as RequestInit).body as string)).toEqual(body);
   });
 
   it("covers every method", () => {
-    const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client.douyin)).filter((m) => m !== "constructor" && m !== "send");
+    const methods = Object.getOwnPropertyNames(Object.getPrototypeOf(client.douyin)).filter((m) => m !== "constructor" && !m.startsWith("send"));
     expect(methods.sort()).toEqual(CALLS.map((c) => c[0]).sort());
   });
 });

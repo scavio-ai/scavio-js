@@ -35,7 +35,7 @@ describe("XNamespace", () => {
       cursor: "CUR",
     });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/search",
+      "https://api.scavio.dev/api/v2/x/search",
       expect.objectContaining({ method: "POST" }),
     );
   });
@@ -45,7 +45,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ tweet_id: "1808168603721650364" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/tweet",
+      "https://api.scavio.dev/api/v2/x/tweet",
       expect.anything(),
     );
   });
@@ -55,7 +55,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ tweet_id: "123", rank: "latest" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/tweet/comments",
+      "https://api.scavio.dev/api/v2/x/tweet/comments",
       expect.anything(),
     );
   });
@@ -65,7 +65,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ tweet_id: "123" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/tweet/retweeters",
+      "https://api.scavio.dev/api/v2/x/tweet/retweeters",
       expect.anything(),
     );
   });
@@ -75,7 +75,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ screen_name: "elonmusk" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/user",
+      "https://api.scavio.dev/api/v2/x/user",
       expect.anything(),
     );
   });
@@ -85,7 +85,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ screen_name: "elonmusk", cursor: "C" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/user/tweets",
+      "https://api.scavio.dev/api/v2/x/user/tweets",
       expect.anything(),
     );
   });
@@ -94,7 +94,7 @@ describe("XNamespace", () => {
     await client.x.userReplies({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/user/replies",
+      "https://api.scavio.dev/api/v2/x/user/replies",
       expect.anything(),
     );
   });
@@ -103,7 +103,7 @@ describe("XNamespace", () => {
     await client.x.userMedia({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/user/media",
+      "https://api.scavio.dev/api/v2/x/user/media",
       expect.anything(),
     );
   });
@@ -112,7 +112,7 @@ describe("XNamespace", () => {
     await client.x.userFollowers({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/user/followers",
+      "https://api.scavio.dev/api/v2/x/user/followers",
       expect.anything(),
     );
   });
@@ -121,7 +121,7 @@ describe("XNamespace", () => {
     await client.x.userFollowings({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/user/followings",
+      "https://api.scavio.dev/api/v2/x/user/followings",
       expect.anything(),
     );
   });
@@ -131,7 +131,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ country: "UnitedStates" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/x/trending",
+      "https://api.scavio.dev/api/v2/x/trending",
       expect.anything(),
     );
   });

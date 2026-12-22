@@ -3060,6 +3060,7 @@ export type {
   RedditCommentSearchSort,
   RedditSearchCommentsOptions,
   RedditSearchSubredditsOptions,
+  RedditUserPostsOptions,
 } from "./namespaces/reddit.js";
 export type {
   TikTokProfileOptions,
@@ -3111,6 +3112,9 @@ export type {
   InstagramKeywordOptions,
   InstagramMusicPostsOptions,
   InstagramPostLikersOptions,
+  InstagramUserPostsOptions,
+  InstagramUserReelsOptions,
+  InstagramSearchHashtagsOptions,
 } from "./namespaces/instagram.js";
 export type {
   XSearchOptions,
@@ -4230,3 +4234,285 @@ export type { ExtractScreenshotOptions } from "./namespaces/extract.js";
 
 export { ToolsNamespace, ToolCatalog, toolCatalog, buildToolRequest, agentToolSpecs } from "./tools.js";
 export type { ToolFormat, CatalogTool, ToolSummary, ToolDetails, ToolListing, ToolRequest, JsonSchema } from "./tools.js";
+export { SOCIAL_TIMEOUT } from "./namespaces/social.js";
+export { BehanceNamespace } from "./namespaces/behance.js";
+export type {
+  BehanceSearchUsersOptions,
+} from "./namespaces/behance.js";
+export { BlueskyNamespace } from "./namespaces/bluesky.js";
+export type {
+  BlueskyPostThreadOptions,
+  BlueskyProfileOptions,
+  BlueskySearchUsersOptions,
+  BlueskyUserFollowersOptions,
+  BlueskyUserFollowingOptions,
+  BlueskyUserPostsOptions,
+} from "./namespaces/bluesky.js";
+export { DeviantArtNamespace } from "./namespaces/deviantart.js";
+export type {
+  DeviantArtPopularOptions,
+  DeviantArtPostOptions,
+  DeviantArtProfileOptions,
+  DeviantArtSearchOptions,
+  DeviantArtUserPostsOptions,
+} from "./namespaces/deviantart.js";
+export { DiscordNamespace } from "./namespaces/discord.js";
+export type {
+  DiscordServerOptions,
+  DiscordServerWidgetOptions,
+  DiscordServersOptions,
+} from "./namespaces/discord.js";
+export { DiscourseNamespace } from "./namespaces/discourse.js";
+export type {
+  DiscourseLatestOptions,
+  DiscourseSearchOptions,
+  DiscourseTopicOptions,
+} from "./namespaces/discourse.js";
+export { DoubanNamespace } from "./namespaces/douban.js";
+export type {
+  DoubanChartOptions,
+  DoubanGroupOptions,
+  DoubanGroupTopicOptions,
+  DoubanPersonOptions,
+  DoubanProfileOptions,
+  DoubanSearchOptions,
+  DoubanSubjectOptions,
+  DoubanSubjectCommentsOptions,
+} from "./namespaces/douban.js";
+export { DribbbleNamespace } from "./namespaces/dribbble.js";
+export type {
+  DribbbleProfileOptions,
+  DribbbleSearchOptions,
+  DribbbleSearchUsersOptions,
+} from "./namespaces/dribbble.js";
+export { GabNamespace } from "./namespaces/gab.js";
+export type {
+  GabPostOptions,
+  GabPostCommentsOptions,
+  GabProfileOptions,
+  GabUserPostsOptions,
+} from "./namespaces/gab.js";
+export { HackerNewsNamespace } from "./namespaces/hackernews.js";
+export type {
+  HackerNewsAskOptions,
+  HackerNewsPostCommentsOptions,
+  HackerNewsProfileOptions,
+  HackerNewsSearchOptions,
+  HackerNewsShowOptions,
+} from "./namespaces/hackernews.js";
+export { JuejinNamespace } from "./namespaces/juejin.js";
+export type {
+  JuejinRecommendedOptions,
+} from "./namespaces/juejin.js";
+export { LemmyNamespace } from "./namespaces/lemmy.js";
+export type {
+  LemmyCommunityCommentsOptions,
+  LemmyCommunityPostsOptions,
+  LemmyFeedOptions,
+  LemmySearchOptions,
+} from "./namespaces/lemmy.js";
+export { LobstersNamespace } from "./namespaces/lobsters.js";
+export type {
+  LobstersLatestOptions,
+  LobstersPostOptions,
+  LobstersPostCommentsOptions,
+  LobstersProfileOptions,
+  LobstersTagPostsOptions,
+  LobstersTrendingOptions,
+} from "./namespaces/lobsters.js";
+export { LowEndTalkNamespace } from "./namespaces/lowendtalk.js";
+export type {
+  LowEndTalkCategoryPostsOptions,
+  LowEndTalkLatestOptions,
+  LowEndTalkPostCommentsOptions,
+} from "./namespaces/lowendtalk.js";
+export { MastodonNamespace } from "./namespaces/mastodon.js";
+export type {
+  MastodonProfileOptions,
+  MastodonTimelineOptions,
+  MastodonTrendingOptions,
+  MastodonUserPostsOptions,
+} from "./namespaces/mastodon.js";
+export { MediumNamespace } from "./namespaces/medium.js";
+export type {
+  MediumPostOptions,
+  MediumProfileOptions,
+  MediumPublicationOptions,
+  MediumPublicationPostsOptions,
+  MediumSearchTagsOptions,
+  MediumTagPostsOptions,
+  MediumUserPostsOptions,
+} from "./namespaces/medium.js";
+export { NextdoorNamespace } from "./namespaces/nextdoor.js";
+export type {
+  NextdoorCityNeighborhoodsOptions,
+  NextdoorProfileOptions,
+} from "./namespaces/nextdoor.js";
+export { NodeSeekNamespace } from "./namespaces/nodeseek.js";
+export type {
+  NodeSeekCategoryPostsOptions,
+  NodeSeekLatestOptions,
+  NodeSeekPostOptions,
+  NodeSeekPostCommentsOptions,
+  NodeSeekProfileOptions,
+} from "./namespaces/nodeseek.js";
+export { PatreonNamespace } from "./namespaces/patreon.js";
+export type {
+  PatreonCreatorsOptions,
+  PatreonProfileOptions,
+  PatreonUserPostsOptions,
+} from "./namespaces/patreon.js";
+export { ProductHuntNamespace } from "./namespaces/producthunt.js";
+export type {
+  ProductHuntLaunchOptions,
+  ProductHuntProductOptions,
+  ProductHuntProductReviewsOptions,
+  ProductHuntTrendingOptions,
+} from "./namespaces/producthunt.js";
+export { PttNamespace } from "./namespaces/ptt.js";
+export type {
+  PttBoardPostsOptions,
+  PttBoardsDirectoryOptions,
+  PttBoardsTrendingOptions,
+  PttPostOptions,
+  PttPostCommentsOptions,
+  PttSearchOptions,
+} from "./namespaces/ptt.js";
+export { SnapchatNamespace } from "./namespaces/snapchat.js";
+export type {
+  SnapchatPostOptions,
+  SnapchatProfileOptions,
+  SnapchatUserPostsOptions,
+  SnapchatUserStoriesOptions,
+} from "./namespaces/snapchat.js";
+export { SspaiNamespace } from "./namespaces/sspai.js";
+export type {
+  SspaiRecommendedOptions,
+} from "./namespaces/sspai.js";
+export { StackOverflowNamespace } from "./namespaces/stackoverflow.js";
+export type {
+  StackOverflowPostOptions,
+  StackOverflowPostAnswersOptions,
+  StackOverflowProfileOptions,
+  StackOverflowSearchOptions,
+  StackOverflowTrendingOptions,
+} from "./namespaces/stackoverflow.js";
+export { SubstackNamespace } from "./namespaces/substack.js";
+export type {
+  SubstackPostOptions,
+  SubstackPostCommentsOptions,
+  SubstackPublicationOptions,
+  SubstackPublicationPostsOptions,
+  SubstackSearchOptions,
+  SubstackSearchPostsOptions,
+  SubstackUserNotesOptions,
+} from "./namespaces/substack.js";
+export { TelegramNamespace } from "./namespaces/telegram.js";
+export type {
+  TelegramChannelOptions,
+  TelegramChannelPostsOptions,
+  TelegramChannelSearchOptions,
+  TelegramGroupOptions,
+  TelegramPostOptions,
+  TelegramPostCommentsOptions,
+  TelegramSearchOptions,
+  TelegramUserOptions,
+} from "./namespaces/telegram.js";
+export { ToutiaoNamespace } from "./namespaces/toutiao.js";
+export type {
+  ToutiaoArticleOptions,
+  ToutiaoPostCommentsOptions,
+  ToutiaoProfileOptions,
+  ToutiaoUserPostsOptions,
+  ToutiaoUserSearchOptions,
+  ToutiaoVideoOptions,
+} from "./namespaces/toutiao.js";
+export { TruthSocialNamespace } from "./namespaces/truthsocial.js";
+export type {
+  TruthSocialPostOptions,
+  TruthSocialProfileOptions,
+  TruthSocialTrendingOptions,
+  TruthSocialUserPostsOptions,
+  TruthSocialUserRepliesOptions,
+} from "./namespaces/truthsocial.js";
+export { TumblrNamespace } from "./namespaces/tumblr.js";
+export type {
+  TumblrProfileOptions,
+  TumblrTagOptions,
+  TumblrUserPostsOptions,
+} from "./namespaces/tumblr.js";
+export { V2exNamespace } from "./namespaces/v2ex.js";
+export type {
+  V2exNodePostsOptions,
+  V2exPostOptions,
+  V2exProfileOptions,
+} from "./namespaces/v2ex.js";
+export { VkNamespace } from "./namespaces/vk.js";
+export type {
+  VkCommunityOptions,
+  VkUserPostsOptions,
+} from "./namespaces/vk.js";
+export { WechatNamespace } from "./namespaces/wechat.js";
+export type {
+  WechatAccountOptions,
+  WechatAccountArticlesOptions,
+  WechatAccountArticlesTodayOptions,
+  WechatArticleOptions,
+  WechatArticleCommentsOptions,
+  WechatArticleCommentsRepliesOptions,
+  WechatArticleMetricsOptions,
+  WechatSearchOptions,
+} from "./namespaces/wechat.js";
+export { WechatChannelsNamespace } from "./namespaces/wechat-channels.js";
+export type {
+  WechatChannelsProfileOptions,
+  WechatChannelsVideoOptions,
+  WechatChannelsVideoCommentsOptions,
+} from "./namespaces/wechat-channels.js";
+export { XiaohongshuNamespace } from "./namespaces/xiaohongshu.js";
+export type {
+  XiaohongshuHashtagOptions,
+  XiaohongshuHashtagPostsOptions,
+  XiaohongshuPostOptions,
+  XiaohongshuPostCommentsOptions,
+  XiaohongshuPostCommentsRepliesOptions,
+  XiaohongshuPostVideoOptions,
+  XiaohongshuProductOptions,
+  XiaohongshuProductReviewsOptions,
+  XiaohongshuProfileOptions,
+  XiaohongshuSearchOptions,
+  XiaohongshuSearchProductsOptions,
+  XiaohongshuSearchSuggestionsOptions,
+  XiaohongshuSearchUsersOptions,
+  XiaohongshuTrendingOptions,
+  XiaohongshuUserFollowersOptions,
+  XiaohongshuUserFollowingOptions,
+  XiaohongshuUserPostsOptions,
+} from "./namespaces/xiaohongshu.js";
+export { ZhihuNamespace } from "./namespaces/zhihu.js";
+export type {
+  ZhihuArticleEndorsementOptions,
+  ZhihuArticleRelatedOptions,
+  ZhihuColumnPostsOptions,
+  ZhihuPinOptions,
+  ZhihuPinCommentsOptions,
+  ZhihuPostOptions,
+  ZhihuPostCommentsOptions,
+  ZhihuPostCommentsRepliesOptions,
+  ZhihuProfileOptions,
+  ZhihuQuestionOptions,
+  ZhihuQuestionAnswersOptions,
+  ZhihuQuestionCommentsOptions,
+  ZhihuQuestionRelatedOptions,
+  ZhihuSearchOptions,
+  ZhihuSearchColumnsOptions,
+  ZhihuSearchEbooksOptions,
+  ZhihuSearchPapersOptions,
+  ZhihuSearchPremiumOptions,
+  ZhihuSearchSuggestionsOptions,
+  ZhihuSearchTopicsOptions,
+  ZhihuSearchUsersOptions,
+  ZhihuUserAnswersOptions,
+  ZhihuUserArticlesOptions,
+  ZhihuUserPinsOptions,
+} from "./namespaces/zhihu.js";

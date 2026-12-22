@@ -1,6 +1,7 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
-/** Marketplace regions served by suggestions, product, reviews, and shop products. */
+/** Marketplace regions served by suggestions and product. Reviews and shop products take the same list without GB. */
 export type TikTokShopRegion =
   | "US"
   | "GB"
@@ -12,7 +13,7 @@ export type TikTokShopRegion =
   | "ID";
 
 /** Marketplace regions served by category listings. */
-export type TikTokShopListingRegion = "US" | "GB";
+export type TikTokShopListingRegion = "US";
 
 /** Review ordering: 'relevant' is text-complete and image-heavy, 'recent' is fresher but text-sparse. */
 export type TikTokShopReviewSort = "relevant" | "recent";
@@ -20,7 +21,10 @@ export type TikTokShopReviewSort = "relevant" | "recent";
 export interface TikTokShopSearchOptions {
   /** Search query (1-200 characters). US catalog only. */
   search: string;
-  /** Opaque cursor from a prior response's next_cursor. */
+  /**
+   * Opaque cursor from a previous response's next_cursor. Works for 24 hours, and only with the same
+   * parameters.
+   */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -44,40 +48,47 @@ export interface TikTokShopProductOptions {
 export interface TikTokShopProductReviewsOptions {
   /** TikTok Shop product id (6-25 digits). */
   product_id: string;
-  /** 1-based page number (1-500, default 1). */
+  /** 1-based page number, 1 to 5: the first 100 reviews can be read. */
   page?: number;
-  /** Reviews per page (1-200, default 20). */
+  /**
+   * Requested reviews per page. Reviews come in fixed pages of 20, so `count` reports how many this page
+   * holds.
+   */
   page_size?: number;
-  /** 'relevant' (default) is text-complete and image-heavy; 'recent' is fresher but far more text-sparse. */
-  sort?: TikTokShopReviewSort;
-  /** Only reviews with this star rating (1-5). */
+  /**
+   * relevant or recent. The two can come back in the same order; sort by created_at when order matters.
+   */
+  sort?: "relevant" | "recent";
+  /** Only reviews with this star rating. */
   rating?: number;
-  /** Only reviews with a photo or video (default false). */
-  has_media?: boolean;
-  /** Only verified purchases (default false). */
-  verified_only?: boolean;
-  /** Marketplace region (default 'US'). */
-  region?: TikTokShopRegion;
+  /** Marketplace region: US, SG, MY, PH, TH, VN, ID (e.g. "US"). */
+  region?: "US" | "SG" | "MY" | "PH" | "TH" | "VN" | "ID";
   [key: string]: unknown;
 }
 
 export interface TikTokShopCategoryProductsOptions {
-  /** Category id from tiktokShop.categories(); level 1 or 2 both work. */
+  /** From /tiktok-shop/categories; any level works (e.g. "601450"). */
   category_id: string;
-  /** Opaque cursor from a prior response's next_cursor. */
+  /**
+   * Opaque cursor from a previous response's next_cursor. Works for 24 hours, and only with the same
+   * parameters.
+   */
   cursor?: string;
-  /** Marketplace region, 'US' or 'GB' only (default 'US'). */
-  region?: TikTokShopListingRegion;
+  /** Marketplace region: US (e.g. "US"). */
+  region?: "US";
   [key: string]: unknown;
 }
 
 export interface TikTokShopShopProductsOptions {
-  /** TikTok Shop seller id (also called seller_id elsewhere on TikTok). */
+  /** A TikTok Shop seller id (e.g. "7495517293169510422"). */
   shop_id: string;
-  /** Opaque cursor from a prior response's next_cursor. */
+  /**
+   * Opaque cursor from a previous response's next_cursor. Works for 24 hours, and only with the same
+   * parameters.
+   */
   cursor?: string;
-  /** Marketplace region (default 'US'). */
-  region?: TikTokShopRegion;
+  /** Marketplace region: US, SG, MY, PH, TH, VN, ID (e.g. "US"). */
+  region?: "US" | "SG" | "MY" | "PH" | "TH" | "VN" | "ID";
   [key: string]: unknown;
 }
 
@@ -91,18 +102,15 @@ export class TikTokShopNamespace {
   constructor(private client: Scavio) {}
 
   /**
-   * Search TikTok Shop products by keyword (US catalog), up to 30 per page with
-   * exact prices, ratings, and shop details. Paginate with next_cursor and dedupe
-   * by product_id across pages.
-   *
-   * This is one of the three endpoints that return exact prices; tiktokShop.product()
-   * does not return a price. A product_id returned here is not guaranteed to resolve
-   * on tiktokShop.product() - only about 44% do.
+   * Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating,
+   * units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true
+   * when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1
+   * credit. Nothing found, an empty page, refused inputs and failed calls are free.
    */
   async search(
     options: TikTokShopSearchOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok-shop/search", options);
+    return this.client._post("/api/v2/tiktok-shop/search", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -158,57 +166,55 @@ export class TikTokShopNamespace {
   }
 
   /**
-   * Paginated product reviews with text, images, star histogram, and
-   * verified-purchase flags, up to 200 per call. total_reviews drifts between calls
-   * and must not be used to compute a page count; page with has_more instead.
+   * Product reviews, 20 per page, with text, stars, images, variant bought and verified-purchase flags.
+   * Page with has_more, up to page 5. 1 credit. Nothing found, an empty page, refused inputs and failed
+   * calls are free.
    */
   async productReviews(
     options: TikTokShopProductReviewsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok-shop/product/reviews", options);
+    return this.client._post("/api/v2/tiktok-shop/product/reviews", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * The global TikTok Shop category tree: 28 top-level categories, 240 nodes, two
-   * levels deep. Category ids are identical in every region and names are always
-   * English.
+   * The TikTok Shop category tree: about 240 categories with id, name, slug, level and image, nested
+   * under their parents. Category ids work in every region. 1 credit. Nothing found, an empty page,
+   * refused inputs and failed calls are free.
    */
   async categories(): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok-shop/categories", {});
+    return this.client._post("/api/v2/tiktok-shop/categories", {}, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Products listed under a category id from tiktokShop.categories(), with exact
-   * prices. Page size is inconsistent on the source site (15 to 20 per page), so always
-   * paginate with next_cursor rather than assuming a fixed page size. Category
-   * listings are shallow: after a few pages the source stops returning new products
-   * and has_more turns false, which is the end of the listing rather than an error.
+   * Products listed under a category id from /tiktok-shop/categories. Page size varies (about 15 to 20),
+   * so paginate with next_cursor. 1 credit. Nothing found, an empty page, refused inputs and failed
+   * calls are free.
    */
   async categoryProducts(
     options: TikTokShopCategoryProductsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok-shop/category/products", options);
+    return this.client._post("/api/v2/tiktok-shop/category/products", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * A shop's product catalog, 30 per page, with exact prices. Shop follower count,
-   * location, and shop-level rating are not available here; call
-   * tiktokShop.product() for the full shop profile.
+   * A shop's product catalog, 30 per page, up to 90 products (3 pages). 1 credit. Nothing found, an
+   * empty page, refused inputs and failed calls are free.
    */
   async shopProducts(
     options: TikTokShopShopProductsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok-shop/shop/products", options);
+    return this.client._post("/api/v2/tiktok-shop/shop/products", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Resolve any TikTok Shop URL or share link to a product_id or shop_id, ready to
-   * pass to the other methods. Accepts canonical product and store pages,
-   * tiktok.com/view links, affiliate share links, and vt.tiktok.com short links.
+   * Resolve a TikTok Shop URL or short link to a product_id or shop_id, ready to pass to the other
+   * endpoints. Accepts shop.tiktok.com product and store pages, tiktok.com/view and
+   * tiktok.com/shop/store links, and vt.tiktok.com / vm.tiktok.com / tiktok.com/t short links to a shop.
+   * 1 credit. Nothing found, an empty page, refused inputs and failed calls are free.
    */
   async resolve(
     options: TikTokShopResolveOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok-shop/resolve", options);
+    return this.client._post("/api/v2/tiktok-shop/resolve", options, undefined, SOCIAL_TIMEOUT);
   }
 }

@@ -1,7 +1,7 @@
 # Scavio
 
 TypeScript SDK for the [Scavio API](https://scavio.dev?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) — real-time structured web
-data across 343 platforms on one API key, plus `extract()` to read
+data across 377 platforms on one API key, plus `extract()` to read
 any URL as clean Markdown, and `extract.map()` / `extract.crawl()` /
 `extract.batch()` to map, crawl and batch-extract whole websites.
 
@@ -21,7 +21,8 @@ Structured JSON in, structured JSON out. No per-site parsers to maintain.
 - **Reviews and local** — Trustpilot, Reclame Aqui (Brazil company reputation and complaints), Goodreads (book ratings and reader reviews), Barnes & Noble (book prices, bestsellers and store pickup), ThriftBooks (used book prices per format and condition), Yelp, G2, Capterra, Glassdoor, App Store, Google Play
 - **Jobs and companies** — Indeed, Glassdoor, SEC EDGAR, Companies House, Company Enrich (contacts and owner from a website or a Google Maps place)
 - **Ads transparency** — Google Ads Transparency Center, Meta Ad Library
-- **Social and video** — YouTube, TikTok, Instagram, Threads, X, LinkedIn, Reddit, Kuaishou
+- **Social and video** — YouTube, TikTok, Instagram, Threads, X, LinkedIn, Reddit, Kuaishou, Douyin, Weibo
+- **Forums, newsletters and more social networks** — Behance, Bluesky, DeviantArt, Discord, Discourse, Douban, Dribbble, Gab, Hacker News, Juejin, Lemmy, Lobsters, LowEndTalk, Mastodon, Medium, Nextdoor, NodeSeek, Patreon, Product Hunt, PTT, Snapchat, SSPAI, Stack Overflow, Substack, Telegram, Toutiao, Truth Social, Tumblr, V2EX, VK, WeChat Channels, WeChat Official Accounts, Xiaohongshu, Zhihu
 - **Any other page** — `extract()` turns a URL into Markdown, plain text or raw HTML
 - **Whole websites** — `extract.map()` lists a site's URLs, `extract.crawl()` crawls a site, `extract.batch()` extracts a list of URLs in one job
 
@@ -120,7 +121,7 @@ browsers do not allow a script to set `User-Agent`, so it is omitted there.
 ## Every endpoint by name -- `client.tools`
 
 Every endpoint has a named method (`client.etsy.search(...)`), and `client.tools` reaches all
-2,400+ of them by name: find the right one for a request, read its inputs, and call it. It is
+2,600+ of them by name: find the right one for a request, read its inputs, and call it. It is
 what agents and generic pipelines use. Searching, listing and describing run locally and are
 free; `call` bills the endpoint's credits. The tool list is bundled and decoded on first use,
 so every method is async.
@@ -12954,7 +12955,7 @@ await client.youtube.search({
   query: "typescript tutorial",
   upload_date: "this_week",       // optional
   sort_by: "relevance",           // optional
-  features: ["hd", "4k"],         // optional
+  type: "video",                  // optional: "video" or "channel"
   cursor: "...",                  // optional (pagination)
 });
 
@@ -13020,7 +13021,7 @@ await client.reddit.post({ post_id: "t3_1v6ngaf" });
 await client.reddit.post({ url: "https://reddit.com/r/typescript/comments/abc123" });
 
 // Post comments and threaded replies
-await client.reddit.postComments({ post_id: "t3_1v6ngaf", sort: "TOP" });
+await client.reddit.postComments({ post_id: "t3_1v6ngaf" });
 await client.reddit.commentReplies({
   post_id: "t3_1v6ngaf",
   cursor: "...",            // reply_cursor from a comment
@@ -13052,7 +13053,7 @@ await client.x.search({ search: "artificial intelligence", search_type: "Latest"
 
 // Tweet detail, comments, and retweeters
 await client.x.tweet({ tweet_id: "1808168603721650364" });
-await client.x.tweetComments({ tweet_id: "1808168603721650364", rank: "top" });
+await client.x.tweetComments({ tweet_id: "1808168603721650364" });
 await client.x.tweetRetweeters({ tweet_id: "1808168603721650364" });
 
 // User profile and feeds
@@ -13118,23 +13119,23 @@ takes `type` (`"posts"`, `"comments"` or `"reactions"`) to pick the feed.
 await client.tiktok.profile({ username: "testuser" });
 
 // User posts
-await client.tiktok.userPosts({ sec_user_id: "abc123", count: 30 });
+await client.tiktok.userPosts({ username: "nike" });
 
 // Video details
 await client.tiktok.video({ video_id: "vid123" });
 
-// Video transcript: timestamped segments and full text (video_id or url;
-// optional 2-letter language). Caption-less videos return available: false.
+// Video transcript: timestamped segments and full text (video_id or url).
+// Videos without captions return has_transcript: false.
 await client.tiktok.videoTranscript({ video_id: "7609177768793787679" });
 
 // Video comments
-await client.tiktok.videoComments({ video_id: "vid123", count: 20 });
+await client.tiktok.videoComments({ video_id: "vid123" });
 
 // Comment replies
 await client.tiktok.commentReplies({ video_id: "vid123", comment_id: "c456" });
 
-// Search videos (sort_type: '0' = relevance, '1' = most likes)
-await client.tiktok.searchVideos({ keyword: "dance", sort_type: "1" });
+// Search videos
+await client.tiktok.searchVideos({ keyword: "dance" });
 
 // Search users
 await client.tiktok.searchUsers({ keyword: "cooking" });
@@ -13143,7 +13144,7 @@ await client.tiktok.searchUsers({ keyword: "cooking" });
 await client.tiktok.hashtag({ hashtag_name: "fyp" });
 
 // Hashtag videos
-await client.tiktok.hashtagVideos({ hashtag_id: "h789", count: 30 });
+await client.tiktok.hashtagVideos({ hashtag_name: "fyp" });
 
 // User followers
 await client.tiktok.userFollowers({ sec_user_id: "abc123" });
@@ -13174,14 +13175,12 @@ await client.tiktok.userLive({ username: "mrbeast" });
 await client.tiktok.userRegion({ username: "mrbeast" });
 ```
 
-Every TikTok endpoint costs 1 credit. The trending, sound, similar, playlist,
-live and region endpoints return TikTok's raw payload: large numeric ids can
-lose precision when parsed as JSON numbers, so use the string forms (`id_str`,
-`sec_uid`, `sec_user_id`). `trendingVideos()` returns about 6 videos per call
-whatever `count` is set to, and `musicVideos()` ignores `count` (about 14 per
-page). Search suggestions can be empty for long-tail keywords and still bill.
-An unknown username is a billed 404 on `userLive()` and an unbilled 404 on
-`userRegion()`.
+Every TikTok endpoint costs 1 credit. Videos, users, comments and sounds carry the
+same snake_case fields on every endpoint, and lists page with `next_cursor`. Seven
+methods still answer in TikTok's own format: `userFollowers`, `userSimilar`,
+`userRegion`, `trendingSearches`, `trendingVideos`, `adsSearch` and `adsDetail`.
+There, use the string forms of large ids (`id_str`, `sec_uid`, `sec_user_id`), and
+`trendingVideos()` returns about 6 videos per call whatever `count` is set to.
 
 ### TikTok Shop
 
@@ -13222,17 +13221,16 @@ await client.tiktokShop.searchSuggestions({ search: "wireless", region: "US" });
 // Product detail (no price; a 404 is normal, see above)
 await client.tiktokShop.product({ product_id: "1732293553906094315" });
 
-// Product reviews (up to 200 per call)
+// Product reviews, 20 per page, up to page 5
 await client.tiktokShop.productReviews({
   product_id: "1732293553906094315",
-  page_size: 200,
   sort: "relevant",
 });
 
 // Category tree (28 top-level, 240 nodes)
 await client.tiktokShop.categories();
 
-// Products in a category (US and GB only)
+// Products in a category (US only)
 await client.tiktokShop.categoryProducts({ category_id: "601450" });
 
 // A shop's catalog, 30 per page
@@ -13244,23 +13242,24 @@ await client.tiktokShop.resolve({ url: "https://vt.tiktok.com/ZT2AHoGsE/" });
 
 ### Instagram
 
-20 endpoints. Typical credit cost per call:
+20 endpoints. Credit cost per call or page:
 
 | Credits | Methods |
 |---|---|
-| 1 | `profile`, `musicPosts` (per page), `userReels`, `userTagged` (2 the first time a username is looked up) |
-| 2 | `userPosts`, `userStories`, `post`, `postComments`, `commentReplies`, `searchUsers`, `searchHashtags`, `userFollowers`, `userFollowings`, `userHighlights`, `highlightStories`, `searchReels`, `searchMusic`, `searchLocations`, `userSimilar`, `postLikers` |
-| 8 | `searchUsers` / `searchHashtags` when a `cursor` is sent |
+| 1 | `profile`, `userReels`, `musicPosts`, `userTagged` (2 the first time a username is looked up) |
+| 2 | every other method |
+| 8 | `searchUsers` when a `cursor` is sent |
 
-A request can cost up to 10 when it needs extra work; `credits_used` in the
-response is the exact charge.
+`userTagged`, `userSimilar`, `searchUsers`, `searchReels`, `searchMusic` and
+`searchLocations` can cost up to 10 when a request needs extra work;
+`credits_used` in the response is the exact charge.
 
 ```typescript
 // User profile
 await client.instagram.profile({ username: "instagram" });
 
 // User posts / reels / tagged
-await client.instagram.userPosts({ username: "instagram", count: 12 });
+await client.instagram.userPosts({ username: "instagram" });
 await client.instagram.userReels({ username: "instagram" });
 await client.instagram.userTagged({ username: "instagram" });
 
@@ -13274,7 +13273,7 @@ await client.instagram.post({ shortcode: "DUajw4YkorV" });
 await client.instagram.postLikers({ shortcode: "DUajw4YkorV" });
 
 // Post comments and replies
-await client.instagram.postComments({ shortcode: "DUajw4YkorV", sort_order: "newest" });
+await client.instagram.postComments({ shortcode: "DUajw4YkorV" });
 await client.instagram.commentReplies({ media_id: "123", comment_id: "456" });
 
 // Search users, hashtags, Reels and places
@@ -13288,33 +13287,28 @@ await client.instagram.searchMusic({ keyword: "espresso" });
 await client.instagram.musicPosts({ music_id: "1747512212697470" });
 
 // Followers / followings / similar accounts
-await client.instagram.userFollowers({ username: "instagram", count: 50 });
+await client.instagram.userFollowers({ username: "instagram" });
 await client.instagram.userFollowings({ username: "instagram" });
 await client.instagram.userSimilar({ username: "mrbeast" });
 ```
 
 ### Threads
 
-Six endpoints, and the credit cost is a function of the body: **2 credits when
-you address a user by `user_id`, 4 when you address them by `username`.** A
-handle needs an extra lookup, so it costs a second call. Only `profile`,
-`userPosts` and `userReplies` are username-keyed; `post`, `postComments` and
-`searchUsers` always cost 2.
+Six endpoints. `profile`, `userPosts` and `userReplies` take a `username` and cost
+4 credits; `post`, `postComments` and `searchUsers` cost 2.
 
 ```typescript
-// Resolve the handle once, then stay on the cheap path
-const found = await client.threads.searchUsers({ query: "zuck" });
+const found = await client.threads.searchUsers({ query: "natgeo" });
 
-await client.threads.profile({ user_id: "63625256886" });
-await client.threads.userPosts({ user_id: "63625256886", cursor });
-await client.threads.userReplies({ user_id: "63625256886" });
-await client.threads.post({ url: "https://www.threads.net/@zuck/post/..." });
+await client.threads.profile({ username: "natgeo" });
+await client.threads.userPosts({ username: "natgeo", cursor });
+await client.threads.userReplies({ username: "natgeo" });
+await client.threads.post({ url: "https://www.threads.net/@natgeo/post/..." });
 await client.threads.postComments({ post_id: "3141..." });
 ```
 
 There is no Threads content search — `searchUsers` is people search and it is
-the only search Threads exposes. Missing or conflicting identifiers return 422,
-not 400; no match returns 404.
+the only search Threads exposes. No match returns 404 and is free.
 
 ### Kuaishou
 
@@ -13334,6 +13328,59 @@ await client.kuaishou.videosBatch({ photo_ids: ["3xdef...", "3xghi..."] }); // 4
 `videosBatch` costs 40 whether you send 1 id or 20, so fill the batch. If all
 you have is a share link, `userResolve()` turns it into a user id for 1 credit
 rather than paying 10 for `profile()`. Missing identifiers return 422.
+
+### Forums, newsletters and more social networks
+
+34 platforms, one namespace each. Lists return `next_cursor` and `has_more` where
+more pages exist: send `next_cursor` back as `cursor` with the same parameters
+within 24 hours. The data comes back as the platform shows it, in its own language.
+A call that finds nothing is free.
+
+```typescript
+await client.hackernews.frontPage();
+await client.bluesky.userPosts({ username: "bsky.app" });
+await client.telegram.channelPosts({ username: "telegram" });
+await client.stackoverflow.search({ keyword: "python asyncio" });
+await client.substack.publicationPosts({ url: "https://lenny.substack.com", since: "2026-10-01" });
+await client.xiaohongshu.search({ keyword: "starbucks", sort: "newest", published: "last_7_days" });
+```
+
+| Platform | Namespace and methods | Credits |
+|---|---|---|
+| [Behance](https://scavio.dev/docs/behance-search-users?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `behance`: `searchUsers` | 1 |
+| [Bluesky](https://scavio.dev/docs/bluesky-post-thread?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `bluesky`: `postThread`, `profile`, `searchUsers`, `userFollowers`, `userFollowing`, `userPosts` | 1 |
+| [DeviantArt](https://scavio.dev/docs/deviantart-popular?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `deviantart`: `popular`, `post`, `profile`, `search`, `userPosts` | 1; `post`, `profile` 2 |
+| [Discord](https://scavio.dev/docs/discord-server?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `discord`: `server`, `serverWidget`, `servers` | 1; `serverWidget` 3 |
+| [Discourse](https://scavio.dev/docs/discourse-latest?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `discourse`: `latest`, `search`, `topic` | 7; `topic` 3; `search` 6 |
+| [Douban](https://scavio.dev/docs/douban-chart?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `douban`: `chart`, `group`, `groupTopic`, `person`, `profile`, `search`, `subject`, `subjectComments` | 1; `person`, `subjectComments` 3; `profile` 4; `chart` 6 |
+| [Dribbble](https://scavio.dev/docs/dribbble-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `dribbble`: `profile`, `search`, `searchUsers` | 1; `profile` 3 |
+| [Gab](https://scavio.dev/docs/gab-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `gab`: `post`, `postComments`, `profile`, `userPosts` | 1 |
+| [Hacker News](https://scavio.dev/docs/hackernews-ask?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `hackernews`: `ask`, `frontPage`, `postComments`, `profile`, `search`, `show` | 3; `profile` 1; `frontPage` 4; `postComments` 10 |
+| [Juejin](https://scavio.dev/docs/juejin-recommended?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `juejin`: `recommended` | 10 |
+| [Lemmy](https://scavio.dev/docs/lemmy-community-comments?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lemmy`: `communityComments`, `communityPosts`, `feed`, `search` | 1 |
+| [Lobsters](https://scavio.dev/docs/lobsters-latest?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lobsters`: `latest`, `post`, `postComments`, `profile`, `tagPosts`, `tags`, `trending` | 1; `tags` 2 |
+| [LowEndTalk](https://scavio.dev/docs/lowendtalk-category-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lowendtalk`: `categoryPosts`, `latest`, `postComments` | 1 |
+| [Mastodon](https://scavio.dev/docs/mastodon-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `mastodon`: `profile`, `timeline`, `trending`, `userPosts` | 1 |
+| [Medium](https://scavio.dev/docs/medium-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `medium`: `post`, `profile`, `publication`, `publicationPosts`, `searchTags`, `tagPosts`, `userPosts` | 2; `publicationPosts`, `tagPosts`, `userPosts` 1; `publication` 4 |
+| [Nextdoor](https://scavio.dev/docs/nextdoor-city-neighborhoods?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `nextdoor`: `cityNeighborhoods`, `profile` | 1 |
+| [NodeSeek](https://scavio.dev/docs/nodeseek-category-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `nodeseek`: `categoryPosts`, `latest`, `post`, `postComments`, `profile` | 1; `profile` 4 |
+| [Patreon](https://scavio.dev/docs/patreon-creators?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `patreon`: `creators`, `profile`, `userPosts` | 1 |
+| [Product Hunt](https://scavio.dev/docs/producthunt-launch?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `producthunt`: `launch`, `product`, `productReviews`, `trending` | 1; `product` 2 |
+| [PTT](https://scavio.dev/docs/ptt-board-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `ptt`: `boardPosts`, `boardsDirectory`, `boardsTrending`, `post`, `postComments`, `search` | 9; `post`, `postComments` 1; `boardsDirectory`, `boardsTrending` 2 |
+| [Snapchat](https://scavio.dev/docs/snapchat-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `snapchat`: `post`, `profile`, `userPosts`, `userStories` | 1 |
+| [SSPAI](https://scavio.dev/docs/sspai-recommended?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `sspai`: `recommended` | 6 |
+| [Stack Overflow](https://scavio.dev/docs/stackoverflow-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `stackoverflow`: `post`, `postAnswers`, `profile`, `search`, `trending` | 3; `post` 1; `profile` 4; `postAnswers` 9 |
+| [Substack](https://scavio.dev/docs/substack-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `substack`: `post`, `postComments`, `publication`, `publicationPosts`, `search`, `searchPosts`, `userNotes` | 1; `searchPosts` 2 |
+| [Telegram](https://scavio.dev/docs/telegram-channel?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `telegram`: `channel`, `channelPosts`, `channelSearch`, `group`, `post`, `postComments`, `search`, `user` | 1 |
+| [Toutiao](https://scavio.dev/docs/toutiao-article?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `toutiao`: `article`, `postComments`, `profile`, `trending`, `userPosts`, `userSearch`, `video` | 1; `trending` 5 |
+| [Truth Social](https://scavio.dev/docs/truthsocial-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `truthsocial`: `post`, `profile`, `trending`, `userPosts`, `userReplies` | 1 |
+| [Tumblr](https://scavio.dev/docs/tumblr-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `tumblr`: `profile`, `tag`, `userPosts` | 9; `profile` 1 |
+| [V2EX](https://scavio.dev/docs/v2ex-node-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `v2ex`: `nodePosts`, `post`, `profile`, `trending` | 6; `post` 1; `profile` 4; `trending` 5 |
+| [VK](https://scavio.dev/docs/vk-community?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `vk`: `community`, `userPosts` | 1; `userPosts` 4 |
+| [WeChat Channels](https://scavio.dev/docs/wechat-channels-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `wechatChannels`: `profile`, `video`, `videoComments` | 6; `video` 5 |
+| [WeChat Official Accounts](https://scavio.dev/docs/wechat-account?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `wechat`: `account`, `accountArticles`, `accountArticlesToday`, `article`, `articleComments`, `articleCommentsReplies`, `articleMetrics`, `search` | 6; `article`, `articleMetrics` 4; `articleComments`, `articleCommentsReplies` 5 |
+| [Xiaohongshu](https://scavio.dev/docs/xiaohongshu-hashtag?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `xiaohongshu`: `hashtag`, `hashtagPosts`, `post`, `postComments`, `postCommentsReplies`, `postVideo`, `product`, `productReviews`, `profile`, `search`, `searchProducts`, `searchSuggestions`, `searchUsers`, `trending`, `trendingSearches`, `userFollowers`, `userFollowing`, `userPosts` | 4 |
+| [Zhihu](https://scavio.dev/docs/zhihu-article-endorsement?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `zhihu`: `articleEndorsement`, `articleRelated`, `columnPosts`, `pin`, `pinComments`, `post`, `postComments`, `postCommentsReplies`, `profile`, `question`, `questionAnswers`, `questionComments`, `questionRelated`, `search`, `searchColumns`, `searchDiscover`, `searchEbooks`, `searchPapers`, `searchPremium`, `searchSuggestions`, `searchTopics`, `searchTrending`, `searchUsers`, `trending`, `userAnswers`, `userArticles`, `userPins` | 1 |
 
 ### eBay
 
@@ -18114,14 +18161,53 @@ All error classes:
 | `ScavioAPIError` | other | Catch-all (has `.statusCode`; a 409 from cancelling a finished job lands here) |
 | `ScavioJobTimeoutError` | — | `crawl()`/`batch()` with `wait: true` outlived `waitTimeout`; carries `jobId` |
 
-Threads and Kuaishou answer a missing or conflicting identifier with **422**, not
-400 — those routes have no 400 at all. Both map to `BadRequestError`, so one
+A refused input is a **400** or a **422**, by endpoint. Both map to `BadRequestError`, so one
 `catch (e) { if (e instanceof BadRequestError) }` covers validation failures on
 every platform. `e.statusCode` still reports whichever status the API sent.
 
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.139.0
+
+Nine social platforms moved to the new version of their API (`/api/v2/`), and 34
+platforms were added. No method was renamed. The full list of changes is in the
+[migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+- **TikTok, Instagram and Kuaishou answer in a new format.** Code that reads
+  their responses needs changes. Each now has one schema with snake_case
+  names on every endpoint: lists come back as `videos`, `users`, `comments`,
+  `posts` and so on, with `next_cursor` and `has_more`. Before, most of them
+  returned the platform's own nested payload.
+- **Douyin, YouTube, X, Reddit, Threads and TikTok Shop keep their format.**
+  A field the new version cannot fill is null, never removed.
+- **Cursors do not carry over.** A cursor from the previous version is refused,
+  and a new one works for 24 hours with the same parameters it came from.
+- **A call that finds nothing is free** on the new version.
+- **Main parameters that are gone:** page sizes (`count`, `limit`) on TikTok,
+  Instagram and Douyin; TikTok `searchVideos` sort and publish time; YouTube
+  `search` duration, features and the playlist and movie types; the comment
+  sort on Reddit, X and Instagram; `has_media` and `verified_only` on TikTok
+  Shop reviews; the GB region on TikTok Shop except `product` and
+  `searchSuggestions`.
+- **Accounts by username:** TikTok `profile` and `userPosts`, and Threads
+  `profile`, `userPosts` and `userReplies`, take a `username` only.
+- **Still on the previous API, unchanged:** LinkedIn, Weibo, and the methods
+  with no new version: `youtube`: `streams`; `reddit`: `userComments`,
+  `searchComments`, `searchSubreddits`; `tiktok`: `userFollowers`,
+  `trendingSearches`, `trendingVideos`, `userSimilar`, `userRegion`,
+  `adsDetail`, `adsSearch`; `instagram`: `userTagged`, `searchUsers`,
+  `searchReels`, `searchMusic`, `searchLocations`, `userSimilar`;
+  `tiktokShop`: `searchSuggestions`, `product`; `kuaishou`: `profile`,
+  `userResolve`, `videoComments`, `commentReplies`, `videosBatch`,
+  `searchLive`, `tagFeed`; `douyin`: `hashtag`, `hashtagVideos`, `liveRoom`,
+  `searchHashtags`, `searchLive`, `searchUsers`, `userFollowers`,
+  `userFollowing`, `userLikes`, `userLive`, `videoStatistics`.
+- **To stay on the old format for now,** pin `scavio@0.138.0`. The previous API
+  works until SUNSET_DATE.
+- The request timeout is raised to at least 100 s on these methods; a longer
+  timeout is never lowered.
 
 ## Runtime Support
 

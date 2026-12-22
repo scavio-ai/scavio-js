@@ -97,7 +97,7 @@ describe("client.tools", () => {
     const fetch = stubFetch();
     await client.tools.call("douyin_user_posts", { sec_user_id: "MS4w" });
     const [url, init] = fetch.mock.calls[0]!;
-    expect(url).toBe("https://api.scavio.dev/api/v1/douyin/user/posts");
+    expect(url).toBe("https://api.scavio.dev/api/v2/douyin/user/posts");
     expect(JSON.parse((init as RequestInit).body as string)).toEqual({ sec_user_id: "MS4w" });
   });
 

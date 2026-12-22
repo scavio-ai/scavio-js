@@ -7,7 +7,7 @@ const CALLS: [ns: string, method: string, path: string, body: Record<string, unk
   ["linkedin", "adsDetail", "/api/v1/linkedin/ads/detail", { ad_id: "123" }],
   ["tiktok", "adsSearch", "/api/v1/tiktok/ads/search", { keyword: "skincare" }],
   ["tiktok", "adsDetail", "/api/v1/tiktok/ads/detail", { ad_id: "7585397287044694017" }],
-  ["tiktok", "adsTop", "/api/v1/tiktok/ads/top", {}],
+  ["tiktok", "adsTop", "/api/v2/tiktok/ads/top", {}],
   ["homeDepot", "clearance", "/api/v1/homedepot/clearance", { store_id: "1103" }],
   ["google", "mapsGeoGrid", "/api/v2/google/maps/geo-grid", { query: "coffee shop", center: { lat: 40.7, lng: -74 } }],
   ["extract", "screenshot", "/api/v1/extract/screenshot", { url: "https://example.com", mode: "advanced" }],

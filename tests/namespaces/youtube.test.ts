@@ -24,7 +24,7 @@ describe("YouTubeNamespace", () => {
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ search: "typescript tutorial" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/search",
+      "https://api.scavio.dev/api/v2/youtube/search",
       expect.anything(),
     );
   });
@@ -102,7 +102,7 @@ describe("YouTubeNamespace", () => {
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ search: "cats", sort_by: "view_count" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/shorts",
+      "https://api.scavio.dev/api/v2/youtube/shorts",
       expect.anything(),
     );
   });
@@ -114,48 +114,48 @@ describe("YouTubeNamespace", () => {
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ search: "how to", region: "US" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/suggestions",
+      "https://api.scavio.dev/api/v2/youtube/suggestions",
       expect.anything(),
     );
   });
 
-  it("video sends POST to /api/v1/youtube/video", async () => {
+  it("video sends POST to /api/v2/youtube/video", async () => {
     await client.youtube.video({ video_id: "dQw4w9WgXcQ" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ video_id: "dQw4w9WgXcQ" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/video",
+      "https://api.scavio.dev/api/v2/youtube/video",
       expect.anything(),
     );
   });
 
-  it("metadata is a deprecated alias that posts to /api/v1/youtube/video", async () => {
+  it("metadata is a deprecated alias that posts to /api/v2/youtube/video", async () => {
     await client.youtube.metadata({ video_id: "dQw4w9WgXcQ" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ video_id: "dQw4w9WgXcQ" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/video",
+      "https://api.scavio.dev/api/v2/youtube/video",
       expect.anything(),
     );
   });
 
-  it("comments sends POST to /api/v1/youtube/comments", async () => {
+  it("comments sends POST to /api/v2/youtube/comments", async () => {
     await client.youtube.comments({ video_id: "abc", cursor: "C1" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ video_id: "abc", cursor: "C1" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/comments",
+      "https://api.scavio.dev/api/v2/youtube/comments",
       expect.anything(),
     );
   });
 
-  it("commentReplies sends POST to /api/v1/youtube/comments/replies", async () => {
+  it("commentReplies sends POST to /api/v2/youtube/comments/replies", async () => {
     await client.youtube.commentReplies({
       video_id: "abc",
       reply_cursor: "R1",
@@ -165,31 +165,31 @@ describe("YouTubeNamespace", () => {
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ video_id: "abc", reply_cursor: "R1" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/comments/replies",
+      "https://api.scavio.dev/api/v2/youtube/comments/replies",
       expect.anything(),
     );
   });
 
-  it("transcript sends POST to /api/v1/youtube/transcript", async () => {
+  it("transcript sends POST to /api/v2/youtube/transcript", async () => {
     await client.youtube.transcript({ video_id: "abc", format: "srt" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ video_id: "abc", format: "srt" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/transcript",
+      "https://api.scavio.dev/api/v2/youtube/transcript",
       expect.anything(),
     );
   });
 
-  it("related sends POST to /api/v1/youtube/related", async () => {
+  it("related sends POST to /api/v2/youtube/related", async () => {
     await client.youtube.related({ video_id: "abc" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ video_id: "abc" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/related",
+      "https://api.scavio.dev/api/v2/youtube/related",
       expect.anything(),
     );
   });
@@ -201,67 +201,67 @@ describe("YouTubeNamespace", () => {
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ search: "mkbhd" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/channel/search",
+      "https://api.scavio.dev/api/v2/youtube/channel/search",
       expect.anything(),
     );
   });
 
-  it("channel sends POST to /api/v1/youtube/channel", async () => {
+  it("channel sends POST to /api/v2/youtube/channel", async () => {
     await client.youtube.channel({ channel_id: "UC123" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ channel_id: "UC123" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/channel",
+      "https://api.scavio.dev/api/v2/youtube/channel",
       expect.anything(),
     );
   });
 
-  it("channelVideos sends POST to /api/v1/youtube/channel/videos", async () => {
+  it("channelVideos sends POST to /api/v2/youtube/channel/videos", async () => {
     await client.youtube.channelVideos({ channel_id: "UC123", cursor: "C1" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ channel_id: "UC123", cursor: "C1" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/channel/videos",
+      "https://api.scavio.dev/api/v2/youtube/channel/videos",
       expect.anything(),
     );
   });
 
-  it("channelShorts sends POST to /api/v1/youtube/channel/shorts", async () => {
+  it("channelShorts sends POST to /api/v2/youtube/channel/shorts", async () => {
     await client.youtube.channelShorts({ channel_id: "UC123" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ channel_id: "UC123" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/channel/shorts",
+      "https://api.scavio.dev/api/v2/youtube/channel/shorts",
       expect.anything(),
     );
   });
 
-  it("channelCommunity sends POST to /api/v1/youtube/channel/community", async () => {
+  it("channelCommunity sends POST to /api/v2/youtube/channel/community", async () => {
     await client.youtube.channelCommunity({ channel_id: "UC123" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ channel_id: "UC123" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/channel/community",
+      "https://api.scavio.dev/api/v2/youtube/channel/community",
       expect.anything(),
     );
   });
 
-  it("channelResolve sends POST to /api/v1/youtube/channel/resolve", async () => {
+  it("channelResolve sends POST to /api/v2/youtube/channel/resolve", async () => {
     await client.youtube.channelResolve({ channel: "@mkbhd" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ channel: "@mkbhd" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v1/youtube/channel/resolve",
+      "https://api.scavio.dev/api/v2/youtube/channel/resolve",
       expect.anything(),
     );
   });

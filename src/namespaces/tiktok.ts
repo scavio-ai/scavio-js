@@ -1,21 +1,21 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
 export interface TikTokProfileOptions {
-  /** TikTok @username (without the @). */
-  username?: string;
-  /** TikTok sec_user_id. */
-  sec_user_id?: string;
+  /** TikTok username, with or without the @ (e.g. "nike"). */
+  username: string;
   [key: string]: unknown;
 }
 
 export interface TikTokUserPostsOptions {
-  /** TikTok sec_user_id. */
-  sec_user_id: string;
-  /** Pagination cursor (default '0'). */
+  /** TikTok username, with or without the @ (e.g. "nike"). */
+  username: string;
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Results per page (1-30). */
-  count?: number;
-  /** '0' = latest, '1' = popular. */
+  /** 0 = latest (default), 1 = popular. */
   sort_type?: "0" | "1";
   [key: string]: unknown;
 }
@@ -29,20 +29,22 @@ export interface TikTokVideoOptions {
 export interface TikTokVideoTranscriptOptions {
   /** TikTok video id. Pass this or `url`. */
   video_id?: string;
-  /** A TikTok video URL or share link (alternative to video_id, max 2000 characters). */
+  /**
+   * A TikTok video link, instead of video_id (e.g.
+   * "https://www.tiktok.com/@nike/video/7721030084617866509").
+   */
   url?: string;
-  /** Preferred transcript language as a 2-letter code; defaults to the original spoken language. */
-  language?: string;
   [key: string]: unknown;
 }
 
 export interface TikTokVideoCommentsOptions {
   /** TikTok video id. */
   video_id: string;
-  /** Pagination cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Results per page (1-50). */
-  count?: number;
   [key: string]: unknown;
 }
 
@@ -51,34 +53,33 @@ export interface TikTokCommentRepliesOptions {
   video_id: string;
   /** Parent comment id. */
   comment_id: string;
-  /** Pagination cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Results per page (1-50). */
-  count?: number;
   [key: string]: unknown;
 }
 
 export interface TikTokSearchVideosOptions {
   /** Search keyword (1-500 characters). */
   keyword: string;
-  /** Pagination cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Results per page (1-30). */
-  count?: number;
-  /** '0' = relevance, '1' = most likes. */
-  sort_type?: "0" | "1";
-  /** Age filter in days: 0 = all time, 1, 7, 30, 90, 180. */
-  publish_time?: "0" | "1" | "7" | "30" | "90" | "180";
   [key: string]: unknown;
 }
 
 export interface TikTokSearchUsersOptions {
   /** Search keyword (1-500 characters). */
   keyword: string;
-  /** Pagination cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Results per page (1-30). */
-  count?: number;
   [key: string]: unknown;
 }
 
@@ -91,12 +92,10 @@ export interface TikTokHashtagOptions {
 }
 
 export interface TikTokHashtagVideosOptions {
+  /** The hashtag, with or without #. Faster than hashtag_id (e.g. "fitness"). */
+  hashtag_name?: string;
   /** Hashtag id. */
-  hashtag_id: string;
-  /** Pagination cursor (default '0'). */
-  cursor?: string;
-  /** Results per page (1-30). */
-  count?: number;
+  hashtag_id?: string;
   [key: string]: unknown;
 }
 
@@ -113,14 +112,15 @@ export interface TikTokUserFollowersOptions {
 }
 
 export interface TikTokUserFollowingsOptions {
-  /** TikTok sec_user_id. */
-  sec_user_id: string;
-  /** Results per page (1-20). */
-  count?: number;
-  /** Pagination token from a prior response. */
+  /** TikTok username, with or without the @ (e.g. "nike"). */
+  username?: string;
+  /**
+   * The account's sec_user_id, instead of username (e.g.
+   * "MS4wLjABAAAA_3ndMt8d_tECTdpKgCxcx238tOnQZX-20wqN01aMui5zQ7hsqSdff-jC5qYC-Cl_").
+   */
+  sec_user_id?: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   page_token?: string;
-  /** Minimum timestamp cursor. */
-  min_time?: number;
   [key: string]: unknown;
 }
 
@@ -137,38 +137,36 @@ export interface TikTokSearchSuggestionsOptions {
 }
 
 export interface TikTokMusicOptions {
-  /** The sound's numeric id, as a string. */
+  /** The sound's numeric id (e.g. "6684054500522593030"). */
   music_id: string;
   [key: string]: unknown;
 }
 
 export interface TikTokMusicVideosOptions {
-  /** The sound's numeric id, as a string. */
+  /** The sound's numeric id (e.g. "6684054500522593030"). */
   music_id: string;
-  /** Pagination cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Videos per page (1-30). Ignored by the source site; pages hold about 14. */
-  count?: number;
   [key: string]: unknown;
 }
 
 export interface TikTokSearchMusicOptions {
   /** Search keyword (1-500 characters). */
   keyword: string;
-  /** Pagination offset: the previous response's cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Sounds per page (1-20). */
-  count?: number;
   [key: string]: unknown;
 }
 
 export interface TikTokMusicChartOptions {
-  /** 'top' = Top 50 (server default), 'viral' = Viral 50. */
+  /** top = Top 50, viral = Viral 50. */
   chart?: "top" | "viral";
-  /** Pagination cursor (default '0'). */
-  cursor?: string;
-  /** Sounds per page (1-50). */
-  count?: number;
   [key: string]: unknown;
 }
 
@@ -181,22 +179,29 @@ export interface TikTokUserSimilarOptions {
 }
 
 export interface TikTokUserPlaylistsOptions {
-  /** TikTok sec_user_id. */
-  sec_user_id: string;
-  /** Pagination cursor (default '0'). */
+  /** TikTok username, with or without the @ (e.g. "nike"). */
+  username?: string;
+  /**
+   * The account's sec_user_id, instead of username (e.g.
+   * "MS4wLjABAAAA_3ndMt8d_tECTdpKgCxcx238tOnQZX-20wqN01aMui5zQ7hsqSdff-jC5qYC-Cl_").
+   */
+  sec_user_id?: string;
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Playlists per page (1-30). */
-  count?: number;
   [key: string]: unknown;
 }
 
 export interface TikTokPlaylistVideosOptions {
-  /** The playlist's numeric id (mixId from userPlaylists), as a string. */
+  /** playlist_id from user/playlists (e.g. "7646581660414905119"). */
   playlist_id: string;
-  /** Pagination cursor (default '0'). */
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
   cursor?: string;
-  /** Videos per page (1-30). */
-  count?: number;
   [key: string]: unknown;
 }
 
@@ -235,83 +240,129 @@ export interface TikTokAdsDetailOptions {
 }
 
 export interface TikTokAdsTopOptions {
-  /** Restrict results to a single industry. */
-  industry?: string;
-  /** Two-letter country the ad ran in. */
+  /**
+   * Two-letter country, defaults to US. One of AE, AR, AU, BR, CA, CO, DE, ES, FR, GB, ID, IT, JP, KR,
+   * MX, MY, NL, PH, PK, RO, SA, SE, SG, TH, TR, US, VN, ZA (e.g. "US").
+   */
   country?: string;
-  /** Page number */
-  page?: number;
-  /** Results per page */
-  limit?: number;
+  /** Days to rank over: 7, 30 (default) or 180 (e.g. 30). */
+  period?: 7 | 30 | 180;
+  /**
+   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
+   * the first page.
+   */
+  cursor?: string;
   [key: string]: unknown;
 }
 
 export class TikTokNamespace {
   constructor(private client: Scavio) {}
 
+  /**
+   * A TikTok account by username: display name, bio, link in bio, follower, following, like, video and
+   * friend counts, verified and private flags, avatar and creation date. 1 credit. Nothing found,
+   * refused inputs and failed calls are free.
+   */
   async profile(
     options: TikTokProfileOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/profile", options);
-  }
-
-  async userPosts(
-    options: TikTokUserPostsOptions,
-  ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/user/posts", options);
-  }
-
-  async video(
-    options: TikTokVideoOptions,
-  ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/video", options);
+    return this.client._post("/api/v2/tiktok/profile", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Spoken-word transcript of a TikTok video, as timestamped segments and
-   * full text. Pass `video_id` or `url`. Videos with no spoken captions
-   * (music, dance, muted clips) return `available: false`. 1 credit.
+   * An account's videos by username, about 30 per page, newest first or most popular. Each video carries
+   * the same fields everywhere: id, link, description, time, duration, counts, hashtags, sound and
+   * author. Paging works on the newest-first order only. 1 credit per page. Nothing found, refused
+   * inputs and failed calls are free.
+   */
+  async userPosts(
+    options: TikTokUserPostsOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v2/tiktok/user/posts", options, undefined, SOCIAL_TIMEOUT);
+  }
+
+  /**
+   * One TikTok video by id. Each video carries the same fields everywhere: id, link, description, time,
+   * duration, counts, hashtags, sound and author. 1 credit. Nothing found, refused inputs and failed
+   * calls are free.
+   */
+  async video(
+    options: TikTokVideoOptions,
+  ): Promise<Record<string, unknown>> {
+    return this.client._post("/api/v2/tiktok/video", options, undefined, SOCIAL_TIMEOUT);
+  }
+
+  /**
+   * The spoken words of a TikTok video as timed segments and full text, in the language it was spoken.
+   * has_transcript is false for videos with no captions (music, dance or muted clips). 1 credit. Nothing
+   * found, refused inputs and failed calls are free.
    */
   async videoTranscript(
     options: TikTokVideoTranscriptOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/video/transcript", options);
+    return this.client._post("/api/v2/tiktok/video/transcript", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * Comments on a TikTok video, up to 20 per page, with text, time, likes, reply count and author. 1
+   * credit per page. Nothing found, refused inputs and failed calls are free.
+   */
   async videoComments(
     options: TikTokVideoCommentsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/video/comments", options);
+    return this.client._post("/api/v2/tiktok/video/comments", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * Replies to one comment, up to 20 per page. 1 credit per page. Nothing found, refused inputs and
+   * failed calls are free.
+   */
   async commentReplies(
     options: TikTokCommentRepliesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/video/comments/replies", options);
+    return this.client._post("/api/v2/tiktok/video/comments/replies", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * Search TikTok videos by keyword, about 10 to 20 per page. Each video carries the same fields
+   * everywhere: id, link, description, time, duration, counts, hashtags, sound and author. 1 credit per
+   * page. Nothing found, refused inputs and failed calls are free.
+   */
   async searchVideos(
     options: TikTokSearchVideosOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/search/videos", options);
+    return this.client._post("/api/v2/tiktok/search/videos", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * Search TikTok accounts by keyword, 10 to 20 per page, with sec_user_id and counts. 1 credit per
+   * page. Nothing found, refused inputs and failed calls are free.
+   */
   async searchUsers(
     options: TikTokSearchUsersOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/search/users", options);
+    return this.client._post("/api/v2/tiktok/search/users", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * A TikTok hashtag by name or id: description, video count, view count and cover. 1 credit. Nothing
+   * found, refused inputs and failed calls are free.
+   */
   async hashtag(
     options: TikTokHashtagOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/hashtag", options);
+    return this.client._post("/api/v2/tiktok/hashtag", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /**
+   * About 10 videos for a TikTok hashtag, by name or id. Each video carries the same fields everywhere:
+   * id, link, description, time, duration, counts, hashtags, sound and author. One page only. 1 credit.
+   * Nothing found, refused inputs and failed calls are free.
+   */
   async hashtagVideos(
     options: TikTokHashtagVideosOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/hashtag/videos", options);
+    return this.client._post("/api/v2/tiktok/hashtag/videos", options, undefined, SOCIAL_TIMEOUT);
   }
 
   async userFollowers(
@@ -320,10 +371,14 @@ export class TikTokNamespace {
     return this.client._post("/api/v1/tiktok/user/followers", options);
   }
 
+  /**
+   * The accounts a TikTok user follows, up to 20 per page, with bio, country and counts. 1 credit per
+   * page. Nothing found, refused inputs and failed calls are free.
+   */
   async userFollowings(
     options: TikTokUserFollowingsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/user/followings", options);
+    return this.client._post("/api/v2/tiktok/user/followings", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -348,60 +403,55 @@ export class TikTokNamespace {
   }
 
   /**
-   * TikTok search autocomplete suggestions for a keyword. Long-tail keywords
-   * can return none, which is still a billed answer. Costs 1 credit.
+   * The related searches TikTok shows for a keyword, in its order. Long-tail keywords may return none. 1
+   * credit. Nothing found, refused inputs and failed calls are free.
    */
   async searchSuggestions(
     options: TikTokSearchSuggestionsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/search/suggestions", options);
+    return this.client._post("/api/v2/tiktok/search/suggestions", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * A TikTok sound by id: title, artist, album, duration, how many videos use
-   * it, original vs commercial, play URL, cover, and chart rank when charting.
-   * Costs 1 credit.
-   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
-   * numbers, so use the string forms (`id_str`, `sec_uid`).
+   * A TikTok sound by id: title, artist, album, duration, how many videos use it, original, commercial
+   * and copyright flags, play link and cover. 1 credit. Nothing found, refused inputs and failed calls
+   * are free.
    */
   async music(options: TikTokMusicOptions): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/music", options);
+    return this.client._post("/api/v2/tiktok/music", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Videos that use a TikTok sound, about 14 per page (`count` is ignored
-   * on the source site). Costs 1 credit.
-   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
-   * numbers, so use the string forms (`id_str`, `sec_uid`).
+   * Videos that use a TikTok sound, up to 20 per page. Each video carries the same fields everywhere:
+   * id, link, description, time, duration, counts, hashtags, sound and author. A short page is not the
+   * last one: has_more says when it is. 1 credit per page. Nothing found, refused inputs and failed
+   * calls are free.
    */
   async musicVideos(
     options: TikTokMusicVideosOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/music/videos", options);
+    return this.client._post("/api/v2/tiktok/music/videos", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Search TikTok sounds by keyword: id, title, artist, duration, usage count
-   * and play URL. Costs 1 credit.
-   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
-   * numbers, so use the string forms (`id_str`, `sec_uid`).
+   * Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count,
+   * release date and play link. 1 credit per page. Nothing found, refused inputs and failed calls are
+   * free.
    */
   async searchMusic(
     options: TikTokSearchMusicOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/search/music", options);
+    return this.client._post("/api/v2/tiktok/search/music", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * TikTok's Top 50 or Viral 50 sound chart, with each sound's details and
-   * trend. One global chart, no region filter. Costs 1 credit.
-   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
-   * numbers, so use the string forms (`id_str`, `sec_uid`).
+   * The top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global
+   * chart. 1 credit. Nothing found, refused inputs and failed calls are free.
    */
   async musicChart(
     options: TikTokMusicChartOptions = {},
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/music/chart", options);
+    return this.client._post("/api/v2/tiktok/music/chart", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -417,35 +467,37 @@ export class TikTokNamespace {
   }
 
   /**
-   * A TikTok user's playlists (series): id, name, video count and cover.
-   * Accounts without playlists return an empty list. Costs 1 credit.
+   * An account's playlists, up to 30 per page, with id, title, video count and cover. Accounts without
+   * playlists return an empty list. 1 credit per page. Nothing found, refused inputs and failed calls
+   * are free.
    */
   async userPlaylists(
     options: TikTokUserPlaylistsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/user/playlists", options);
+    return this.client._post("/api/v2/tiktok/user/playlists", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Videos in a TikTok playlist, with pagination. Costs 1 credit.
-   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
-   * numbers, so use the string forms (`id_str`, `sec_uid`).
+   * The videos in a TikTok playlist, in its order, up to 30 per page. Each video carries the same fields
+   * everywhere: id, link, description, time, duration, counts, hashtags, sound and author. Deleted or
+   * private videos are left out. 1 credit per page. Nothing found, refused inputs and failed calls are
+   * free.
    */
   async playlistVideos(
     options: TikTokPlaylistVideosOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/playlist/videos", options);
+    return this.client._post("/api/v2/tiktok/playlist/videos", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
-   * Whether a TikTok user is live now: the user, live room status (2 = live,
-   * 4 = not live), title, start time and viewer counts. An unknown username is
-   * a billed 404. Costs 1 credit.
+   * Whether a TikTok account is live right now. When it is: room title, start time, current, peak and
+   * total viewers, likes, comments, shares, products and stream link. 1 credit. Nothing found, refused
+   * inputs and failed calls are free.
    */
   async userLive(
     options: TikTokUsernameOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/user/live", options);
+    return this.client._post("/api/v2/tiktok/user/live", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /**
@@ -476,10 +528,11 @@ export class TikTokNamespace {
   }
 
   /**
-   * Get the top-performing ads on TikTok, optionally filtered by industry and country. Returns each ad's
-   * click-through rate, likes, a performance highlight and cover, with pagination. Costs 1 credit.
+   * The top ads on TikTok in one country over 7, 30 or 180 days, about 20 per page: title, brand,
+   * industry, objective, budget level, click-through rank, likes, cover and video links. 1 credit per
+   * page. Nothing found, refused inputs and failed calls are free.
    */
   async adsTop(options: TikTokAdsTopOptions = {}): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/tiktok/ads/top", options);
+    return this.client._post("/api/v2/tiktok/ads/top", options, undefined, SOCIAL_TIMEOUT);
   }
 }

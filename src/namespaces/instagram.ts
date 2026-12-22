@@ -1,23 +1,21 @@
 import type { Scavio } from "../client.js";
+import { SOCIAL_TIMEOUT } from "./social.js";
 
 /**
- * Instagram endpoints (/api/v1/instagram). Typical credit cost per call:
- * - 1: `profile`, `musicPosts` (per page), `userReels` and `userTagged`
- *   (2 the first time a username is looked up)
- * - 2: everything else - `userPosts`, `userStories`, `post`, `postComments`,
- *   `commentReplies`, `searchUsers`, `searchHashtags`, `userFollowers`,
- *   `userFollowings`, `userHighlights`, `highlightStories`, `searchReels`,
- *   `searchMusic`, `searchLocations`, `userSimilar`, `postLikers`
- * - 8: `searchUsers` / `searchHashtags` when a `cursor` is sent
+ * Instagram endpoints. 14 methods call /api/v2/instagram and answer in one schema at a flat price: 1
+ * credit for `profile`, `userReels` and `musicPosts`, 2 for the others, per call or page. Nothing found
+ * is free.
  *
- * A request can cost up to 10 when it needs extra work; `credits_used` in the
- * response is the exact charge. See https://scavio.dev/docs/instagram-api.
+ * `userTagged`, `userSimilar`, `searchUsers`, `searchReels`, `searchMusic` and `searchLocations` have no
+ * v2 and stay on v1: typically 1 credit for `userTagged` (2 the first time a username is looked up) and 2
+ * for the rest, 8 for `searchUsers` when a `cursor` is sent, and up to 10 when a request needs extra
+ * work. `credits_used` in the response is the exact charge. See https://scavio.dev/docs/instagram-api.
  */
 
 export interface InstagramProfileOptions {
-  /** Instagram username (without the @). */
+  /** Instagram username, with or without @, or a profile link (e.g. "natgeo"). */
   username?: string;
-  /** Instagram numeric user id. */
+  /** Numeric Instagram user id, instead of username (e.g. "787132"). */
   user_id?: string;
   [key: string]: unknown;
 }
@@ -34,42 +32,64 @@ export interface InstagramUserFeedOptions {
   [key: string]: unknown;
 }
 
-export interface InstagramStoriesOptions {
-  /** Instagram username (without the @). */
+export interface InstagramUserReelsOptions {
+  /** Instagram username, with or without @, or a profile link (e.g. "natgeo"). */
   username?: string;
-  /** Instagram numeric user id. */
+  /** Numeric Instagram user id, instead of username (e.g. "787132"). */
+  user_id?: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  cursor?: string;
+  [key: string]: unknown;
+}
+
+export interface InstagramUserPostsOptions {
+  /** Instagram username, with or without @, or a profile link (e.g. "natgeo"). */
+  username?: string;
+  /** Numeric Instagram user id, instead of username (e.g. "787132"). */
+  user_id?: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  cursor?: string;
+  [key: string]: unknown;
+}
+
+export interface InstagramStoriesOptions {
+  /** Instagram username, with or without @, or a profile link (e.g. "natgeo"). */
+  username?: string;
+  /** Numeric Instagram user id, instead of username (e.g. "787132"). */
   user_id?: string;
   [key: string]: unknown;
 }
 
 export interface InstagramPostOptions {
-  /** Full Instagram post URL. */
+  /** Post or reel link (e.g. "https://www.instagram.com/p/Dg9JAcch-b6/"). */
   url?: string;
-  /** Instagram media id. */
+  /** Numeric media id (the post's id), instead of url (e.g. "4052434852665353978"). */
   media_id?: string;
-  /** Instagram shortcode (from the post URL). */
+  /** Post shortcode, instead of url (e.g. "Dg9JAcch-b6"). */
   shortcode?: string;
   [key: string]: unknown;
 }
 
 export interface InstagramPostCommentsOptions {
-  /** Instagram shortcode (from the post URL). */
+  /** Post shortcode, instead of url (e.g. "Dg9JAcch-b6"). */
   shortcode?: string;
-  /** Full Instagram post URL. */
+  /** Post or reel link (e.g. "https://www.instagram.com/p/Dg9JAcch-b6/"). */
   url?: string;
-  /** Pagination cursor from a prior response. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
-  /** Comment sort order. */
-  sort_order?: "popular" | "newest";
   [key: string]: unknown;
 }
 
 export interface InstagramCommentRepliesOptions {
-  /** Instagram media id. */
-  media_id: string;
-  /** Parent comment id. */
+  /** id of a comment from /post/comments (e.g. "18176439478419461"). */
   comment_id: string;
-  /** Pagination cursor from a prior response. */
+  /** Numeric media id (the post's id), instead of url (e.g. "4052434852665353978"). */
+  media_id?: string;
+  /** Post or reel link (e.g. "https://www.instagram.com/p/Dg9JAcch-b6/"). */
+  url?: string;
+  /** Post shortcode, instead of url (e.g. "Dg9JAcch-b6"). */
+  shortcode?: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -82,14 +102,18 @@ export interface InstagramSearchOptions {
   [key: string]: unknown;
 }
 
+export interface InstagramSearchHashtagsOptions {
+  /** Search keyword (1-500 characters). */
+  keyword: string;
+  [key: string]: unknown;
+}
+
 export interface InstagramFollowOptions {
-  /** Instagram username (without the @). */
+  /** Instagram username, with or without @, or a profile link (e.g. "natgeo"). */
   username?: string;
-  /** Instagram numeric user id. */
+  /** Numeric Instagram user id, instead of username (e.g. "787132"). */
   user_id?: string;
-  /** Results per page (1-100). */
-  count?: number;
-  /** Pagination cursor from a prior response. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -103,7 +127,10 @@ export interface InstagramUserRefOptions {
 }
 
 export interface InstagramHighlightStoriesOptions {
-  /** Highlight id from `userHighlights`, with or without the `highlight:` prefix. */
+  /**
+   * Highlight id from /user/highlights (with or without the highlight: prefix) (e.g.
+   * "18194432452421322").
+   */
   highlight_id: string;
   [key: string]: unknown;
 }
@@ -115,43 +142,56 @@ export interface InstagramKeywordOptions {
 }
 
 export interface InstagramMusicPostsOptions {
-  /** Numeric audio id (the `id` field from `searchMusic`). */
+  /** Audio id, as in the audio link instagram.com/reels/audio/<id>/ (e.g. "1747512212697470"). */
   music_id: string;
-  /** Pagination cursor (`paging_info.max_id`) from a prior response. */
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
   [key: string]: unknown;
 }
 
 export interface InstagramPostLikersOptions {
-  /** Instagram shortcode (from the post URL). */
+  /** Post shortcode, instead of url (e.g. "Dg9JAcch-b6"). */
   shortcode?: string;
-  /** Full Instagram post URL. */
+  /** Post or reel link (e.g. "https://www.instagram.com/p/Dg9JAcch-b6/"). */
   url?: string;
+  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  cursor?: string;
   [key: string]: unknown;
 }
 
 export class InstagramNamespace {
   constructor(private client: Scavio) {}
 
-  /** Get a user profile by username or user_id. 1 credit. */
+  /**
+   * One Instagram account by username or user_id: name, bio, links, follower, following and post counts,
+   * verified, private and business flags, and recent posts (by username). 1 credit. Nothing found and
+   * failed calls are free.
+   */
   async profile(
     options: InstagramProfileOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/profile", options);
+    return this.client._post("/api/v2/instagram/profile", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get a user's posts, about 12 per page; page with `data.pagination_token`. 2 credits per page. */
+  /**
+   * An account's posts, newest first, about 30 per page: caption, counts, media URLs, carousel items,
+   * music and location. Page with next_cursor. 2 credits per page. Nothing found and failed calls are
+   * free.
+   */
   async userPosts(
-    options: InstagramUserFeedOptions,
+    options: InstagramUserPostsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/user/posts", options);
+    return this.client._post("/api/v2/instagram/user/posts", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get a user's Reels. 1 credit (2 the first time a username is looked up). */
+  /**
+   * An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music.
+   * Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.
+   */
   async userReels(
-    options: InstagramUserFeedOptions,
+    options: InstagramUserReelsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/user/reels", options);
+    return this.client._post("/api/v2/instagram/user/reels", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /** Get posts a user is tagged in. 1 credit (2 the first time a username is looked up). */
@@ -161,32 +201,44 @@ export class InstagramNamespace {
     return this.client._post("/api/v1/instagram/user/tagged", options);
   }
 
-  /** Get a user's active stories. 2 credits. */
+  /**
+   * An account's stories that are live now (posted in the last 24 hours), with media URLs. 2 credits.
+   * Nothing found and failed calls are free.
+   */
   async userStories(
     options: InstagramStoriesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/user/stories", options);
+    return this.client._post("/api/v2/instagram/user/stories", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get a single post by url, media_id or shortcode. 2 credits. */
+  /**
+   * One Instagram post or reel by url, shortcode or media_id: caption, counts, media URLs, hashtags,
+   * author and top comments. 2 credits. Nothing found and failed calls are free.
+   */
   async post(
     options: InstagramPostOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/post", options);
+    return this.client._post("/api/v2/instagram/post", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get comments on a post; page with `next_min_id`. 2 credits per page. */
+  /**
+   * Comments on a post or reel: text, likes, reply count, time and author. Page with next_cursor. 2
+   * credits per page. Nothing found and failed calls are free.
+   */
   async postComments(
     options: InstagramPostCommentsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/post/comments", options);
+    return this.client._post("/api/v2/instagram/post/comments", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get replies to a comment. 2 credits. */
+  /**
+   * Replies to one comment, by the post's media_id, url or shortcode and the comment_id. Page with
+   * next_cursor. 2 credits per page. Nothing found and failed calls are free.
+   */
   async commentReplies(
     options: InstagramCommentRepliesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/post/comments/replies", options);
+    return this.client._post("/api/v2/instagram/post/comments/replies", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /** Search users by keyword. 2 credits; 8 when a `cursor` is sent. */
@@ -196,39 +248,54 @@ export class InstagramNamespace {
     return this.client._post("/api/v1/instagram/search/users", options);
   }
 
-  /** Search hashtags by keyword. 2 credits; 8 when a `cursor` is sent. */
+  /**
+   * Hashtags Instagram suggests for a keyword, up to about 15, with post counts. 2 credits. Nothing
+   * found and failed calls are free.
+   */
   async searchHashtags(
-    options: InstagramSearchOptions,
+    options: InstagramSearchHashtagsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/search/hashtags", options);
+    return this.client._post("/api/v2/instagram/search/hashtags", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get a user's followers; page with `next_max_id`. 2 credits per page. */
+  /**
+   * Accounts that follow an account, about 50 per page. Instagram shows only part of a large follower
+   * list. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.
+   */
   async userFollowers(
     options: InstagramFollowOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/user/followers", options);
+    return this.client._post("/api/v2/instagram/user/followers", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get the accounts a user follows; page with `next_max_id`. 2 credits per page. */
+  /**
+   * Accounts an account follows, about 50 per page. Page with next_cursor. 2 credits per page. Nothing
+   * found and failed calls are free.
+   */
   async userFollowings(
     options: InstagramFollowOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/user/followings", options);
+    return this.client._post("/api/v2/instagram/user/followings", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** List a user's story highlights (id, title, cover, item count). 2 credits. */
+  /**
+   * An account's story highlights: id, title, cover and link. 2 credits. Nothing found and failed calls
+   * are free.
+   */
   async userHighlights(
     options: InstagramUserRefOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/user/highlights", options);
+    return this.client._post("/api/v2/instagram/user/highlights", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Get every story saved in one highlight, with media URLs. 2 credits. */
+  /**
+   * Every story saved in one highlight, with media URLs, links and duration. 2 credits. Nothing found
+   * and failed calls are free.
+   */
   async highlightStories(
     options: InstagramHighlightStoriesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/highlight/stories", options);
+    return this.client._post("/api/v2/instagram/highlight/stories", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /** Search Reels by keyword; page with `pagination_token`. 2 credits per page. */
@@ -245,11 +312,14 @@ export class InstagramNamespace {
     return this.client._post("/api/v1/instagram/search/music", options);
   }
 
-  /** Get the Reels that use an audio track, plus its total reel count. 1 credit per page. */
+  /**
+   * Reels that use one audio track, plus the track's title, artist and total reel count. Page with
+   * next_cursor. 1 credit per page. Nothing found and failed calls are free.
+   */
   async musicPosts(
     options: InstagramMusicPostsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/music/posts", options);
+    return this.client._post("/api/v2/instagram/music/posts", options, undefined, SOCIAL_TIMEOUT);
   }
 
   /** Search places by name (id, name, address, coordinates). 2 credits. */
@@ -266,10 +336,13 @@ export class InstagramNamespace {
     return this.client._post("/api/v1/instagram/user/similar", options);
   }
 
-  /** Get accounts that liked a post (up to about 1,000) and its total like count. 2 credits. */
+  /**
+   * Accounts that liked a post (Instagram shows about 100) and its total like count. Page with
+   * next_cursor. 2 credits per page. Nothing found and failed calls are free.
+   */
   async postLikers(
     options: InstagramPostLikersOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v1/instagram/post/likers", options);
+    return this.client._post("/api/v2/instagram/post/likers", options, undefined, SOCIAL_TIMEOUT);
   }
 }
