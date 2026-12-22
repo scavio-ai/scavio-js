@@ -18205,7 +18205,7 @@ platforms were added. No method was renamed. The full list of changes is in the
   `searchHashtags`, `searchLive`, `searchUsers`, `userFollowers`,
   `userFollowing`, `userLikes`, `userLive`, `videoStatistics`.
 - **To stay on the old format for now,** pin `scavio@0.138.0`. The previous API
-  works until SUNSET_DATE.
+  works until March 22, 2027.
 - The request timeout is raised to at least 100 s on these methods; a longer
   timeout is never lowered.
 
