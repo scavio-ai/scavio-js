@@ -4,13 +4,13 @@ import { SOCIAL_TIMEOUT } from "./social.js";
 // Xiaohongshu, 18 endpoints. Options and docs mirror the API's own request schemas.
 
 export interface XiaohongshuHashtagOptions {
-  /** Topic id from the topics of a post, or a topic link (e.g. "56b1e6a414de41130754fc08"). */
+  /** Topic id from the topics of a post, or a topic link (e.g. "5a438d9d800086066172097e"). */
   topic_id: string;
   [key: string]: unknown;
 }
 
 export interface XiaohongshuHashtagPostsOptions {
-  /** Topic id from the topics of a post, or a topic link (e.g. "56b1e6a414de41130754fc08"). */
+  /** Topic id from the topics of a post, or a topic link (e.g. "5a438d9d800086066172097e"). */
   topic_id: string;
   /** Sort. */
   sort?: "newest" | "popular";
