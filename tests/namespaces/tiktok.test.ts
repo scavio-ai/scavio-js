@@ -96,10 +96,10 @@ describe("TikTokNamespace", () => {
     expect(getBody()).toEqual({ hashtag_name: "fyp" });
   });
 
-  it("hashtagVideos sends to /api/v2/tiktok/hashtag/videos", async () => {
+  it("hashtagVideos sends to /api/v1/tiktok/hashtag/videos", async () => {
     await client.tiktok.hashtagVideos({ hashtag_id: "h789" });
     expect(getUrl()).toBe(
-      "https://api.scavio.dev/api/v2/tiktok/hashtag/videos",
+      "https://api.scavio.dev/api/v1/tiktok/hashtag/videos",
     );
     expect(getBody()).toEqual({ hashtag_id: "h789" });
   });

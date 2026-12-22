@@ -3114,7 +3114,6 @@ export type {
   InstagramPostLikersOptions,
   InstagramUserPostsOptions,
   InstagramUserReelsOptions,
-  InstagramSearchHashtagsOptions,
 } from "./namespaces/instagram.js";
 export type {
   XSearchOptions,

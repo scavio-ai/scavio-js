@@ -111,8 +111,10 @@ export interface YouTubeChannelVideosOptions {
 }
 
 export interface YouTubeChannelShortsOptions {
-  /** Channel id, @handle, or URL (e.g. "UCX6OQ3DkcsbYNE6H8uQQuVA"). */
+  /** YouTube channel id. */
   channel_id: string;
+  /** Pagination cursor from a prior response. */
+  cursor?: string;
   [key: string]: unknown;
 }
 
@@ -258,14 +260,10 @@ export class YouTubeNamespace {
     return this.client._post("/api/v2/youtube/channel/videos", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /**
-   * A channel's Shorts, newest first: up to 40 by @handle, up to 20 by channel id. 1 credit; nothing
-   * found is free.
-   */
   async channelShorts(
     options: YouTubeChannelShortsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/youtube/channel/shorts", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/youtube/channel/shorts", options);
   }
 
   /** A channel's community posts. 1 credit; nothing found is free. */

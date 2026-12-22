@@ -151,7 +151,7 @@ describe("InstagramNamespace", () => {
     await client.instagram.searchHashtags({ keyword: "fashion" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/instagram/search/hashtags",
+      "https://api.scavio.dev/api/v1/instagram/search/hashtags",
       expect.anything(),
     );
   });

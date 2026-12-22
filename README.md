@@ -13053,7 +13053,7 @@ await client.x.search({ search: "artificial intelligence", search_type: "Latest"
 
 // Tweet detail, comments, and retweeters
 await client.x.tweet({ tweet_id: "1808168603721650364" });
-await client.x.tweetComments({ tweet_id: "1808168603721650364" });
+await client.x.tweetComments({ tweet_id: "1808168603721650364", rank: "top" });
 await client.x.tweetRetweeters({ tweet_id: "1808168603721650364" });
 
 // User profile and feeds
@@ -13144,7 +13144,7 @@ await client.tiktok.searchUsers({ keyword: "cooking" });
 await client.tiktok.hashtag({ hashtag_name: "fyp" });
 
 // Hashtag videos
-await client.tiktok.hashtagVideos({ hashtag_name: "fyp" });
+await client.tiktok.hashtagVideos({ hashtag_id: "h789", count: 30 });
 
 // User followers
 await client.tiktok.userFollowers({ sec_user_id: "abc123" });
@@ -13176,9 +13176,10 @@ await client.tiktok.userRegion({ username: "mrbeast" });
 ```
 
 Every TikTok endpoint costs 1 credit. Videos, users, comments and sounds carry the
-same snake_case fields on every endpoint, and lists page with `next_cursor`. Seven
-methods still answer in TikTok's own format: `userFollowers`, `userSimilar`,
-`userRegion`, `trendingSearches`, `trendingVideos`, `adsSearch` and `adsDetail`.
+same snake_case fields, and lists page with `next_cursor`. Ten methods answer in
+TikTok's own format: `userFollowers`, `userSimilar`, `userRegion`, `hashtagVideos`,
+`searchMusic`, `musicChart`, `trendingSearches`, `trendingVideos`, `adsSearch` and
+`adsDetail`.
 There, use the string forms of large ids (`id_str`, `sec_uid`, `sec_user_id`), and
 `trendingVideos()` returns about 6 videos per call whatever `count` is set to.
 
@@ -13248,10 +13249,10 @@ await client.tiktokShop.resolve({ url: "https://vt.tiktok.com/ZT2AHoGsE/" });
 |---|---|
 | 1 | `profile`, `userReels`, `musicPosts`, `userTagged` (2 the first time a username is looked up) |
 | 2 | every other method |
-| 8 | `searchUsers` when a `cursor` is sent |
+| 8 | `searchUsers` / `searchHashtags` when a `cursor` is sent |
 
-`userTagged`, `userSimilar`, `searchUsers`, `searchReels`, `searchMusic` and
-`searchLocations` can cost up to 10 when a request needs extra work;
+`userTagged`, `userSimilar`, `searchUsers`, `searchHashtags`, `searchReels`,
+`searchMusic` and `searchLocations` can cost up to 10 when a request needs extra work;
 `credits_used` in the response is the exact charge.
 
 ```typescript
@@ -18176,36 +18177,39 @@ platforms were added. No method was renamed. The full list of changes is in the
 [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
 
 - **TikTok, Instagram and Kuaishou answer in a new format.** Code that reads
-  their responses needs changes. Each now has one schema with snake_case
-  names on every endpoint: lists come back as `videos`, `users`, `comments`,
-  `posts` and so on, with `next_cursor` and `has_more`. Before, most of them
-  returned the platform's own nested payload.
+  their responses needs changes. Each now has one schema with snake_case names
+  on every method that moved: lists come back as `videos`, `users`,
+  `comments`, `posts` and so on, with `next_cursor` and `has_more`. Before,
+  most of them returned the platform's own nested payload.
 - **Douyin, YouTube, X, Reddit, Threads and TikTok Shop keep their format.**
   A field the new version cannot fill is null, never removed.
 - **Cursors do not carry over.** A cursor from the previous version is refused,
   and a new one works for 24 hours with the same parameters it came from.
 - **A call that finds nothing is free** on the new version.
-- **Main parameters that are gone:** page sizes (`count`, `limit`) on TikTok,
-  Instagram and Douyin; TikTok `searchVideos` sort and publish time; YouTube
-  `search` duration, features and the playlist and movie types; the comment
-  sort on Reddit, X and Instagram; `has_media` and `verified_only` on TikTok
-  Shop reviews; the GB region on TikTok Shop except `product` and
-  `searchSuggestions`.
+- **Main parameters that are gone** on the methods that moved: page sizes
+  (`count`, `limit`) on TikTok, Instagram and Douyin; TikTok `searchVideos`
+  sort and publish time; YouTube `search` duration, features and the playlist
+  and movie types; the comment sort on Reddit and Instagram; `has_media` and
+  `verified_only` on TikTok Shop reviews; the GB region on TikTok Shop except
+  `product` and `searchSuggestions`.
 - **Accounts by username:** TikTok `profile` and `userPosts`, and Threads
   `profile`, `userPosts` and `userReplies`, take a `username` only.
-- **Still on the previous API, unchanged:** LinkedIn, Weibo, and the methods
-  with no new version: `youtube`: `streams`; `reddit`: `userComments`,
-  `searchComments`, `searchSubreddits`; `tiktok`: `userFollowers`,
-  `trendingSearches`, `trendingVideos`, `userSimilar`, `userRegion`,
+- **Still on the previous API, unchanged and with no end date:** LinkedIn,
+  Weibo, and the methods with no new version: `youtube`: `channelShorts`,
+  `streams`; `reddit`: `userComments`, `searchComments`, `searchSubreddits`;
+  `tiktok`: `hashtagVideos`, `userFollowers`, `trendingSearches`,
+  `trendingVideos`, `searchMusic`, `musicChart`, `userSimilar`, `userRegion`,
   `adsDetail`, `adsSearch`; `instagram`: `userTagged`, `searchUsers`,
-  `searchReels`, `searchMusic`, `searchLocations`, `userSimilar`;
-  `tiktokShop`: `searchSuggestions`, `product`; `kuaishou`: `profile`,
-  `userResolve`, `videoComments`, `commentReplies`, `videosBatch`,
-  `searchLive`, `tagFeed`; `douyin`: `hashtag`, `hashtagVideos`, `liveRoom`,
-  `searchHashtags`, `searchLive`, `searchUsers`, `userFollowers`,
-  `userFollowing`, `userLikes`, `userLive`, `videoStatistics`.
-- **To stay on the old format for now,** pin `scavio@0.138.0`. The previous API
-  works until March 22, 2027.
+  `searchHashtags`, `searchReels`, `searchMusic`, `searchLocations`,
+  `userSimilar`; `x`: `tweetComments`, `tweetRetweeters`, `userReplies`,
+  `userFollowers`, `userFollowings`, `searchCommunities`; `tiktokShop`:
+  `searchSuggestions`, `product`; `kuaishou`: `profile`, `userResolve`,
+  `videoComments`, `commentReplies`, `videosBatch`, `searchLive`, `tagFeed`;
+  `douyin`: `hashtag`, `hashtagVideos`, `liveRoom`, `searchHashtags`,
+  `searchLive`, `searchUsers`, `userFollowers`, `userFollowing`, `userLikes`,
+  `userLive`, `videoStatistics`.
+- **To stay on the old format for now,** pin `scavio@0.138.0`. The previous
+  version of the methods that moved works until March 22, 2027.
 - The request timeout is raised to at least 100 s on these methods; a longer
   timeout is never lowered.
 

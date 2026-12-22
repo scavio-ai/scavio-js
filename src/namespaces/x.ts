@@ -21,17 +21,19 @@ export interface XTweetOptions {
 }
 
 export interface XTweetCommentsOptions {
-  /** A numeric tweet id or a tweet link (e.g. "2134967253594456078"). */
+  /** Tweet id. */
   tweet_id: string;
-  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  /** 'top' (ranked) or 'latest' (chronological); default 'top'. */
+  rank?: "top" | "latest";
+  /** Pagination cursor from a prior response. */
   cursor?: string;
   [key: string]: unknown;
 }
 
 export interface XTweetRetweetersOptions {
-  /** A numeric tweet id or a tweet link (e.g. "2134967253594456078"). */
+  /** Tweet id. */
   tweet_id: string;
-  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  /** Pagination cursor from a prior response. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -43,9 +45,9 @@ export interface XUserOptions {
 }
 
 export interface XUserFeedOptions {
-  /** An X handle (without @) (e.g. "nasa"). */
+  /** An X handle (without the @). */
   screen_name: string;
-  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  /** Pagination cursor from a prior response. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -59,7 +61,7 @@ export interface XTrendingOptions {
 export interface XSearchCommunitiesOptions {
   /** Search query (1-500 characters). */
   keyword: string;
-  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
+  /** Pagination cursor from a prior response. */
   cursor?: string;
   [key: string]: unknown;
 }
@@ -97,18 +99,16 @@ export class XNamespace {
     return this.client._post("/api/v2/x/tweet", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** Replies to a tweet, in X's own order. 1 credit; nothing found is free. */
   async tweetComments(
     options: XTweetCommentsOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/x/tweet/comments", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/x/tweet/comments", options);
   }
 
-  /** Users who retweeted a tweet. 1 credit; nothing found is free. */
   async tweetRetweeters(
     options: XTweetRetweetersOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/x/tweet/retweeters", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/x/tweet/retweeters", options);
   }
 
   /** Profile details for a user. 1 credit; nothing found is free. */
@@ -125,11 +125,10 @@ export class XNamespace {
     return this.client._post("/api/v2/x/user/tweets", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** A user's replies. 1 credit; nothing found is free. */
   async userReplies(
     options: XUserFeedOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/x/user/replies", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/x/user/replies", options);
   }
 
   /** A user's media tweets. 1 credit; nothing found is free. */
@@ -139,18 +138,16 @@ export class XNamespace {
     return this.client._post("/api/v2/x/user/media", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** A user's followers. 1 credit; nothing found is free. */
   async userFollowers(
     options: XUserFeedOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/x/user/followers", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/x/user/followers", options);
   }
 
-  /** Accounts a user follows. 1 credit; nothing found is free. */
   async userFollowings(
     options: XUserFeedOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/x/user/followings", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/x/user/followings", options);
   }
 
   /** Trending topics for a country, in rank order. 1 credit; nothing found is free. */
@@ -161,13 +158,13 @@ export class XNamespace {
   }
 
   /**
-   * Find X Communities by keyword, with member counts, topic and NSFW flag. 1 credit; nothing found is
-   * free.
+   * Find X Communities by keyword, with member counts, topic and NSFW flag.
+   * Costs 1 credit.
    */
   async searchCommunities(
     options: XSearchCommunitiesOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/x/search/communities", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/x/search/communities", options);
   }
 
   /**

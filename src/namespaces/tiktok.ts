@@ -92,10 +92,12 @@ export interface TikTokHashtagOptions {
 }
 
 export interface TikTokHashtagVideosOptions {
-  /** The hashtag, with or without #. Faster than hashtag_id (e.g. "fitness"). */
-  hashtag_name?: string;
   /** Hashtag id. */
-  hashtag_id?: string;
+  hashtag_id: string;
+  /** Pagination cursor (default '0'). */
+  cursor?: string;
+  /** Results per page (1-30). */
+  count?: number;
   [key: string]: unknown;
 }
 
@@ -156,17 +158,20 @@ export interface TikTokMusicVideosOptions {
 export interface TikTokSearchMusicOptions {
   /** Search keyword (1-500 characters). */
   keyword: string;
-  /**
-   * next_cursor from the previous response, sent with the same parameters within 24 hours. Leave out for
-   * the first page.
-   */
+  /** Pagination offset: the previous response's cursor (default '0'). */
   cursor?: string;
+  /** Sounds per page (1-20). */
+  count?: number;
   [key: string]: unknown;
 }
 
 export interface TikTokMusicChartOptions {
-  /** top = Top 50, viral = Viral 50. */
+  /** 'top' = Top 50 (server default), 'viral' = Viral 50. */
   chart?: "top" | "viral";
+  /** Pagination cursor (default '0'). */
+  cursor?: string;
+  /** Sounds per page (1-50). */
+  count?: number;
   [key: string]: unknown;
 }
 
@@ -354,15 +359,10 @@ export class TikTokNamespace {
     return this.client._post("/api/v2/tiktok/hashtag", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /**
-   * About 10 videos for a TikTok hashtag, by name or id. Each video carries the same fields everywhere:
-   * id, link, description, time, duration, counts, hashtags, sound and author. One page only. 1 credit.
-   * Nothing found, refused inputs and failed calls are free.
-   */
   async hashtagVideos(
     options: TikTokHashtagVideosOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/tiktok/hashtag/videos", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/tiktok/hashtag/videos", options);
   }
 
   async userFollowers(
@@ -434,24 +434,27 @@ export class TikTokNamespace {
   }
 
   /**
-   * Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count,
-   * release date and play link. 1 credit per page. Nothing found, refused inputs and failed calls are
-   * free.
+   * Search TikTok sounds by keyword: id, title, artist, duration, usage count
+   * and play URL. Costs 1 credit.
+   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
+   * numbers, so use the string forms (`id_str`, `sec_uid`).
    */
   async searchMusic(
     options: TikTokSearchMusicOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/tiktok/search/music", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/tiktok/search/music", options);
   }
 
   /**
-   * The top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global
-   * chart. 1 credit. Nothing found, refused inputs and failed calls are free.
+   * TikTok's Top 50 or Viral 50 sound chart, with each sound's details and
+   * trend. One global chart, no region filter. Costs 1 credit.
+   * Returns TikTok's raw payload: large numeric ids can lose precision as JSON
+   * numbers, so use the string forms (`id_str`, `sec_uid`).
    */
   async musicChart(
     options: TikTokMusicChartOptions = {},
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/tiktok/music/chart", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/tiktok/music/chart", options);
   }
 
   /**

@@ -230,14 +230,14 @@ describe("YouTubeNamespace", () => {
     );
   });
 
-  it("channelShorts sends POST to /api/v2/youtube/channel/shorts", async () => {
+  it("channelShorts sends POST to /api/v1/youtube/channel/shorts", async () => {
     await client.youtube.channelShorts({ channel_id: "UC123" });
 
     const call = vi.mocked(fetch).mock.calls[0]!;
     const body = JSON.parse((call[1] as RequestInit).body as string);
     expect(body).toEqual({ channel_id: "UC123" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/youtube/channel/shorts",
+      "https://api.scavio.dev/api/v1/youtube/channel/shorts",
       expect.anything(),
     );
   });

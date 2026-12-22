@@ -2,14 +2,14 @@ import type { Scavio } from "../client.js";
 import { SOCIAL_TIMEOUT } from "./social.js";
 
 /**
- * Instagram endpoints. 14 methods call /api/v2/instagram and answer in one schema at a flat price: 1
+ * Instagram endpoints. 13 methods call /api/v2/instagram and answer in one schema at a flat price: 1
  * credit for `profile`, `userReels` and `musicPosts`, 2 for the others, per call or page. Nothing found
  * is free.
  *
- * `userTagged`, `userSimilar`, `searchUsers`, `searchReels`, `searchMusic` and `searchLocations` have no
- * v2 and stay on v1: typically 1 credit for `userTagged` (2 the first time a username is looked up) and 2
- * for the rest, 8 for `searchUsers` when a `cursor` is sent, and up to 10 when a request needs extra
- * work. `credits_used` in the response is the exact charge. See https://scavio.dev/docs/instagram-api.
+ * `userTagged`, `userSimilar`, `searchUsers`, `searchHashtags`, `searchReels`, `searchMusic` and
+ * `searchLocations` have no v2 and stay on v1: typically 1 credit for `userTagged` (2 the first time a
+ * username is looked up) and 2 for the rest, 8 for `searchUsers` and `searchHashtags` when a `cursor` is
+ * sent, and up to 10 when a request needs extra work. `credits_used` in the response is the exact charge. See https://scavio.dev/docs/instagram-api.
  */
 
 export interface InstagramProfileOptions {
@@ -99,12 +99,6 @@ export interface InstagramSearchOptions {
   keyword: string;
   /** Pagination cursor from a prior response. */
   cursor?: string;
-  [key: string]: unknown;
-}
-
-export interface InstagramSearchHashtagsOptions {
-  /** Search keyword (1-500 characters). */
-  keyword: string;
   [key: string]: unknown;
 }
 
@@ -248,14 +242,11 @@ export class InstagramNamespace {
     return this.client._post("/api/v1/instagram/search/users", options);
   }
 
-  /**
-   * Hashtags Instagram suggests for a keyword, up to about 15, with post counts. 2 credits. Nothing
-   * found and failed calls are free.
-   */
+  /** Search hashtags by keyword. 2 credits; 8 when a `cursor` is sent. */
   async searchHashtags(
-    options: InstagramSearchHashtagsOptions,
+    options: InstagramSearchOptions,
   ): Promise<Record<string, unknown>> {
-    return this.client._post("/api/v2/instagram/search/hashtags", options, undefined, SOCIAL_TIMEOUT);
+    return this.client._post("/api/v1/instagram/search/hashtags", options);
   }
 
   /**

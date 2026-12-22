@@ -55,7 +55,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ tweet_id: "123", rank: "latest" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/x/tweet/comments",
+      "https://api.scavio.dev/api/v1/x/tweet/comments",
       expect.anything(),
     );
   });
@@ -65,7 +65,7 @@ describe("XNamespace", () => {
 
     expect(bodyOf()).toEqual({ tweet_id: "123" });
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/x/tweet/retweeters",
+      "https://api.scavio.dev/api/v1/x/tweet/retweeters",
       expect.anything(),
     );
   });
@@ -94,7 +94,7 @@ describe("XNamespace", () => {
     await client.x.userReplies({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/x/user/replies",
+      "https://api.scavio.dev/api/v1/x/user/replies",
       expect.anything(),
     );
   });
@@ -112,7 +112,7 @@ describe("XNamespace", () => {
     await client.x.userFollowers({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/x/user/followers",
+      "https://api.scavio.dev/api/v1/x/user/followers",
       expect.anything(),
     );
   });
@@ -121,7 +121,7 @@ describe("XNamespace", () => {
     await client.x.userFollowings({ screen_name: "elonmusk" });
 
     expect(fetch).toHaveBeenCalledWith(
-      "https://api.scavio.dev/api/v2/x/user/followings",
+      "https://api.scavio.dev/api/v1/x/user/followings",
       expect.anything(),
     );
   });
