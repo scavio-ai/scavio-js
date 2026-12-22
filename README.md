@@ -13341,8 +13341,8 @@ await client.hackernews.frontPage();
 await client.bluesky.userPosts({ username: "bsky.app" });
 await client.telegram.channelPosts({ username: "telegram" });
 await client.stackoverflow.search({ keyword: "python asyncio" });
-await client.substack.publicationPosts({ url: "https://lenny.substack.com", since: "2026-10-01" });
-await client.xiaohongshu.search({ keyword: "starbucks", sort: "newest", published: "last_7_days" });
+await client.substack.publicationPosts({ url: "https://lenny.substack.com" });
+await client.xiaohongshu.search({ keyword: "starbucks" });
 ```
 
 | Platform | Namespace and methods | Credits |

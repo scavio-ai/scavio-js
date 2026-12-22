@@ -14,8 +14,6 @@ export interface VkCommunityOptions {
 export interface VkUserPostsOptions {
   /** Short name of a community or user (fastest), club number, or vk.com link (e.g. "vk"). */
   username: string;
-  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
-  cursor?: string;
   [key: string]: unknown;
 }
 
@@ -35,9 +33,9 @@ export class VkNamespace {
   }
 
   /**
-   * Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and
-   * view counts. A pinned post comes first, then the newest. 4 credits; nothing found and failed calls
-   * are free.
+   * Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view
+   * counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing
+   * found and failed calls are free.
    */
   async userPosts(options: VkUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

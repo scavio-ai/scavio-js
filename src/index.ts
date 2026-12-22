@@ -4301,9 +4301,6 @@ export type {
   HackerNewsShowOptions,
 } from "./namespaces/hackernews.js";
 export { JuejinNamespace } from "./namespaces/juejin.js";
-export type {
-  JuejinRecommendedOptions,
-} from "./namespaces/juejin.js";
 export { LemmyNamespace } from "./namespaces/lemmy.js";
 export type {
   LemmyCommunityCommentsOptions,

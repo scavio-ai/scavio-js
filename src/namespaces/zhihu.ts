@@ -147,8 +147,6 @@ export interface ZhihuSearchEbooksOptions {
 export interface ZhihuSearchPapersOptions {
   /** Keyword. */
   keyword: string;
-  /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
-  cursor?: string;
   [key: string]: unknown;
 }
 
@@ -361,7 +359,7 @@ export class ZhihuNamespace {
 
   /**
    * Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords,
-   * journal, year, volume and issue. The number per page varies. 1 credit; nothing found and failed
+   * journal, year, volume and issue. Returns the first page only. 1 credit; nothing found and failed
    * calls are free.
    */
   async searchPapers(options: ZhihuSearchPapersOptions): Promise<Record<string, unknown>> {
