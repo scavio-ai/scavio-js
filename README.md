@@ -18170,6 +18170,12 @@ Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError)
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
 
+## Changed in 0.139.1
+
+TikTok ad search: `country`, `order_by` and `ad_format` never changed the results, so they are now marked as having
+no effect. They are still accepted. For ads by country use `client.tiktok.adsTop`. `objective` takes a code
+(1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales).
+
 ## Changed in 0.139.0
 
 Nine social platforms moved to the new version of their API (`/api/v2/`), and 34

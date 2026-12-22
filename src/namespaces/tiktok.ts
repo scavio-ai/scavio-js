@@ -221,15 +221,15 @@ export interface TikTokAdsSearchOptions {
   keyword?: string;
   /** Restrict results to a single industry. */
   industry?: string;
-  /** Two-letter country the ad ran in (defaults to US). */
+  /** Accepted, but has no effect on the results. For ads by country use adsTop. */
   country?: string;
-  /** Restrict to ads with a given campaign objective. */
+  /** Campaign objective code: 1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales. */
   objective?: string;
-  /** Restrict to a given ad format. */
+  /** Accepted, but has no effect on the results. */
   ad_format?: string;
   /** Lookback window in days (7, 30 or 180; defaults to 180). */
   period?: 7 | 30 | 180;
-  /** Result ordering. */
+  /** Accepted, but has no effect on the results. */
   order_by?: string;
   /** Page number */
   page?: number;
@@ -515,8 +515,9 @@ export class TikTokNamespace {
   }
 
   /**
-   * Search ads running on TikTok by keyword, industry and country. Returns each ad's title, brand, objective,
-   * click-through rate, likes and cover, with pagination. Provide a keyword or an industry. Costs 1 credit.
+   * Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title,
+   * brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry.
+   * Results are not limited to one country: for ads by country use adsTop. Costs 1 credit.
    */
   async adsSearch(options: TikTokAdsSearchOptions = {}): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/tiktok/ads/search", options);
