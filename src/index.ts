@@ -4512,3 +4512,5 @@ export type {
   ZhihuUserArticlesOptions,
   ZhihuUserPinsOptions,
 } from "./namespaces/zhihu.js";
+export { TemuNamespace, TEMU_TIMEOUT } from "./namespaces/temu.js";
+export type { TemuSearchOptions, TemuProductOptions } from "./namespaces/temu.js";

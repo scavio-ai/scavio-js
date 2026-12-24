@@ -17165,6 +17165,34 @@ recent ads. `no_data` was empty in both. The calls answered in 4.3 and
 2.1 seconds. Failed calls and refused inputs are not charged; a
 not-found is charged.
 
+### [Temu](https://scavio.dev/temu-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Temu's US store, in English with prices in USD. No other country. See the docs: [search](https://scavio.dev/docs/temu-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/temu-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme). Scavio is not affiliated with Temu.
+
+```typescript
+import { Scavio } from "scavio";
+
+const client = new Scavio({ apiKey: "sk_live_your_key" });
+
+const found: any = await client.temu.search({ query: "yoga mat", sort_by: "popular" });
+for (const p of found.data.products) console.log(p.price, p.currency, p.sold_text, p.title);
+
+const item: any = await client.temu.product({ product_id: found.data.products[0].product_id });
+for (const v of item.data.variants) console.log(v.name, v.price, v.stock);
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `temu.search` | Search Temu's US store: title, price in USD, original price, discount, rating, review count, units sold, shop id, image and link. Usually 10 to 20 products, 40 at most. There is no second page and no price filter. | 5 credits. |
+| `temu.product` | One product on Temu's US store by link or id: price in USD, discount, brand, categories, images, videos, specifications, every variant with its own price and stock, rating, units sold, and the shop with its rating, followers and sales. `price` is the headline price Temu shows; a variant can cost more. | 8 credits. |
+
+- `sort_by` takes `relevance` (the default), `popular`, `newest`, `price_asc` or `price_desc`.
+- `product` takes `url` (a link with `goods_id`, or one ending in `-g-<id>.html`; short links are not read) or `product_id` from a search.
+- `sold_text` is the units sold as shown by Temu ("200K+ sold"). `sold_count` is a number read from it and can differ.
+- Not returned: review text, categories to browse, a shop's product list, and stores of other countries.
+
+Nothing found, refused inputs and failed calls are free: an empty search costs 0 credits, a missing product is a 404. A search usually takes 17 to 75 seconds and a product 5 to 25 seconds, so both methods raise the request timeout to 100 seconds.
+
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
 Six endpoints, new in 0.20.0, 1 credit each. Docs: [search](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [property](https://scavio.dev/docs/realtor-property?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [locations](https://scavio.dev/docs/realtor-locations?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [market](https://scavio.dev/docs/realtor-market?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agents](https://scavio.dev/docs/realtor-agents?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agent](https://scavio.dev/docs/realtor-agent?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme); overview at the [Realtor.com API](https://scavio.dev/realtor-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) page.
@@ -18169,6 +18197,11 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.140.0
+
+New namespace `temu`: `search` (5 credits) and `product` (8 credits) on Temu's US store, prices in USD.
+Nothing found, refused inputs and failed calls are free.
 
 ## Changed in 0.139.1
 

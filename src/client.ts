@@ -320,6 +320,7 @@ import { WechatNamespace } from "./namespaces/wechat.js";
 import { WechatChannelsNamespace } from "./namespaces/wechat-channels.js";
 import { XiaohongshuNamespace } from "./namespaces/xiaohongshu.js";
 import { ZhihuNamespace } from "./namespaces/zhihu.js";
+import { TemuNamespace } from "./namespaces/temu.js";
 import { AdsNamespace } from "./namespaces/ads.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
@@ -799,6 +800,7 @@ export class Scavio extends ScavioCore {
   readonly wechatChannels: WechatChannelsNamespace;
   readonly xiaohongshu: XiaohongshuNamespace;
   readonly zhihu: ZhihuNamespace;
+  readonly temu: TemuNamespace;
   readonly ads: AdsNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
@@ -1205,6 +1207,7 @@ export class Scavio extends ScavioCore {
     this.wechatChannels = new WechatChannelsNamespace(this);
     this.xiaohongshu = new XiaohongshuNamespace(this);
     this.zhihu = new ZhihuNamespace(this);
+    this.temu = new TemuNamespace(this);
     this.ads = new AdsNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
