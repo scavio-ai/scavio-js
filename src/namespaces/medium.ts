@@ -93,8 +93,9 @@ export class MediumNamespace {
 
   /**
    * Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts
-   * and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and
-   * failed calls are free.
+   * and reading time. A list ends at the newest 25. The first page has each story's full text, later
+   * pages an opening line: send their url to post for the rest. Member-only stories can be cut to the
+   * public preview. 1 credit; nothing found and failed calls are free.
    */
   async publicationPosts(options: MediumPublicationPostsOptions): Promise<Record<string, unknown>> {
     return this.send("publication/posts", options);
@@ -109,7 +110,7 @@ export class MediumNamespace {
   }
 
   /**
-   * The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and
+   * The latest 25 stories under a Medium tag, 10 a page, with text, tags, clap and response counts and
    * reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.
    */
   async tagPosts(options: MediumTagPostsOptions): Promise<Record<string, unknown>> {
@@ -118,8 +119,9 @@ export class MediumNamespace {
 
   /**
    * An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading
-   * time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls
-   * are free.
+   * time. A list ends at the newest 25. The first page has each story's full text, later pages an
+   * opening line: send their url to post for the rest. Member-only stories can be cut to the public
+   * preview. 1 credit; nothing found and failed calls are free.
    */
   async userPosts(options: MediumUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

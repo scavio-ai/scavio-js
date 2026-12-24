@@ -72,7 +72,7 @@ export interface XiaohongshuProductOptions {
 export interface XiaohongshuProductReviewsOptions {
   /** Product id from search/products, or a product link (e.g. "67f24b49ee8f09000139bcd8"). */
   product_id: string;
-  /** Sort. */
+  /** Accepted, but has no effect on the results. */
   sort?: "default" | "newest";
   /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
@@ -205,8 +205,8 @@ export class XiaohongshuNamespace {
   }
 
   /**
-   * The video file of a video note, with its length and size. 4 credits; nothing found and failed calls
-   * are free.
+   * A link to the video file of a video note, with its length. 4 credits; nothing found and failed
+   * calls are free.
    */
   async postVideo(options: XiaohongshuPostVideoOptions): Promise<Record<string, unknown>> {
     return this.send("post/video", options);
@@ -281,7 +281,7 @@ export class XiaohongshuNamespace {
 
   /**
    * The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site
-   * shows. Refreshed about once an hour. 4 credits; nothing found and failed calls are free.
+   * shows. The list can stay the same for a day. 4 credits; nothing found and failed calls are free.
    */
   async trendingSearches(): Promise<Record<string, unknown>> {
     return this.send("trending/searches", {});

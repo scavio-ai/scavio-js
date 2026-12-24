@@ -125,7 +125,8 @@ export interface GitHubUserProfileVelocityOptions {
   /** GitHub username, @handle, or a github.com/<user> URL */
   handle: string;
   /**
-   * quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 90 days).
+   * quick = 1 page of events, default/deep = up to 3 (GitHub caps the public feed at 300 events / 30
+   * days).
    */
   depth?: "quick" | "default" | "deep";
   [key: string]: unknown;
@@ -205,8 +206,8 @@ export class GitHubNamespace {
   }
 
   /**
-   * A user's public-activity velocity: event counts, active days, events/week and most-active repo over the
-   * last 90 days. Costs 10 credits.
+   * A user's public-activity velocity: event counts, active days, events/week and most-active repo over
+   * the last 30 days. Costs 10 credits.
    */
   async userProfileVelocity(options: GitHubUserProfileVelocityOptions): Promise<Record<string, unknown>> {
     return this.send("user/profile-velocity", options);

@@ -92,12 +92,12 @@ export class CapterraNamespace {
 
   /**
    * A full Capterra profile: rating with per-star histogram and the four
-   * scored criteria, likelihood to recommend, review sentiment and topics, the
+   * scored criteria, the topics reviewers mention, the
    * complete pricing table with every plan and its features, every rated
    * feature, every integration, AI-derived pros and cons with the quoted
    * review, FAQs, screenshots, badges and awards, competitor comparisons and
    * alternatives, and the buyer profile by company size / industry / job
-   * function - PLUS the 25 most recent reviews, which ride along at no extra
+   * function - PLUS the 25 most recent full reviews, which ride along at no extra
    * cost.
    *
    * `vendor` IS ALWAYS NULL here: Capterra does not publish it as structured
@@ -124,8 +124,11 @@ export class CapterraNamespace {
    *
    * 25 reviews per page, CAPPED AT PAGE 100. Past it Capterra answers 200 with
    * PAGE ONE and the page quietly dropped from the canonical, so nothing
-   * signals the cap but repeated rows. Page 1 is already inside product(), so
-   * use this to page past it.
+   * signals the cap but repeated rows.
+   *
+   * Capterra has merged in the reviews left on G2: `source` says where each
+   * was left, and `is_summary` marks the ones where Capterra shows a short
+   * summary in place of the title, pros and cons.
    *
    * Pass `product_id` or `url`. `slug` is load-bearing here and case-sensitive
    * on the source site - a wrong one silently serves page one.

@@ -312,9 +312,10 @@ export class LeroymerlinNamespace {
   }
 
   /**
-   * One page of a product's reviews and its rating summary. Brazil (6 a page, most helpful first).
-   * Billed on what the request spent in its market: 1 credit in Brazil, Italy and Romania; 2 in
-   * Spain, Portugal and Poland; 5 in France. credits_used in the response is the exact charge.
+   * One page of a product's reviews and its rating summary. Brazil (6 a page, most helpful first);
+   * Italy, Spain, Portugal, Poland, Romania, France (8 a page, 4 sorts, a star filter). Billed on what
+   * the request spent in its market: 1 credit in Brazil, Italy and Romania; 2 in Spain, Portugal and
+   * Poland; 5 in France. credits_used in the response is the exact charge.
    */
   async reviews(options: LeroymerlinReviewsOptions): Promise<Record<string, unknown>> {
     return this.post("reviews", options);

@@ -148,27 +148,31 @@ export class ReclameaquiNamespace {
   /**
    * One company's complaints on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and
    * reputation site), newest first (the site has no other order), with the site's tabs (status),
-   * category / product / problem filters, Black Friday purchases and a keyword inside the company.
-   * 5 or 10 per page, up to 51 pages of 10 per filter combination, with the exact total. Costs 1
-   * credit by company_id; 2 by shortname (the company id is looked up first; 3 when the company
-   * page is read too). credits_used in the response is the exact charge.
+   * category / product / problem filters, Black Friday purchases and a keyword inside the company. 5 or
+   * 10 per page, up to 51 pages of 10 per filter combination, with the exact total. The consumer's name
+   * in a company's greeting, and the name of the employee who signs or introduces the answer, are
+   * replaced with [nome]. Costs 1 credit by company_id; 2 by shortname (the company id is looked up
+   * first; 3 when the company page is read too). credits_used in the response is the exact charge.
    */
   async complaints(options: ReclameaquiComplaintsOptions): Promise<Record<string, unknown>> {
     return this.post("complaints", options);
   }
 
   /**
-   * One complaint on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation
-   * site) with its whole thread. By url, or company with complaint_id. Costs 1 credit.
+   * One complaint on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site)
+   * with its whole thread. By url, or company with complaint_id. The consumer's name in a company's
+   * greeting, and the name of the employee who signs or introduces the answer, are replaced with
+   * [nome]. Costs 1 credit.
    */
   async complaint(options: ReclameaquiComplaintOptions): Promise<Record<string, unknown>> {
     return this.post("complaint", options);
   }
 
   /**
-   * Complaints across every company on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint
-   * and reputation site) that match some words, 5 or 10 per page, up to 51 pages of 10. Costs 1
-   * credit.
+   * Complaints across every company on Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and
+   * reputation site) that match some words, 5 or 10 per page, up to 51 pages of 10. The consumer's name
+   * in a company's greeting, and the name of the employee who signs or introduces the answer, are
+   * replaced with [nome]. Costs 1 credit.
    */
   async complaintSearch(options: ReclameaquiComplaintSearchOptions): Promise<Record<string, unknown>> {
     return this.post("complaint-search", options);

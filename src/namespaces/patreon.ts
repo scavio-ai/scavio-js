@@ -54,8 +54,9 @@ export class PatreonNamespace {
   }
 
   /**
-   * A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The
-   * body of paid posts is not included. 1 credit; nothing found and failed calls are free.
+   * A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link.
+   * The list ends at the newest 50 posts. The body of a post is not included, open or paid. 1 credit;
+   * nothing found and failed calls are free.
    */
   async userPosts(options: PatreonUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

@@ -72,9 +72,9 @@ export class MastodonNamespace {
   }
 
   /**
-   * An account's posts, newest first, 20 a page, with like, reblog and reply counts. Reblogs of other
-   * accounts are marked is_reblog and carry no text or counts. 1 credit; nothing found and failed calls
-   * are free.
+   * An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs
+   * can be missing, and the list can end early for accounts that post many of them. A reblog is marked
+   * is_reblog and carries no text or counts. 1 credit; nothing found and failed calls are free.
    */
   async userPosts(options: MastodonUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

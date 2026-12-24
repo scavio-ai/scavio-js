@@ -91,8 +91,8 @@ export class BlueskyNamespace {
   }
 
   /**
-   * An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and
-   * bookmark counts. 1 credit; nothing found and failed calls are free.
+   * An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply,
+   * quote and bookmark counts. 1 credit; nothing found and failed calls are free.
    */
   async userPosts(options: BlueskyUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

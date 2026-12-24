@@ -12,7 +12,7 @@ export interface DribbbleProfileOptions {
 export interface DribbbleSearchOptions {
   /** Keyword. */
   keyword: string;
-  /** Order of the shots. */
+  /** Accepted, but has no effect on the results. */
   sort?: "popular" | "newest" | "most_viewed";
   /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
@@ -51,8 +51,8 @@ export class DribbbleNamespace {
   }
 
   /**
-   * Shots (design works) that match a keyword, 24 a page, with image, tags, views, likes and the
-   * designer. 1 credit; nothing found and failed calls are free.
+   * Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes
+   * and the designer. 1 credit; nothing found and failed calls are free.
    */
   async search(options: DribbbleSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);

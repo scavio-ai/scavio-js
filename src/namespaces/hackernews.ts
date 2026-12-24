@@ -55,8 +55,8 @@ export class HackerNewsNamespace {
   }
 
   /**
-   * The stories on the Hacker News front page now, up to 30, in the order of the page. 4 credits;
-   * nothing found and failed calls are free.
+   * The stories on the Hacker News front page now, up to 30, most points first. 4 credits; nothing
+   * found and failed calls are free.
    */
   async frontPage(): Promise<Record<string, unknown>> {
     return this.send("front-page", {});

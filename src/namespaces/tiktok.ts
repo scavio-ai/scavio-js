@@ -233,7 +233,7 @@ export interface TikTokAdsSearchOptions {
   order_by?: string;
   /** Page number */
   page?: number;
-  /** Results per page */
+  /** Ads per page. TikTok gives at most 20; a larger number returns 20. */
   limit?: number;
   [key: string]: unknown;
 }
@@ -515,9 +515,10 @@ export class TikTokNamespace {
   }
 
   /**
-   * Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's title,
-   * brand, objective, click-through rate, likes and cover, with pagination. Provide a keyword or an industry.
-   * Results are not limited to one country: for ads by country use adsTop. Costs 1 credit.
+   * Search ads running on TikTok by keyword, industry, objective and lookback period. Returns each ad's
+   * title, brand, objective, click-through ranking (ctr 0.42 = top 42%), likes and cover, with
+   * pagination. Provide a keyword or an industry. Results are not limited to one country: for ads by
+   * country use adsTop. Costs 1 credit.
    */
   async adsSearch(options: TikTokAdsSearchOptions = {}): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/tiktok/ads/search", options);

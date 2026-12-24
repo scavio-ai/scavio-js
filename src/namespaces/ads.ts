@@ -16,7 +16,11 @@ export interface AdsAdvertisersOptions {
 }
 
 export interface AdsDossierOptions {
-  /** Brand to profile across every ad library. */
+  /**
+   * Brand to profile across every ad library, or its website (nike.com). With a website, Google returns
+   * every ad that points to it, from any advertiser; the other libraries are searched by the name in
+   * it.
+   */
   brand: string;
   /**
    * Which ad libraries to query. Defaults to all four. Each platform that answers is billed its own rate (meta

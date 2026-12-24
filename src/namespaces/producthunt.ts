@@ -65,8 +65,8 @@ export class ProductHuntNamespace {
   }
 
   /**
-   * Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link.
-   * Votes are not included. 1 credit; nothing found and failed calls are free.
+   * Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not
+   * included, and the order is not the ranking. 1 credit; nothing found and failed calls are free.
    */
   async trending(options: ProductHuntTrendingOptions = {}): Promise<Record<string, unknown>> {
     return this.send("trending", options);

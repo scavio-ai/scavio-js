@@ -12,7 +12,10 @@ export interface TumblrProfileOptions {
 export interface TumblrTagOptions {
   /** Tag, with or without # (e.g. "nasa"). */
   tag: string;
-  /** Only posts of this type; a page then holds fewer posts. All types when left out. */
+  /**
+   * Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none:
+   * follow next_cursor. All types when left out.
+   */
   post_type?: "text" | "photo" | "video" | "quote" | "link" | "audio";
   /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
@@ -22,7 +25,10 @@ export interface TumblrTagOptions {
 export interface TumblrUserPostsOptions {
   /** Blog name, or a blog link such as https://nasa.tumblr.com (e.g. "nasa"). */
   username: string;
-  /** Only posts of this type; a page then holds fewer posts. All types when left out. */
+  /**
+   * Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none:
+   * follow next_cursor. All types when left out.
+   */
   post_type?: "text" | "photo" | "video" | "quote" | "link" | "audio";
   /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;

@@ -121,7 +121,7 @@ export interface ZhihuSearchOptions {
   keyword: string;
   /** Content type. */
   content_type?: "all" | "answer" | "article";
-  /** Sort. */
+  /** most_liked sorts within each page, not across pages. */
   sort?: "relevance" | "newest" | "most_liked";
   /** next_cursor from the previous response, sent with the same parameters within 24 hours. */
   cursor?: string;
@@ -225,8 +225,8 @@ export class ZhihuNamespace {
   }
 
   /**
-   * Articles Zhihu recommends under an article, up to 12 a page, with text and like counts. 1 credit;
-   * nothing found and failed calls are free.
+   * Articles Zhihu recommends under an article, up to 12 a page, with an excerpt and like counts. 1
+   * credit; nothing found and failed calls are free.
    */
   async articleRelated(options: ZhihuArticleRelatedOptions): Promise<Record<string, unknown>> {
     return this.send("article/related", options);
@@ -424,8 +424,8 @@ export class ZhihuNamespace {
   }
 
   /**
-   * Up to 20 articles a Zhihu account has published, with text and like and comment counts. There are no
-   * further pages. 1 credit; nothing found and failed calls are free.
+   * Up to 20 articles a Zhihu account has published, with an excerpt and like and comment counts. There
+   * are no further pages. 1 credit; nothing found and failed calls are free.
    */
   async userArticles(options: ZhihuUserArticlesOptions): Promise<Record<string, unknown>> {
     return this.send("user/articles", options);

@@ -185,17 +185,19 @@ export class GoodreadsNamespace {
   }
 
   /**
-   * One book on Goodreads (goodreads.com, Amazon's book community) by id, link or ISBN. Costs 1
-   * credit.
+   * One book on Goodreads (goodreads.com, Amazon's book community) by id, link or ISBN. A review's
+   * rating is up to 5, with half and quarter stars such as 4.25; null when the reader gave no stars.
+   * Costs 1 credit.
    */
   async book(options: GoodreadsBookOptions): Promise<Record<string, unknown>> {
     return this.post("book", options);
   }
 
   /**
-   * Reader reviews of one book on Goodreads (goodreads.com, Amazon's book community), 30 per page,
-   * with Goodreads' own sort (popular, newest, oldest), star filter, language filter and
-   * this-edition filter. Costs 1 credit.
+   * Reader reviews of one book on Goodreads (goodreads.com, Amazon's book community), 30 per page, with
+   * Goodreads' own sort (popular, newest, oldest), star filter, language filter and this-edition
+   * filter. A review's rating is up to 5, with half and quarter stars such as 4.25; null when the
+   * reader gave no stars. Costs 1 credit.
    */
   async reviews(options: GoodreadsReviewsOptions): Promise<Record<string, unknown>> {
     return this.post("reviews", options);
@@ -232,8 +234,8 @@ export class GoodreadsNamespace {
   }
 
   /**
-   * Every edition of one work on Goodreads (goodreads.com, Amazon's book community), 10 per page,
-   * with Goodreads' six sorts. Costs 1 credit.
+   * Every edition of one work on Goodreads (goodreads.com, Amazon's book community), up to 100 per
+   * page, with Goodreads' six sorts. Costs 1 credit.
    */
   async editions(options: GoodreadsEditionsOptions): Promise<Record<string, unknown>> {
     return this.post("editions", options);

@@ -27,8 +27,8 @@ export class NextdoorNamespace {
   }
 
   /**
-   * The neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. 1
-   * credit; nothing found and failed calls are free.
+   * The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a
+   * page. 1 credit; nothing found and failed calls are free.
    */
   async cityNeighborhoods(options: NextdoorCityNeighborhoodsOptions): Promise<Record<string, unknown>> {
     return this.send("city/neighborhoods", options);

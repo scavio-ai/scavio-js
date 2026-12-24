@@ -311,7 +311,9 @@ export class BestBuyNamespace {
    * other sellers' and conditions' SKUs of the same product, rating, review
    * count, the AI review summary and what customers love, description,
    * features, what's included, the full specification table by group,
-   * dimensions, images, manuals and badges. An unknown SKU is a 404.
+   * dimensions, images, manuals and badges. When open-box offers exist but
+   * their prices could not be read, open_box is empty and notes says so. An
+   * unknown SKU is a 404.
    *
    * With country "ca", Best Buy Canada: UPC, CAD price, regular price,
    * savings, sale_starts_at and sale_ends_at (UTC), ehf and ehf_by_province,

@@ -149,9 +149,10 @@ export class ExpediaNamespace {
   }
 
   /**
-   * Expedia's price calendar for one property. Costs 2 credits, billed on actual cost (1 on some
-   * New Zealand, Korea and Indonesia pages); another market's page and failed calls are
-   * not charged. credits_used in the response is the exact charge.
+   * Expedia's price calendar for one property: the price for each day from today to about 8 to 10
+   * months ahead (up to 302 days). Costs 2 credits, billed on actual cost (1 on some New Zealand, Korea
+   * and Indonesia pages); another market's page and failed calls are not charged. credits_used in the
+   * response is the exact charge.
    */
   async priceCalendar(options: ExpediaPriceCalendarOptions): Promise<Record<string, unknown>> {
     return this.post("price-calendar", options);

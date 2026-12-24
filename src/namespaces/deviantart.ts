@@ -81,7 +81,8 @@ export class DeviantArtNamespace {
   }
 
   /**
-   * The works in an artist's gallery, 30 a page. 1 credit; nothing found and failed calls are free.
+   * The newest works in an artist's gallery, 30 a page and up to 100. 1 credit; nothing found and
+   * failed calls are free.
    */
   async userPosts(options: DeviantArtUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

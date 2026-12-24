@@ -101,7 +101,10 @@ export interface KbbSearchOptions {
    * default otherwise (location.radius_miles).
    */
   radius?: number;
-  /** Page (default 1, at most 100). */
+  /**
+   * Page (default 1). KBB shows the first 300 listings of a search: 12 pages of 25, or 3 of 100. A
+   * later page is a 400.
+   */
   page?: number;
   /** Listings a page: 25 (default) or 100. */
   page_size?: number;

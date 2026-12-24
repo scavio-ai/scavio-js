@@ -76,8 +76,9 @@ export class FacebookNamespace {
   }
 
   /**
-   * A public event: name, description, start and end time, location, host, going and interested counts, and
-   * cover photo. Accepts an event URL or event id. Costs 1 credit.
+   * A public event: name, description, start and end time, location, host, going, interested and
+   * responded counts where Facebook shows them, and cover photo. Accepts an event URL or event id.
+   * Costs 1 credit.
    */
   async event(options: FacebookEventOptions): Promise<Record<string, unknown>> {
     return this.send("event", options);
@@ -92,9 +93,9 @@ export class FacebookNamespace {
   }
 
   /**
-   * The top posts in a public group: author, text, timestamp, reactions, comment and share counts, media and
-   * permalink. Returns the current top posts, not the full feed. Accepts a group URL or group id. Costs 1
-   * credit.
+   * The first post or posts a public group shows: author, text, timestamp, reactions, comment and share
+   * counts, media and permalink. Often one post, not the full feed. Accepts a group URL or group id.
+   * Costs 1 credit.
    */
   async groupPosts(options: FacebookGroupPostsOptions): Promise<Record<string, unknown>> {
     return this.send("group/posts", options);
@@ -109,17 +110,18 @@ export class FacebookNamespace {
   }
 
   /**
-   * Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment and share
-   * counts, top visible comments, media (image or downloadable video), and permalink. Accepts a post permalink
-   * URL. Costs 1 credit.
+   * Full detail for one post: author, text, timestamp, reaction total and breakdown by type, comment
+   * and share counts, top visible comments, media (image or downloadable video), and permalink. Accepts
+   * a post, reel or video URL. Costs 1 credit.
    */
   async post(options: FacebookPostOptions): Promise<Record<string, unknown>> {
     return this.send("post", options);
   }
 
   /**
-   * The top visible comments on a post: comment id, author, text, reaction count and time. Returns the top
-   * comments, not the full comment thread or nested replies. Costs 1 credit.
+   * The top visible comments on a post: comment id, author, text, reaction count and time. Returns the
+   * first comments Facebook shows (about 10 on a post, 2 on a video) with the total, not the full
+   * thread or nested replies. Costs 1 credit.
    */
   async postComments(options: FacebookPostCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("post/comments", options);
@@ -141,8 +143,10 @@ export class FacebookNamespace {
   }
 
   /**
-   * The most recent top posts on a page: text, timestamp, reaction total and breakdown by type, comment and
-   * share counts, attached media and permalink. Returns the current top posts, not the full historical feed.
+   * The post Facebook shows first on a page (the pinned one, else the newest): text, timestamp,
+   * reaction total and breakdown by type, comment and share counts, attached media and permalink.
+   * Usually one post, sometimes a few; there are no further pages. For recent videos use
+   * profileReels.
    * Costs 1 credit.
    */
   async profilePosts(options: FacebookProfilePostsOptions): Promise<Record<string, unknown>> {
@@ -150,8 +154,9 @@ export class FacebookNamespace {
   }
 
   /**
-   * A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id. Returns
-   * roughly a dozen reels in one call. Costs 1 credit.
+   * A page's reels: id, url, downloadable video URLs, thumbnail, duration, play count and owner id.
+   * Returns about 10 reels in one call, without dates. Some pages show none to visitors: that is an
+   * unbilled 404. Costs 1 credit.
    */
   async profileReels(options: FacebookProfileReelsOptions): Promise<Record<string, unknown>> {
     return this.send("profile/reels", options);

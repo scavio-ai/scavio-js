@@ -19,9 +19,9 @@ export class BehanceNamespace {
   }
 
   /**
-   * Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page,
-   * with location, company, social links, and follower, appreciation and view counts. Finds people, not
-   * projects. 1 credit; nothing found and failed calls are free.
+   * Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page
+   * and up to 100, with location, company, social links, and follower, appreciation and view counts.
+   * Finds people, not projects. 1 credit; nothing found and failed calls are free.
    */
   async searchUsers(options: BehanceSearchUsersOptions): Promise<Record<string, unknown>> {
     return this.send("search/users", options);

@@ -19,7 +19,10 @@ export interface PinterestBoardOptions {
 }
 
 export interface PinterestPinOptions {
-  /** Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link. */
+  /**
+   * Pin URL on any Pinterest domain, a bare numeric pin id, or a pin.it share link. Temporary ids that
+   * start with e1_, which Pinterest now shows in search and board results, cannot be looked up.
+   */
   pin: string;
   [key: string]: unknown;
 }

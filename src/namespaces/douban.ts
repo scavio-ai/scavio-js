@@ -6,7 +6,7 @@ import { SOCIAL_TIMEOUT } from "./social.js";
 export interface DoubanChartOptions {
   /**
    * movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot
-   * (popular series), book_bestseller (bestselling books), book_nonfiction (new nonfiction),
+   * (popular series), book_bestseller (bestselling books), book_nonfiction (popular nonfiction),
    * music_single (popular music) (e.g. "movie_top250").
    */
   chart: "movie_top250" | "movie_showing" | "movie_hot_gaia" | "tv_hot" | "book_bestseller" | "book_nonfiction" | "music_single";
@@ -85,8 +85,8 @@ export class DoubanNamespace {
 
   /**
    * An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters,
-   * popular movies and series, bestselling and new books, popular albums. 6 credits; nothing found and
-   * failed calls are free.
+   * popular movies and series, bestselling and nonfiction books, popular albums. 6 credits; nothing
+   * found and failed calls are free.
    */
   async chart(options: DoubanChartOptions): Promise<Record<string, unknown>> {
     return this.send("chart", options);

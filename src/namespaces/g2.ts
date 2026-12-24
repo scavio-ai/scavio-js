@@ -58,7 +58,10 @@ export interface G2ReviewsOptions {
   product_id?: string;
   /** Full g2.com reviews URL, as an alternative to `product_id`. */
   url?: string;
-  /** Result page, 1-indexed. Fixed at 10 reviews per page. */
+  /**
+   * Reviews page, 1-based. G2 fixes the page size at 10 and serves 10 pages
+   * for each combination of filters and sort; a higher page is a free 400.
+   */
   page?: number;
   /** Review sort order (default "relevance"). */
   sort?: "relevance" | "newest" | "most_helpful" | "rating_high" | "rating_low";
@@ -98,7 +101,11 @@ export class G2Namespace {
   constructor(private client: Scavio) {}
 
   /**
-   * Ranked B2B software products on G2: star rating, review count, vendor,
+   * Not available right now: G2 changed its search page, so this endpoint
+   * answers 503 and is not charged. Send a product slug from a G2 link to
+   * product() or reviews().
+   *
+   * When it works: ranked B2B software products on G2: star rating, review count, vendor,
    * categories, seller description and logo. Every row carries `product_id`
    * and `slug` to feed product() and reviews().
    *
@@ -144,8 +151,8 @@ export class G2Namespace {
    * pros and cons with per-theme counts, and company-size / role / industry /
    * region / category facets with counts.
    *
-   * Fixed at 10 reviews per page; advance with `page`. This paginates well
-   * past the 10 pages G2's own widget links to.
+   * Fixed at 10 reviews per page; advance with `page`. G2 serves 10 pages for
+   * each combination of filters and sort; a higher page is a free 400.
    *
    * `rating` buckets are HALF-STAR-INCLUSIVE (1 returns 0, 0.5 and 1-star).
    * Every filter is a closed enum because an unrecognised value matches
