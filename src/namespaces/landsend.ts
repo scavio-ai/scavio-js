@@ -47,7 +47,7 @@ export class LandsendNamespace {
    * there is none. Returns the first 96 matches by relevance: Lands' End gives no further page and no other order
    * here, so use category to page and sort. Ratings and promo_price come from category and product only. Words that
    * match nothing are answered with other products. Usually 13 to 30 s; allow 100 s. 1 credit. Failed calls and
-   * refused inputs are free; a page the store no longer has is charged.
+   * refused inputs are free; an empty list and a page the store no longer has are charged.
    */
   async search(options: LandsendSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -58,7 +58,7 @@ export class LandsendNamespace {
    * what the store charges now, price_max the top when a product spans a range, regular_price the struck price next
    * to it, promo_price a further offer the store shows on top, null when there is none. promo_price is the price with
    * the store's current promo code. Usually 10 to 60 s; allow 100 s. 1 credit. Failed calls and refused inputs are
-   * free; a page the store no longer has is charged.
+   * free; an empty list and a page the store no longer has are charged.
    */
   async category(options: LandsendCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -70,7 +70,7 @@ export class LandsendNamespace {
    * product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on
    * top, null when there is none. promo_price is the price with the store's current promo code. A product with
    * nothing left to buy has no price and no variants. Usually 10 to 60 s; allow 100 s. 1 credit. Failed calls and
-   * refused inputs are free; a page the store no longer has is charged.
+   * refused inputs are free; an empty list and a page the store no longer has are charged.
    */
   async product(options: LandsendProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);

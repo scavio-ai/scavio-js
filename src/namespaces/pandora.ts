@@ -45,7 +45,8 @@ export class PandoraNamespace {
    * prices in USD. price is what the store charges now, price_max the top when a product spans a range, regular_price
    * the struck price next to it, promo_price a further offer the store shows on top, null when there is none. colors
    * are the metals offered. Words that match nothing are answered with other products. Usually 10 to 30 s; allow 100
-   * s. 1 credit. Failed calls and refused inputs are free; a page the store no longer has is charged.
+   * s. 1 credit. Failed calls and refused inputs are free; an empty list and a page the store no longer has are
+   * charged.
    */
   async search(options: PandoraSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -55,8 +56,8 @@ export class PandoraNamespace {
    * One page of a Pandora category by its link or path, with its subcategories. US store, prices in USD. price is
    * what the store charges now, price_max the top when a product spans a range, regular_price the struck price next
    * to it, promo_price a further offer the store shows on top, null when there is none. colors are the metals
-   * offered. Usually 10 to 30 s; allow 100 s. 1 credit. Failed calls and refused inputs are free; a page the store no
-   * longer has is charged.
+   * offered. Usually 10 to 30 s; allow 100 s. 1 credit. Failed calls and refused inputs are free; an empty list and a
+   * page the store no longer has are charged.
    */
   async category(options: PandoraCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -67,7 +68,7 @@ export class PandoraNamespace {
    * variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a
    * product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on
    * top, null when there is none. Usually 2 to 20 s; allow 100 s. 1 credit. Failed calls and refused inputs are free;
-   * a page the store no longer has is charged.
+   * an empty list and a page the store no longer has are charged.
    */
   async product(options: PandoraProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);

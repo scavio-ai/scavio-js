@@ -45,7 +45,7 @@ export class SkechersNamespace {
    * results. US store, prices in USD. price is what the store charges now, price_max the top when a product spans a
    * range, regular_price the struck price next to it, promo_price a further offer the store shows on top, null when
    * there is none. Words that match nothing are answered with other products. Usually 3 to 14 s; allow 100 s. 1
-   * credit. Failed calls and refused inputs are free; a page the store no longer has is charged.
+   * credit. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
    */
   async search(options: SkechersSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -55,7 +55,8 @@ export class SkechersNamespace {
    * One page of a Skechers category by its link or path, with its subcategories. US store, prices in USD. price is
    * what the store charges now, price_max the top when a product spans a range, regular_price the struck price next
    * to it, promo_price a further offer the store shows on top, null when there is none. Usually 3 to 14 s; allow 100
-   * s. 1 credit. Failed calls and refused inputs are free; a page the store no longer has is charged.
+   * s. 1 credit. Failed calls and refused inputs are free; an empty list and a page the store no longer has are
+   * charged.
    */
   async category(options: SkechersCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -66,8 +67,8 @@ export class SkechersNamespace {
    * variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a
    * product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on
    * top, null when there is none. product_id is the style and its color (140876_NAT); variants are the sizes of that
-   * color. Usually 3 to 14 s; allow 100 s. 1 credit. Failed calls and refused inputs are free; a page the store no
-   * longer has is charged.
+   * color. Usually 3 to 14 s; allow 100 s. 1 credit. Failed calls and refused inputs are free; an empty list and a
+   * page the store no longer has are charged.
    */
   async product(options: SkechersProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);

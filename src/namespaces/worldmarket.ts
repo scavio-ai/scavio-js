@@ -44,8 +44,8 @@ export class WorldmarketNamespace {
    * Search World Market (home decor, furniture, rugs, food and drink): a page of products with prices and the total
    * number of results. US store, prices in USD. price is what the store charges now, price_max the top when a product
    * spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top,
-   * null when there is none. Usually 5 to 20 s; allow 100 s. 1 credit. Failed calls and refused inputs are free; a
-   * page the store no longer has is charged.
+   * null when there is none. Usually 5 to 20 s; allow 100 s. 1 credit. Failed calls and refused inputs are free; an
+   * empty list and a page the store no longer has are charged.
    */
   async search(options: WorldmarketSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -56,7 +56,7 @@ export class WorldmarketNamespace {
    * is what the store charges now, price_max the top when a product spans a range, regular_price the struck price
    * next to it, promo_price a further offer the store shows on top, null when there is none. A top category such as
    * c/rugs lists its subcategories and no products. Usually 5 to 20 s; allow 100 s. 1 credit. Failed calls and
-   * refused inputs are free; a page the store no longer has is charged.
+   * refused inputs are free; an empty list and a page the store no longer has are charged.
    */
   async category(options: WorldmarketCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -67,7 +67,7 @@ export class WorldmarketNamespace {
    * variant the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a
    * product spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on
    * top, null when there is none. Usually 5 to 20 s; allow 100 s. 1 credit. Failed calls and refused inputs are free;
-   * a page the store no longer has is charged.
+   * an empty list and a page the store no longer has are charged.
    */
   async product(options: WorldmarketProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);

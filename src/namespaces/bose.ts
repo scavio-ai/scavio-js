@@ -45,8 +45,8 @@ export class BoseNamespace {
    * US store, prices in USD. price is what the store charges now, price_max the top when a product spans a range,
    * regular_price the struck price next to it, promo_price a further offer the store shows on top, null when there is
    * none. A page can hold more products than the next, and a later page can repeat an accessory. total is given on
-   * page 1 only. Usually 3 to 27 s; allow 100 s. 2 credits. Failed calls and refused inputs are free; a page the
-   * store no longer has is charged.
+   * page 1 only. Usually 3 to 27 s; allow 100 s. 2 credits. Failed calls and refused inputs are free; an empty list
+   * and a page the store no longer has are charged.
    */
   async search(options: BoseSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -56,7 +56,7 @@ export class BoseNamespace {
    * One page of a Bose category by its link or path, with its subcategories. US store, prices in USD. price is what
    * the store charges now, price_max the top when a product spans a range, regular_price the struck price next to it,
    * promo_price a further offer the store shows on top, null when there is none. Usually 3 to 27 s; allow 100 s. 2
-   * credits. Failed calls and refused inputs are free; a page the store no longer has is charged.
+   * credits. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
    */
   async category(options: BoseCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -67,7 +67,7 @@ export class BoseNamespace {
    * the page lists. US store, prices in USD. price is what the store charges now, price_max the top when a product
    * spans a range, regular_price the struck price next to it, promo_price a further offer the store shows on top,
    * null when there is none. Only the color the page opens on carries a price. Usually 3 to 27 s; allow 100 s. 2
-   * credits. Failed calls and refused inputs are free; a page the store no longer has is charged.
+   * credits. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
    */
   async product(options: BoseProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);
