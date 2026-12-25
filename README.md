@@ -17193,6 +17193,51 @@ for (const v of item.data.variants) console.log(v.name, v.price, v.stock);
 
 Nothing found, refused inputs and failed calls are free: an empty search costs 0 credits, a missing product is a 404. A search usually takes 17 to 75 seconds and a product 5 to 25 seconds, so both methods raise the request timeout to 100 seconds.
 
+### World Market, Skechers, Pandora, Bose, Lands' End, Neiman Marcus, Ralph Lauren and Columbia
+
+The US stores of World Market, Skechers, Pandora (the jewelry store, not the music service), Bose (the bose.com store, not speaker control), Lands' End, Neiman Marcus, Ralph Lauren and Columbia Sportswear, with prices in USD. No other country. Each store has the same three methods: `search`, `category` and `product`. Scavio is not affiliated with any of these stores.
+
+```typescript
+import { Scavio } from "scavio";
+
+const client = new Scavio({ apiKey: "sk_live_your_key" });
+
+const found: any = await client.skechers.search({ query: "sandals", sort_by: "price_asc" });
+for (const p of found.data.products) console.log(p.price, p.regular_price, p.name);
+
+const rugs: any = await client.worldmarket.category({ category: "c/rugs/rugs-by-style/wool-rugs" });
+console.log(rugs.data.total, "products on", rugs.data.total_pages, "pages");
+
+const item: any = await client.neimanmarcus.product({ product_id: "prod288030125" });
+for (const v of item.data.variants) console.log(v.size, v.price, v.availability);
+```
+
+| Store | Namespace | Docs | Products a page | `sort_by` besides `relevance` | Credits |
+|---|---|---|---|---|---|
+| [World Market](https://scavio.dev/world-market-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `worldmarket` | [search](https://scavio.dev/docs/worldmarket-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/worldmarket-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/worldmarket-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | 60 a page | `top_sellers`, `newest`, `rating`, `price_asc`, `price_desc` | 1 each |
+| [Skechers](https://scavio.dev/skechers-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `skechers` | [search](https://scavio.dev/docs/skechers-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/skechers-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/skechers-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | 24 a page | `best_sellers`, `newest`, `biggest_discount`, `price_asc`, `price_desc` | 1 each |
+| [Pandora](https://scavio.dev/pandora-jewelry-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `pandora` | [search](https://scavio.dev/docs/pandora-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/pandora-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/pandora-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | 28 a page | `best_sellers`, `newest`, `price_asc`, `price_desc` | 1 each |
+| [Bose](https://scavio.dev/bose-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `bose` | [search](https://scavio.dev/docs/bose-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/bose-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/bose-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | search up to 46 a page, category 30 | `name_asc`, `name_desc` | 2 each |
+| [Lands' End](https://scavio.dev/lands-end-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `landsend` | [search](https://scavio.dev/docs/landsend-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/landsend-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/landsend-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | search: the first 96 only; category: 48 a page | `newest`, `price_asc`, `price_desc`, `biggest_discount`, `top_rated` (category only) | 1 each |
+| [Neiman Marcus](https://scavio.dev/neiman-marcus-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `neimanmarcus` | [search](https://scavio.dev/docs/neimanmarcus-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/neimanmarcus-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/neimanmarcus-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | search 60 a page, category 120 | `best_sellers`, `newest`, `price_asc`, `price_desc` | search 1, category 1, product 2 |
+| [Ralph Lauren](https://scavio.dev/ralph-lauren-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `ralphlauren` | [search](https://scavio.dev/docs/ralphlauren-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/ralphlauren-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/ralphlauren-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | 30 a page | `best_sellers`, `newest`, `price_asc`, `price_desc`, `top_rated` | 2 each |
+| [Columbia Sportswear](https://scavio.dev/columbia-sportswear-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `columbia` | [search](https://scavio.dev/docs/columbia-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/columbia-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/columbia-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | the first 47 only | `newest`, `price_asc`, `price_desc`, `top_rated` | 2 each |
+
+- `search` takes `query`, `category` takes a category link or its path as `subcategories` or `breadcrumb` give it. Both take `sort_by` and `page`.
+- `product` takes `url` or `product_id` from a list. It returns the prices, availability, description, features, images, rating and the variants the page lists.
+- `price` is what the store charges now and `price_max` the top of a range. `regular_price` is the struck price. `promo_price` is a further offer on top, null when there is none.
+- World Market: a top category (`c/rugs`) lists its subcategories and no products.
+- Skechers: words that match nothing are answered with other products; `product_id` is the style and its color (`140876_NAT`).
+- Pandora: words that match nothing are answered with other products; `colors` in a list are the metals offered.
+- Bose: only the color the product page opens on has a price; `total` in a search is given on page 1 only.
+- Lands' End: search sorts by relevance only, so use `category` to page and sort; words that match nothing are answered with other products; `promo_price` is the price with the store's current promo code.
+- Neiman Marcus: no ratings on the site; misspelled words are corrected; `promo_price` is the price during the promotion named in `badges`.
+- Ralph Lauren: `variants` are the sizes of the color shown; a collection's price is the range over its pieces; a made to order piece has no price.
+- Columbia: use `sort_by` or a subcategory to reach other products.
+- Not returned: review text, store stock, and stores of other countries.
+
+Failed calls and refused inputs are free. A list with no products is a normal answer and is charged, and so is a 404 for a page the store no longer has. Calls usually take 2 to 60 seconds, so every method raises the request timeout to 100 seconds.
+
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
 Six endpoints, new in 0.20.0, 1 credit each. Docs: [search](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [property](https://scavio.dev/docs/realtor-property?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [locations](https://scavio.dev/docs/realtor-locations?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [market](https://scavio.dev/docs/realtor-market?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agents](https://scavio.dev/docs/realtor-agents?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agent](https://scavio.dev/docs/realtor-agent?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme); overview at the [Realtor.com API](https://scavio.dev/realtor-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) page.
@@ -18197,6 +18242,12 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.141.0
+
+New namespaces: `worldmarket`, `skechers`, `pandora`, `bose`, `landsend`, `neimanmarcus`, `ralphlauren`, `columbia`. Each has `search`, `category` and `product` on the US store, prices in USD.
+1 credit a call; 2 for `bose`, `ralphlauren`, `columbia` and `neimanmarcus.product`.
+Failed calls and refused inputs are free; a list with no products and a 404 for a page the store no longer has are charged.
 
 ## Changed in 0.140.0
 
