@@ -36,6 +36,9 @@ const ENDPOINTS: Row[] = [
   ["search", { query: "coffee", banner: "jaycfoods" }, "/api/v1/kroger/search"],
   ["prices", { store_id: "02400073", upcs: ["0002550030407"] }, "/api/v1/kroger/prices"],
   ["stores", { zip: "47274", banner: "jaycfoods" }, "/api/v1/kroger/stores"],
+  ["search", { query: "milk", banner: "smiths" }, "/api/v1/kroger/search"],
+  ["prices", { store_id: "70600358", upcs: ["0002550030407"] }, "/api/v1/kroger/prices"],
+  ["stores", { zip: "89101", banner: "smiths" }, "/api/v1/kroger/stores"],
 ];
 
 type Ns = Record<string, (opts?: Record<string, unknown>) => Promise<unknown>>;

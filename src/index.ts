@@ -3314,6 +3314,7 @@ export type {
 } from "./namespaces/heb.js";
 export type {
   KrogerBanner,
+  KrogerCouponsBanner,
   KrogerSearchOptions,
   KrogerProductOptions,
   KrogerPricesOptions,
