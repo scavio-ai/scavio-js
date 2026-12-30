@@ -1,11 +1,12 @@
 import type { Scavio } from "../client.js";
 
 // Kroger: 8 endpoints on kroger.com and the QFC (qfc.com), Fred Meyer
-// (fredmeyer.com), Jay C Food Stores (jaycfoods.com) and Smith's
-// (smithsfoodanddrug.com, no coupons) banners. Every endpoint takes banner (kroger when omitted).
-// Other Kroger banners (Ralphs, King Soopers, Fry's, Harris Teeter, ...) are
+// (fredmeyer.com), Jay C Food Stores (jaycfoods.com), Smith's
+// (smithsfoodanddrug.com, no coupons), Ralphs (ralphs.com) and King Soopers
+// (kingsoopers.com, no coupons) banners. Every endpoint takes banner (kroger when omitted).
+// Other Kroger banners (Fry's, Harris Teeter, Dillons, City Market, ...) are
 // not supported yet. search() and product() cost 2 credits, prices() 3, the
-// rest 1; Smith's: prices(), deals() and suggestions() 4, the rest 2. Prices are integer cents (price 399 = $3.99).
+// rest 1; Smith's and King Soopers: prices(), deals() and suggestions() 4, the rest 2. Prices are integer cents (price 399 = $3.99).
 //
 // search(), product(), category() and deals() return the prices of a store the
 // site chooses for the request (returned in store; it can change between
@@ -26,16 +27,19 @@ export const KROGER_TIMEOUT = 120_000;
  * The store banner: kroger (kroger.com, default), qfc (QFC, qfc.com:
  * Washington and Oregon), fred_meyer (Fred Meyer, fredmeyer.com: the
  * Pacific Northwest and Alaska), jaycfoods (Jay C Food Stores,
- * jaycfoods.com: southern Indiana) or smiths (Smith's, smithsfoodanddrug.com:
- * Utah, Nevada, New Mexico and nearby states). Prices differ by banner and by
+ * jaycfoods.com: southern Indiana), smiths (Smith's, smithsfoodanddrug.com:
+ * Utah, Nevada, New Mexico and nearby states), ralphs (Ralphs, ralphs.com:
+ * Southern California) or king_soopers (King Soopers, kingsoopers.com:
+ * Colorado and Cheyenne, Wyoming). Prices differ by banner and by
  * store. With a store_id the banner is optional: QFC ids start with 705, Fred
- * Meyer ids with 701, Smith's ids with 706; 024 ids are Jay C Food Stores or
+ * Meyer ids with 701, Smith's ids with 706, Ralphs ids with 703, King Soopers ids
+ * with 620; 024 ids are Jay C Food Stores or
  * Kroger stores, told apart by the store's own record; anything else is kroger.
  */
-export type KrogerBanner = "kroger" | "qfc" | "fred_meyer" | "jaycfoods" | "smiths";
+export type KrogerBanner = "kroger" | "qfc" | "fred_meyer" | "jaycfoods" | "smiths" | "ralphs" | "king_soopers";
 
-/** The banners coupons() serves: every KrogerBanner except smiths (Smith's coupons are not available). */
-export type KrogerCouponsBanner = Exclude<KrogerBanner, "smiths">;
+/** The banners coupons() serves: every KrogerBanner except smiths and king_soopers (their coupons are not available). */
+export type KrogerCouponsBanner = Exclude<KrogerBanner, "smiths" | "king_soopers">;
 
 export interface KrogerSearchOptions {
   /** Search keywords (1-200 characters). */
@@ -50,7 +54,7 @@ export interface KrogerSearchOptions {
 export interface KrogerProductOptions {
   /**
    * Full or relative product URL on kroger.com, qfc.com, fredmeyer.com,
-   * jaycfoods.com or smithsfoodanddrug.com
+   * jaycfoods.com, smithsfoodanddrug.com, ralphs.com or kingsoopers.com
    * (products[].url of search()). An absolute URL sets the banner; a banner
    * that contradicts its host is a 400.
    */
@@ -91,7 +95,7 @@ export interface KrogerStoresOptions {
 }
 
 export interface KrogerCategoryOptions {
-  /** A category listing URL (/pl/<name>/<id>) on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com or smithsfoodanddrug.com; its host sets the banner. */
+  /** A category listing URL (/pl/<name>/<id>) on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com, smithsfoodanddrug.com, ralphs.com or kingsoopers.com; its host sets the banner. */
   url?: string;
   /** The digits at the end of a /pl/ URL, e.g. "08190" (alternative to url). Shared across banners. */
   taxonomy_id?: string;
@@ -117,7 +121,7 @@ export interface KrogerCouponsOptions {
   store_id?: string;
   /** A 5-digit ZIP: the banner's nearest store is used. Alternative to store_id. */
   zip?: string;
-  /** The store banner. Optional with store_id. Smith's coupons are not available. */
+  /** The store banner. Optional with store_id. Smith's and King Soopers coupons are not available. */
   banner?: KrogerCouponsBanner;
   /** Page of coupons, 24 per page, 1-50. Defaults to 1. Follow has_more. */
   page?: number;
@@ -136,7 +140,8 @@ export interface KrogerSuggestionsOptions {
   /**
    * A store's 8-digit location_id. Optional: without it the banner's store
    * nearest a representative ZIP is used (Kroger 45202, QFC 98101, Fred Meyer
-   * 97201, Jay C Food Stores 47274 Seymour, IN, Smith's 84101 Salt Lake City).
+   * 97201, Jay C Food Stores 47274 Seymour, IN, Smith's 84101 Salt Lake City,
+   * Ralphs 90012 Los Angeles, King Soopers 80203 Denver).
    */
   store_id?: string;
   [key: string]: unknown;
@@ -150,7 +155,7 @@ export class KrogerNamespace {
   }
 
   /**
-   * Search Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's products by keyword:
+   * Search Kroger, QFC, Fred Meyer, Jay C Food Stores, Smith's, Ralphs or King Soopers products by keyword:
    * banner, store (the store the site chose to price the results), total, count and products
    * with upc, name, brand, url, image, price, list_price, promo_price with
    * promo_ends_at, price_display, unit_price_display, nfor / nfor_price, size,
@@ -165,7 +170,7 @@ export class KrogerNamespace {
   }
 
   /**
-   * One Kroger, QFC, Fred Meyer, Jay C Food Stores or Smith's product by URL or UPC:
+   * One Kroger, QFC, Fred Meyer, Jay C Food Stores, Smith's, Ralphs or King Soopers product by URL or UPC:
    * the search fields plus
    * description, nutrition facts, ingredients, allergens, images, country of
    * origin, dimensions, weight, dietary flags, the aisle at the store
@@ -187,7 +192,7 @@ export class KrogerNamespace {
    * and priced_at; unknown UPCs in not_found. Prices are integer cents. An
    * unknown store_id is a charged 404.
    *
-   * Costs 3 credits (Smith's: 4).
+   * Costs 3 credits (Smith's and King Soopers: 4).
    */
   async prices(options: KrogerPricesOptions): Promise<Record<string, unknown>> {
     return this.post("prices", options);
@@ -201,7 +206,7 @@ export class KrogerNamespace {
    * has_pharmacy, has_fuel_center, pickup, delivery and distance_miles. No
    * fuel prices. An unknown store_id is a charged 404.
    *
-   * Costs 1 credit (Smith's: 2).
+   * Costs 1 credit (Smith's and King Soopers: 2).
    */
   async stores(options: KrogerStoresOptions): Promise<Record<string, unknown>> {
     return this.post("stores", options);
@@ -212,7 +217,7 @@ export class KrogerNamespace {
    * and the search fields. Prices are integer cents. First page only, no
    * sort.
    *
-   * Costs 1 credit (Smith's: 2).
+   * Costs 1 credit (Smith's and King Soopers: 2).
    */
   async category(options: KrogerCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -225,7 +230,7 @@ export class KrogerNamespace {
    * tag Weekly Digital Deals). The printed weekly ad circular is not
    * available. Prices are integer cents.
    *
-   * Costs 1 credit (Smith's: 4).
+   * Costs 1 credit (Smith's and King Soopers: 4).
    */
   async deals(options: KrogerDealsOptions = {}): Promise<Record<string, unknown>> {
     return this.post("deals", options);
@@ -237,8 +242,8 @@ export class KrogerNamespace {
    * (type, amount in cents, percent), type, min_quantity, categories, tags,
    * valid_for, max_redemptions, starts_at, clip_by, expires_at and image;
    * plus total_at_store, has_more and the categories to filter on. Listing
-   * only: coupons are not clipped and no account is used. Smith's coupons are
-   * not available: a Smith's store_id is an unbilled 400.
+   * only: coupons are not clipped and no account is used. Smith's and
+   * King Soopers coupons are not available: their store_id is an unbilled 400.
    *
    * Costs 1 credit.
    */
@@ -250,7 +255,7 @@ export class KrogerNamespace {
    * Search box suggestions for a partial query: suggestions (text, type),
    * count and the store they were asked for.
    *
-   * Costs 1 credit (Smith's: 4).
+   * Costs 1 credit (Smith's and King Soopers: 4).
    */
   async suggestions(options: KrogerSuggestionsOptions): Promise<Record<string, unknown>> {
     return this.post("suggestions", options);
