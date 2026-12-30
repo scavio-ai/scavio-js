@@ -136,13 +136,17 @@ export interface HomeDepotStoresOptions {
 }
 
 export interface HomeDepotAvailabilityOptions {
-  /** Home Depot item id or URL (for "ca", a Home Depot Canada id or link). */
-  item_id: string;
+  /** Home Depot item id or URL (for "ca", a Home Depot Canada id or link). Pass item_id or item_ids. */
+  item_id?: string;
+  /** US only: up to 15 item ids or URLs in one call, instead of item_id. */
+  item_ids?: string[];
   /**
    * Store number from stores(), for pickup stock and the store's price.
    * Required for "ca".
    */
   store_id?: string;
+  /** US only: up to 10 store numbers in one call, instead of store_id. */
+  store_ids?: string[];
   /** US only: 5-digit ZIP to quote delivery to. Pass store_id, zip, or both. */
   zip?: string;
   country?: HomeDepotCountry;
@@ -323,12 +327,17 @@ export class HomeDepotNamespace {
    * options, dates and charges to a ZIP. Store and ZIP are independent; pass
    * either or both.
    *
+   * With `item_ids` (up to 15) and `store_ids` (up to 10) every item is checked
+   * at every store: `results` has one entry per item and store, plus `not_found`
+   * and `failed_store_ids`.
+   *
    * Home Depot Canada (`country: "ca"`): `store_id` required, `zip` is a 400
    * (no delivery quotes for Canada). Returns the store's price, exact
    * `store_units`, aisle and bay. When Home Depot Canada has no store record
    * for an item that exists, the answer is an unbilled 502.
    *
-   * Costs 2 credits in the US; 1 credit with country "ca".
+   * Costs 2 credits in the US (with several items or stores, 2 per store for
+   * every 5 items); 1 credit with country "ca".
    */
   async availability(
     options: HomeDepotAvailabilityOptions,

@@ -31,6 +31,7 @@ const ENDPOINTS: Row[] = [
   ["stores", { query: "98101", limit: 5 }, B + "stores"],
   ["stores", { country: "ca", latitude: 45.5, longitude: -73.6 }, B + "stores"],
   ["availability", { item_id: "325479354", store_id: "4702", zip: "98101" }, B + "availability"],
+  ["availability", { item_ids: ["202088775", "100087613"], store_ids: ["0121", "4702"] }, B + "availability"],
   ["availability", { item_id: "1001769719", store_id: "7076", country: "ca" }, B + "availability"],
   ["shipping", { item_id: "325479354", zip: "98101", quantity: 2 }, B + "shipping"],
   // Canada-only endpoints.

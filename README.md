@@ -13433,10 +13433,12 @@ await client.homeDepot.product({ item_id: "313159056" });
 await client.homeDepot.reviews({ item_id: "313159056", page: 2 });
 await client.homeDepot.stores({ query: "98101", limit: 5 });
 await client.homeDepot.availability({ item_id: "313159056", store_id: "4702", zip: "98101" });
+// Up to 15 items at up to 10 stores in one call (US): 2 credits per store for every 5 items.
+await client.homeDepot.availability({ item_ids: ["202088775", "100087613"], store_ids: ["0121", "4702"] });
 await client.homeDepot.shipping({ item_id: "313159056", zip: "98101", quantity: 2 });
 ```
 
-US (homedepot.com, the default): 2 credits per call, `shipping` 4. Search page size is fixed
+US (homedepot.com, the default): 2 credits per call, `shipping` 4, `availability` with several items or stores 2 per store for every 5 items. Search page size is fixed
 at 12, so paging is the only way to read further; reviews are 30 per page and a
 page past `total_pages` is a 404. `product` carries only a 10-review preview —
 `reviews` is the paginated surface.
@@ -18245,6 +18247,18 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.143.0
+
+- **`homeDepot.availability`: several items and stores in one call** (US).
+  Pass `item_ids` (up to 15) and `store_ids` (up to 10): `results` has one entry
+  per item and store with that store's price and stock, `not_found` lists the
+  items Home Depot does not know and `failed_store_ids` the stores that could
+  not be read (not charged). 2 credits per store for every 5 items. Calls with
+  `item_id` are unchanged.
+- **`allegro.product`** answers for a product nobody sells right now:
+  `offer_count` 0, `lowest_price` and `featured_offer` null, with the title,
+  images, category, description and parameters.
 
 ## Changed in 0.142.0
 
