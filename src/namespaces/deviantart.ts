@@ -50,7 +50,7 @@ export class DeviantArtNamespace {
 
   /**
    * Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from
-   * earlier years. 1 credit; nothing found and failed calls are free.
+   * earlier years. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async popular(options: DeviantArtPopularOptions = {}): Promise<Record<string, unknown>> {
     return this.send("popular", options);
@@ -58,7 +58,7 @@ export class DeviantArtNamespace {
 
   /**
    * One work: image links, size, tags, content rating, and view, favorite, comment and download counts.
-   * 2 credits; nothing found and failed calls are free.
+   * 2 credits (4 from January 31, 2027); nothing found and failed calls are free.
    */
   async post(options: DeviantArtPostOptions): Promise<Record<string, unknown>> {
     return this.send("post", options);
@@ -66,23 +66,24 @@ export class DeviantArtNamespace {
 
   /**
    * An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and
-   * when the account was created. 2 credits; nothing found and failed calls are free.
+   * when the account was created. 2 credits (4 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async profile(options: DeviantArtProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
   }
 
   /**
-   * Works that match a keyword, 30 a page, with title, description, image links and the artist. 1
-   * credit; nothing found and failed calls are free.
+   * Works that match a keyword, 30 a page, with title, description, image links and the artist. 1 credit
+   * (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async search(options: DeviantArtSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);
   }
 
   /**
-   * The newest works in an artist's gallery, 30 a page and up to 100. 1 credit; nothing found and
-   * failed calls are free.
+   * The newest works in an artist's gallery, 30 a page and up to 100. 1 credit (2 from January 31,
+   * 2027); nothing found and failed calls are free.
    */
   async userPosts(options: DeviantArtUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

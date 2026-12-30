@@ -49,7 +49,8 @@ export class ProductHuntNamespace {
 
   /**
    * A Product Hunt product: name, tagline, description, website, topics, rating, review and follower
-   * counts, and its latest launch. 2 credits; nothing found and failed calls are free.
+   * counts, and its latest launch. 2 credits (4 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async product(options: ProductHuntProductOptions): Promise<Record<string, unknown>> {
     return this.send("product", options);
@@ -58,15 +59,16 @@ export class ProductHuntNamespace {
   /**
    * Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes
    * and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is
-   * included. 1 credit; nothing found and failed calls are free.
+   * included. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async productReviews(options: ProductHuntProductReviewsOptions): Promise<Record<string, unknown>> {
     return this.send("product/reviews", options);
   }
 
   /**
-   * Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not
-   * included, and the order is not the ranking. 1 credit; nothing found and failed calls are free.
+   * Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included,
+   * and the order is not the ranking. 1 credit (2 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async trending(options: ProductHuntTrendingOptions = {}): Promise<Record<string, unknown>> {
     return this.send("trending", options);

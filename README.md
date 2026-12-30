@@ -3301,7 +3301,8 @@ units HEMA's store service reports per store, with the stock level, for up to
 upcoming promotions, and the same article number priced per market. Thirteen
 endpoints on `client.hema` (new in 0.76.0): `search`, `product`, `category`,
 `categories`, `newArrivals`, `sale`, `offers`, `campaign`, `suggestions`,
-`storeStock`, `stores`, `store` and `reviews`. 1 credit per call.
+`storeStock`, `stores`, `store` and `reviews`. 1 credit per call; `store` 1
+(3 from January 31, 2027).
 
 - Markets: `country` nl (default, www.hema.nl), be (plus `language` nl or fr),
   fr, de; lu and at only on `storeStock`, `stores` and `store` (elsewhere a
@@ -6863,7 +6864,7 @@ at all, so send it explicitly. With `min_price` or `max_price` set,
 `total_results` is null. 6 endpoints on `client.aliexpress` (new in 0.115.0):
 `search`, `category`, `reviews`, `product`, `seller`, `sellerProducts`.
 
-- Credits: 1 per call. `credits_used` in the response is what was charged.
+- Credits: 1 per call; `sellerProducts` 1 (2 from January 31, 2027). `credits_used` in the response is what was charged.
 
 ```typescript
 const res = (await client.aliexpress.search({ query: "usb c hub", ship_to: "US", currency: "USD" })) as any;
@@ -12953,8 +12954,9 @@ refused inputs are not charged; a not-found is charged.
 
 ### YouTube
 
-Credit cost varies by endpoint: `transcript` costs 5; `streams` costs 3;
-`search` and `shorts` cost 2; every other YouTube endpoint costs 1.
+Credit cost varies by endpoint: `transcript` costs 5; `streams` costs 3
+(6 from January 31, 2027); `search` and `shorts` cost 2; `channelVideos` costs 1
+(2 from January 31, 2027); every other YouTube endpoint costs 1.
 
 ```typescript
 // Search videos
@@ -13104,9 +13106,10 @@ await client.linkedin.post({ post_id: "7488618410256523265" });
 await client.linkedin.postComments({ post_id: "7488618410256523265", page: 1 });
 ```
 
-Credit cost varies by endpoint: `job` costs 30; `personPosts`, `companyPosts`,
-`searchJobs` and `postComments` cost 10 per page; `person`, `personAbout`,
-`company` and `post` cost 1.
+Credit cost varies by endpoint: `job` costs 30 (72 from January 31, 2027);
+`personPosts`, `companyPosts`, `searchJobs` and `postComments` cost 10 per page
+(72 from January 31, 2027); `person`, `personAbout`, `company` and `post` cost 1
+(12 from January 31, 2027).
 
 > **Retired endpoints.** The LinkedIn data behind `personContact`,
 > `companyPeople`, `companyJobs`, `searchPeople` and `searchPosts` is no longer
@@ -13192,7 +13195,7 @@ There, use the string forms of large ids (`id_str`, `sec_uid`, `sec_user_id`), a
 
 ### TikTok Shop
 
-Every TikTok Shop endpoint costs 1 credit. Two limits to design around:
+Every TikTok Shop endpoint costs 1 credit; `search` 1 credit (2 from January 31, 2027). Two limits to design around:
 
 - `product()` resolves only about 44% of the product ids returned by `search()`.
   TikTok Shop has no detail data for the rest, so an HTTP 404 is a normal outcome, not an
@@ -13254,7 +13257,8 @@ await client.tiktokShop.resolve({ url: "https://vt.tiktok.com/ZT2AHoGsE/" });
 
 | Credits | Methods |
 |---|---|
-| 1 | `profile`, `userReels`, `musicPosts`, `userTagged` (2 the first time a username is looked up) |
+| 1 (2 from January 31, 2027) | `userReels` |
+| 1 | `profile`, `musicPosts`, `userTagged` (2 the first time a username is looked up) |
 | 2 | every other method |
 | 8 | `searchUsers` / `searchHashtags` when a `cursor` is sent |
 
@@ -13321,12 +13325,12 @@ the only search Threads exposes. No match returns 404 and is free.
 ### Kuaishou
 
 Fourteen endpoints, priced **per endpoint** rather than flat: `videosBatch`
-costs 40, `profile` and the four `search*` methods cost 10, `video` costs 2, and
-everything else costs 1.
+costs 40, `profile` and the four `search*` methods cost 10, `video` costs 2,
+`userPosts` costs 1 (2 from January 31, 2027), and everything else costs 1.
 
 ```typescript
 await client.kuaishou.userResolve({ share_link: "https://v.kuaishou.com/..." }); // 1
-await client.kuaishou.userPosts({ user_id: "3xabc..." });                // 1
+await client.kuaishou.userPosts({ user_id: "3xabc..." });                // 1 (2 from January 31, 2027)
 await client.kuaishou.tagFeed({ tag: "美食" });                           // 1
 await client.kuaishou.video({ photo_id: "3xdef..." });                   // 2
 await client.kuaishou.searchVideos({ keyword: "coffee" });               // 10
@@ -13355,39 +13359,39 @@ await client.xiaohongshu.search({ keyword: "starbucks" });
 
 | Platform | Namespace and methods | Credits |
 |---|---|---|
-| [Behance](https://scavio.dev/docs/behance-search-users?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `behance`: `searchUsers` | 1 |
-| [Bluesky](https://scavio.dev/docs/bluesky-post-thread?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `bluesky`: `postThread`, `profile`, `searchUsers`, `userFollowers`, `userFollowing`, `userPosts` | 1 |
-| [DeviantArt](https://scavio.dev/docs/deviantart-popular?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `deviantart`: `popular`, `post`, `profile`, `search`, `userPosts` | 1; `post`, `profile` 2 |
-| [Discord](https://scavio.dev/docs/discord-server?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `discord`: `server`, `serverWidget`, `servers` | 1; `serverWidget` 3 |
-| [Discourse](https://scavio.dev/docs/discourse-latest?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `discourse`: `latest`, `search`, `topic` | 7; `topic` 3; `search` 6 |
-| [Douban](https://scavio.dev/docs/douban-chart?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `douban`: `chart`, `group`, `groupTopic`, `person`, `profile`, `search`, `subject`, `subjectComments` | 1; `person`, `subjectComments` 3; `profile` 4; `chart` 6 |
-| [Dribbble](https://scavio.dev/docs/dribbble-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `dribbble`: `profile`, `search`, `searchUsers` | 1; `profile` 3 |
-| [Gab](https://scavio.dev/docs/gab-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `gab`: `post`, `postComments`, `profile`, `userPosts` | 1 |
-| [Hacker News](https://scavio.dev/docs/hackernews-ask?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `hackernews`: `ask`, `frontPage`, `postComments`, `profile`, `search`, `show` | 3; `profile` 1; `frontPage` 4; `postComments` 10 |
-| [Juejin](https://scavio.dev/docs/juejin-recommended?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `juejin`: `recommended` | 10 |
-| [Lemmy](https://scavio.dev/docs/lemmy-community-comments?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lemmy`: `communityComments`, `communityPosts`, `feed`, `search` | 1 |
-| [Lobsters](https://scavio.dev/docs/lobsters-latest?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lobsters`: `latest`, `post`, `postComments`, `profile`, `tagPosts`, `tags`, `trending` | 1; `tags` 2 |
+| [Behance](https://scavio.dev/docs/behance-search-users?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `behance`: `searchUsers` | 1 (2 from January 31, 2027) |
+| [Bluesky](https://scavio.dev/docs/bluesky-post-thread?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `bluesky`: `postThread`, `profile`, `searchUsers`, `userFollowers`, `userFollowing`, `userPosts` | 1 (2 from January 31, 2027); `postThread` 1 (3 from January 31, 2027) |
+| [DeviantArt](https://scavio.dev/docs/deviantart-popular?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `deviantart`: `popular`, `post`, `profile`, `search`, `userPosts` | 1 (2 from January 31, 2027); `post`, `profile` 2 (4 from January 31, 2027) |
+| [Discord](https://scavio.dev/docs/discord-server?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `discord`: `server`, `serverWidget`, `servers` | 1; `servers` 1 (2 from January 31, 2027); `serverWidget` 3 (5 from January 31, 2027) |
+| [Discourse](https://scavio.dev/docs/discourse-latest?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `discourse`: `latest`, `search`, `topic` | 7 (14 from January 31, 2027); `topic` 3 (5 from January 31, 2027); `search` 6 (13 from January 31, 2027) |
+| [Douban](https://scavio.dev/docs/douban-chart?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `douban`: `chart`, `group`, `groupTopic`, `person`, `profile`, `search`, `subject`, `subjectComments` | 1 (2 from January 31, 2027); `group` 1; `subject` 1 (3 from January 31, 2027); `person` 3 (6 from January 31, 2027); `subjectComments` 3 (7 from January 31, 2027); `profile` 4 (9 from January 31, 2027); `chart` 6 (12 from January 31, 2027) |
+| [Dribbble](https://scavio.dev/docs/dribbble-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `dribbble`: `profile`, `search`, `searchUsers` | 1 (2 from January 31, 2027); `profile` 3 (6 from January 31, 2027) |
+| [Gab](https://scavio.dev/docs/gab-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `gab`: `post`, `postComments`, `profile`, `userPosts` | 1 (2 from January 31, 2027) |
+| [Hacker News](https://scavio.dev/docs/hackernews-ask?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `hackernews`: `ask`, `frontPage`, `postComments`, `profile`, `search`, `show` | 3 (6 from January 31, 2027); `profile` 1; `frontPage` 4 (8 from January 31, 2027); `postComments` 10 (21 from January 31, 2027) |
+| [Juejin](https://scavio.dev/docs/juejin-recommended?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `juejin`: `recommended` | 10 (21 from January 31, 2027) |
+| [Lemmy](https://scavio.dev/docs/lemmy-community-comments?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lemmy`: `communityComments`, `communityPosts`, `feed`, `search` | 1 (2 from January 31, 2027) |
+| [Lobsters](https://scavio.dev/docs/lobsters-latest?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lobsters`: `latest`, `post`, `postComments`, `profile`, `tagPosts`, `tags`, `trending` | 1; `tags` 2 (5 from January 31, 2027) |
 | [LowEndTalk](https://scavio.dev/docs/lowendtalk-category-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `lowendtalk`: `categoryPosts`, `latest`, `postComments` | 1 |
-| [Mastodon](https://scavio.dev/docs/mastodon-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `mastodon`: `profile`, `timeline`, `trending`, `userPosts` | 1 |
-| [Medium](https://scavio.dev/docs/medium-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `medium`: `post`, `profile`, `publication`, `publicationPosts`, `searchTags`, `tagPosts`, `userPosts` | 2; `publicationPosts`, `tagPosts`, `userPosts` 1; `publication` 4 |
-| [Nextdoor](https://scavio.dev/docs/nextdoor-city-neighborhoods?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `nextdoor`: `cityNeighborhoods`, `profile` | 1 |
-| [NodeSeek](https://scavio.dev/docs/nodeseek-category-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `nodeseek`: `categoryPosts`, `latest`, `post`, `postComments`, `profile` | 1; `profile` 4 |
-| [Patreon](https://scavio.dev/docs/patreon-creators?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `patreon`: `creators`, `profile`, `userPosts` | 1 |
-| [Product Hunt](https://scavio.dev/docs/producthunt-launch?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `producthunt`: `launch`, `product`, `productReviews`, `trending` | 1; `product` 2 |
-| [PTT](https://scavio.dev/docs/ptt-board-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `ptt`: `boardPosts`, `boardsDirectory`, `boardsTrending`, `post`, `postComments`, `search` | 9; `post`, `postComments` 1; `boardsDirectory`, `boardsTrending` 2 |
-| [Snapchat](https://scavio.dev/docs/snapchat-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `snapchat`: `post`, `profile`, `userPosts`, `userStories` | 1 |
-| [SSPAI](https://scavio.dev/docs/sspai-recommended?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `sspai`: `recommended` | 6 |
-| [Stack Overflow](https://scavio.dev/docs/stackoverflow-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `stackoverflow`: `post`, `postAnswers`, `profile`, `search`, `trending` | 3; `post` 1; `profile` 4; `postAnswers` 9 |
-| [Substack](https://scavio.dev/docs/substack-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `substack`: `post`, `postComments`, `publication`, `publicationPosts`, `search`, `searchPosts`, `userNotes` | 1; `searchPosts` 2 |
+| [Mastodon](https://scavio.dev/docs/mastodon-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `mastodon`: `profile`, `timeline`, `trending`, `userPosts` | 1 (2 from January 31, 2027) |
+| [Medium](https://scavio.dev/docs/medium-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `medium`: `post`, `profile`, `publication`, `publicationPosts`, `searchTags`, `tagPosts`, `userPosts` | 1 (2 from January 31, 2027); `post`, `profile` 2; `searchTags` 2 (5 from January 31, 2027); `publication` 4 (9 from January 31, 2027) |
+| [Nextdoor](https://scavio.dev/docs/nextdoor-city-neighborhoods?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `nextdoor`: `cityNeighborhoods`, `profile` | 1 (2 from January 31, 2027) |
+| [NodeSeek](https://scavio.dev/docs/nodeseek-category-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `nodeseek`: `categoryPosts`, `latest`, `post`, `postComments`, `profile` | 1; `profile` 4 (9 from January 31, 2027) |
+| [Patreon](https://scavio.dev/docs/patreon-creators?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `patreon`: `creators`, `profile`, `userPosts` | 1 (2 from January 31, 2027) |
+| [Product Hunt](https://scavio.dev/docs/producthunt-launch?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `producthunt`: `launch`, `product`, `productReviews`, `trending` | 1 (2 from January 31, 2027); `launch` 1; `product` 2 (4 from January 31, 2027) |
+| [PTT](https://scavio.dev/docs/ptt-board-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `ptt`: `boardPosts`, `boardsDirectory`, `boardsTrending`, `post`, `postComments`, `search` | 9 (19 from January 31, 2027); `post`, `postComments` 1; `boardsDirectory`, `boardsTrending` 2 (5 from January 31, 2027) |
+| [Snapchat](https://scavio.dev/docs/snapchat-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `snapchat`: `post`, `profile`, `userPosts`, `userStories` | 1 (2 from January 31, 2027) |
+| [SSPAI](https://scavio.dev/docs/sspai-recommended?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `sspai`: `recommended` | 6 (12 from January 31, 2027) |
+| [Stack Overflow](https://scavio.dev/docs/stackoverflow-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `stackoverflow`: `post`, `postAnswers`, `profile`, `search`, `trending` | 3 (6 from January 31, 2027); `post` 1; `profile` 4 (9 from January 31, 2027); `postAnswers` 9 (19 from January 31, 2027) |
+| [Substack](https://scavio.dev/docs/substack-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `substack`: `post`, `postComments`, `publication`, `publicationPosts`, `search`, `searchPosts`, `userNotes` | 1 (2 from January 31, 2027); `searchPosts` 2 |
 | [Telegram](https://scavio.dev/docs/telegram-channel?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `telegram`: `channel`, `channelPosts`, `channelSearch`, `group`, `post`, `postComments`, `search`, `user` | 1 |
-| [Toutiao](https://scavio.dev/docs/toutiao-article?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `toutiao`: `article`, `postComments`, `profile`, `trending`, `userPosts`, `userSearch`, `video` | 1; `trending` 5 |
-| [Truth Social](https://scavio.dev/docs/truthsocial-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `truthsocial`: `post`, `profile`, `trending`, `userPosts`, `userReplies` | 1 |
-| [Tumblr](https://scavio.dev/docs/tumblr-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `tumblr`: `profile`, `tag`, `userPosts` | 9; `profile` 1 |
-| [V2EX](https://scavio.dev/docs/v2ex-node-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `v2ex`: `nodePosts`, `post`, `profile`, `trending` | 6; `post` 1; `profile` 4; `trending` 5 |
-| [VK](https://scavio.dev/docs/vk-community?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `vk`: `community`, `userPosts` | 1; `userPosts` 4 |
-| [WeChat Channels](https://scavio.dev/docs/wechat-channels-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `wechatChannels`: `profile`, `video`, `videoComments` | 6; `video` 5 |
-| [WeChat Official Accounts](https://scavio.dev/docs/wechat-account?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `wechat`: `account`, `accountArticles`, `accountArticlesToday`, `article`, `articleComments`, `articleCommentsReplies`, `articleMetrics`, `search` | 6; `article`, `articleMetrics` 4; `articleComments`, `articleCommentsReplies` 5 |
-| [Xiaohongshu](https://scavio.dev/docs/xiaohongshu-hashtag?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `xiaohongshu`: `hashtag`, `hashtagPosts`, `post`, `postComments`, `postCommentsReplies`, `postVideo`, `product`, `productReviews`, `profile`, `search`, `searchProducts`, `searchSuggestions`, `searchUsers`, `trending`, `trendingSearches`, `userFollowers`, `userFollowing`, `userPosts` | 4 |
+| [Toutiao](https://scavio.dev/docs/toutiao-article?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `toutiao`: `article`, `postComments`, `profile`, `trending`, `userPosts`, `userSearch`, `video` | 1; `trending` 5 (10 from January 31, 2027) |
+| [Truth Social](https://scavio.dev/docs/truthsocial-post?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `truthsocial`: `post`, `profile`, `trending`, `userPosts`, `userReplies` | 1 (2 from January 31, 2027) |
+| [Tumblr](https://scavio.dev/docs/tumblr-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `tumblr`: `profile`, `tag`, `userPosts` | 9 (19 from January 31, 2027); `profile` 1 (2 from January 31, 2027) |
+| [V2EX](https://scavio.dev/docs/v2ex-node-posts?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `v2ex`: `nodePosts`, `post`, `profile`, `trending` | 6 (12 from January 31, 2027); `post` 1; `profile` 4 (9 from January 31, 2027); `trending` 5 (11 from January 31, 2027) |
+| [VK](https://scavio.dev/docs/vk-community?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `vk`: `community`, `userPosts` | 1 (2 from January 31, 2027); `userPosts` 4 (8 from January 31, 2027) |
+| [WeChat Channels](https://scavio.dev/docs/wechat-channels-profile?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `wechatChannels`: `profile`, `video`, `videoComments` | 6 (12 from January 31, 2027); `video` 5 (10 from January 31, 2027) |
+| [WeChat Official Accounts](https://scavio.dev/docs/wechat-account?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `wechat`: `account`, `accountArticles`, `accountArticlesToday`, `article`, `articleComments`, `articleCommentsReplies`, `articleMetrics`, `search` | 6 (12 from January 31, 2027); `article`, `articleMetrics` 4 (8 from January 31, 2027); `articleComments`, `articleCommentsReplies` 5 (10 from January 31, 2027) |
+| [Xiaohongshu](https://scavio.dev/docs/xiaohongshu-hashtag?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `xiaohongshu`: `hashtag`, `hashtagPosts`, `post`, `postComments`, `postCommentsReplies`, `postVideo`, `product`, `productReviews`, `profile`, `search`, `searchProducts`, `searchSuggestions`, `searchUsers`, `trending`, `trendingSearches`, `userFollowers`, `userFollowing`, `userPosts` | 4 (8 from January 31, 2027) |
 | [Zhihu](https://scavio.dev/docs/zhihu-article-endorsement?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) | `zhihu`: `articleEndorsement`, `articleRelated`, `columnPosts`, `pin`, `pinComments`, `post`, `postComments`, `postCommentsReplies`, `profile`, `question`, `questionAnswers`, `questionComments`, `questionRelated`, `search`, `searchColumns`, `searchDiscover`, `searchEbooks`, `searchPapers`, `searchPremium`, `searchSuggestions`, `searchTopics`, `searchTrending`, `searchUsers`, `trending`, `userAnswers`, `userArticles`, `userPins` | 1 |
 
 ### eBay
@@ -18251,6 +18255,18 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.144.1
+
+- **140 endpoints get a new credit price on January 31, 2027 (00:00 UTC).** Nothing
+  changes before that date and no method changed. Docs and descriptions state both
+  prices, as "1 credit (2 from January 31, 2027)". The largest changes are on LinkedIn:
+  profiles, companies and posts go from 1 to 12 credits, lists from 10 to 72 a page,
+  and jobs from 30 to 72. The others are most of the forum, newsletter and social
+  platforms, and `youtube.streams`, `youtube.channelVideos`,
+  `instagram.userReels`, `kuaishou.userPosts`, `tiktokShop.search`,
+  `aliexpress.sellerProducts` and `hema.store`.
+- **`client.tools`** returns the price that applies on the day of the call.
 
 ## Changed in 0.144.0
 

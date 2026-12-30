@@ -3,7 +3,7 @@ import { SOCIAL_TIMEOUT } from "./social.js";
 
 /**
  * Instagram endpoints. 13 methods call /api/v2/instagram and answer in one schema at a flat price: 1
- * credit for `profile`, `userReels` and `musicPosts`, 2 for the others, per call or page. Nothing found
+ * credit for `profile`, `userReels` (2 from January 31, 2027) and `musicPosts`, 2 for the others, per call or page. Nothing found
  * is free.
  *
  * `userTagged`, `userSimilar`, `searchUsers`, `searchHashtags`, `searchReels`, `searchMusic` and
@@ -180,7 +180,8 @@ export class InstagramNamespace {
 
   /**
    * An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music.
-   * Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.
+   * Page with next_cursor. 1 credit (2 from January 31, 2027) per page. Nothing found and failed calls
+   * are free.
    */
   async userReels(
     options: InstagramUserReelsOptions,

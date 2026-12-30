@@ -44,8 +44,8 @@ export class DiscordNamespace {
 
   /**
    * The public widget of a server by its id: how many members are online, the public voice channels and
-   * an instant invite link. Works only for servers that have turned the widget on. 3 credits; nothing
-   * found and failed calls are free.
+   * an instant invite link. Works only for servers that have turned the widget on. 3 credits (5 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async serverWidget(options: DiscordServerWidgetOptions): Promise<Record<string, unknown>> {
     return this.send("server/widget", options);
@@ -53,7 +53,7 @@ export class DiscordNamespace {
 
   /**
    * Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one
-   * category. 1 credit; nothing found and failed calls are free.
+   * category. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async servers(options: DiscordServersOptions = {}): Promise<Record<string, unknown>> {
     return this.send("servers", options);

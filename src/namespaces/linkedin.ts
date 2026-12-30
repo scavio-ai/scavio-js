@@ -135,14 +135,17 @@ export interface LinkedInAdsDetailOptions {
 export class LinkedInNamespace {
   constructor(private client: Scavio) {}
 
-  /** Full profile: about text, experience, education, honours and links. */
+  /**
+   * Full profile: about text, experience, education, honours and links. Costs 1 credit (12 from January
+   * 31, 2027).
+   */
   async person(
     options: LinkedInPersonOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/linkedin/person", options);
   }
 
-  /** The about-only slice of the profile payload. */
+  /** The about-only slice of the profile payload. Costs 1 credit (12 from January 31, 2027). */
   async personAbout(
     options: LinkedInPersonOptions,
   ): Promise<Record<string, unknown>> {
@@ -150,8 +153,8 @@ export class LinkedInNamespace {
   }
 
   /**
-   * A member's posts, or the posts they commented on or reacted to via `type`.
-   * 50 per page; pass the previous response's `next_cursor` to advance.
+   * A member's posts, or the posts they commented on or reacted to via `type`. 50 per page; pass the
+   * previous response's `next_cursor` to advance. Costs 10 credits (72 from January 31, 2027).
    */
   async personPosts(
     options: LinkedInPersonPostsRequest,
@@ -159,14 +162,20 @@ export class LinkedInNamespace {
     return this.client._post("/api/v1/linkedin/person/posts", options);
   }
 
-  /** Company profile, including locations and featured employees. */
+  /**
+   * Company profile, including locations and featured employees. Costs 1 credit (12 from January 31,
+   * 2027).
+   */
   async company(
     options: LinkedInCompanyOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/linkedin/company", options);
   }
 
-  /** Recent company posts, 50 per page; advance with `next_cursor`. */
+  /**
+   * Recent company posts, 50 per page; advance with `next_cursor`. Costs 10 credits (72 from January 31,
+   * 2027).
+   */
   async companyPosts(
     options: LinkedInCompanyPostsRequest,
   ): Promise<Record<string, unknown>> {
@@ -174,8 +183,8 @@ export class LinkedInNamespace {
   }
 
   /**
-   * Job search, 25 per page; advance with `next_cursor`. The source site rotates its
-   * result set, so pages overlap slightly - dedupe by job id.
+   * Job search, 25 per page; advance with `next_cursor`. The source site rotates its result set, so
+   * pages overlap slightly - dedupe by job id. Costs 10 credits (72 from January 31, 2027).
    */
   async searchJobs(
     options: LinkedInSearchJobsOptions,
@@ -183,21 +192,30 @@ export class LinkedInNamespace {
     return this.client._post("/api/v1/linkedin/search/jobs", options);
   }
 
-  /** Full detail for one job listing, including the hiring company. */
+  /**
+   * Full detail for one job listing, including the hiring company. Costs 30 credits (72 from January 31,
+   * 2027).
+   */
   async job(
     options: LinkedInJobOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/linkedin/job", options);
   }
 
-  /** Full detail for one post, including its top visible comments. */
+  /**
+   * Full detail for one post, including its top visible comments. Costs 1 credit (12 from January 31,
+   * 2027).
+   */
   async post(
     options: LinkedInPostOptions,
   ): Promise<Record<string, unknown>> {
     return this.client._post("/api/v1/linkedin/post", options);
   }
 
-  /** Comments with their replies. Page size varies - keep paging until empty. */
+  /**
+   * Comments with their replies. Page size varies - keep paging until empty. Costs 10 credits (72 from
+   * January 31, 2027).
+   */
   async postComments(
     options: LinkedInPostCommentsOptions,
   ): Promise<Record<string, unknown>> {

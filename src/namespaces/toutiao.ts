@@ -90,8 +90,8 @@ export class ToutiaoNamespace {
 
   /**
    * The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and
-   * categories. A pinned topic comes first and has no rank or score. 5 credits; nothing found and failed
-   * calls are free.
+   * categories. A pinned topic comes first and has no rank or score. 5 credits (10 from January 31,
+   * 2027); nothing found and failed calls are free.
    */
   async trending(): Promise<Record<string, unknown>> {
     return this.send("trending", {});

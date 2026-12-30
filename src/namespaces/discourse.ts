@@ -41,7 +41,8 @@ export class DiscourseNamespace {
 
   /**
    * The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page,
-   * with view, reply and like counts. 7 credits; nothing found and failed calls are free.
+   * with view, reply and like counts. 7 credits (14 from January 31, 2027); nothing found and failed
+   * calls are free.
    */
   async latest(options: DiscourseLatestOptions = {}): Promise<Record<string, unknown>> {
     return this.send("latest", options);
@@ -49,7 +50,8 @@ export class DiscourseNamespace {
 
   /**
    * Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching
-   * excerpt and the topic each belongs to. 6 credits; nothing found and failed calls are free.
+   * excerpt and the topic each belongs to. 6 credits (13 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async search(options: DiscourseSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);
@@ -57,7 +59,7 @@ export class DiscourseNamespace {
 
   /**
    * A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is
-   * the opening post. 3 credits; nothing found and failed calls are free.
+   * the opening post. 3 credits (5 from January 31, 2027); nothing found and failed calls are free.
    */
   async topic(options: DiscourseTopicOptions): Promise<Record<string, unknown>> {
     return this.send("topic", options);

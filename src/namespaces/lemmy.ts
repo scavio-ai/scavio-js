@@ -72,24 +72,24 @@ export class LemmyNamespace {
 
   /**
    * Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the
-   * post it belongs to. sort orders the posts the comments are taken from. 1 credit; nothing found and
-   * failed calls are free.
+   * post it belongs to. sort orders the posts the comments are taken from. 1 credit (2 from January 31,
+   * 2027); nothing found and failed calls are free.
    */
   async communityComments(options: LemmyCommunityCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("community/comments", options);
   }
 
   /**
-   * Posts of one community, 20 a page, with score, votes and comment count. 1 credit; nothing found and
-   * failed calls are free.
+   * Posts of one community, 20 a page, with score, votes and comment count. 1 credit (2 from January 31,
+   * 2027); nothing found and failed calls are free.
    */
   async communityPosts(options: LemmyCommunityPostsOptions): Promise<Record<string, unknown>> {
     return this.send("community/posts", options);
   }
 
   /**
-   * Posts from all communities a Lemmy server knows, 20 a page. 1 credit; nothing found and failed calls
-   * are free.
+   * Posts from all communities a Lemmy server knows, 20 a page. 1 credit (2 from January 31, 2027);
+   * nothing found and failed calls are free.
    */
   async feed(options: LemmyFeedOptions = {}): Promise<Record<string, unknown>> {
     return this.send("feed", options);
@@ -97,7 +97,7 @@ export class LemmyNamespace {
 
   /**
    * Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment
-   * count. 1 credit; nothing found and failed calls are free.
+   * count. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async search(options: LemmySearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);

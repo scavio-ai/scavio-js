@@ -94,8 +94,8 @@ export class WechatNamespace {
 
   /**
    * An official account: name, original ID, description, avatar and whether it is a subscription or a
-   * service account. WeChat publishes no follower counts. 6 credits; nothing found and failed calls are
-   * free.
+   * service account. WeChat publishes no follower counts. 6 credits (12 from January 31, 2027); nothing
+   * found and failed calls are free.
    */
   async account(options: WechatAccountOptions): Promise<Record<string, unknown>> {
     return this.send("account", options);
@@ -104,7 +104,7 @@ export class WechatNamespace {
   /**
    * The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat
    * gives only the first page. position is the article's place in the push it was sent with: 1 is the
-   * headline. 6 credits; nothing found and failed calls are free.
+   * headline. 6 credits (12 from January 31, 2027); nothing found and failed calls are free.
    */
   async accountArticles(options: WechatAccountArticlesOptions): Promise<Record<string, unknown>> {
     return this.send("account/articles", options);
@@ -112,7 +112,7 @@ export class WechatNamespace {
 
   /**
    * Articles an official account published today, China time. Empty when it has not published today. 6
-   * credits; nothing found and failed calls are free.
+   * credits (12 from January 31, 2027); nothing found and failed calls are free.
    */
   async accountArticlesToday(options: WechatAccountArticlesTodayOptions): Promise<Record<string, unknown>> {
     return this.send("account/articles/today", options);
@@ -120,7 +120,7 @@ export class WechatNamespace {
 
   /**
    * One article in full: text, HTML, images, author, account, hashtags, date and the region it was
-   * published from. 4 credits; nothing found and failed calls are free.
+   * published from. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
    */
   async article(options: WechatArticleOptions): Promise<Record<string, unknown>> {
     return this.send("article", options);
@@ -128,8 +128,8 @@ export class WechatNamespace {
 
   /**
    * The comments shown under an article, up to 260 in one answer, with like and reply counts, date and
-   * the commenter's country and province. An account chooses which comments it shows. 5 credits; nothing
-   * found and failed calls are free.
+   * the commenter's country and province. An account chooses which comments it shows. 5 credits (10 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async articleComments(options: WechatArticleCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("article/comments", options);
@@ -137,8 +137,8 @@ export class WechatNamespace {
 
   /**
    * Replies to one comment under an article, with like count, date and the author's country and
-   * province. Reply ids count up from 1 inside each comment. 5 credits; nothing found and failed calls
-   * are free.
+   * province. Reply ids count up from 1 inside each comment. 5 credits (10 from January 31, 2027);
+   * nothing found and failed calls are free.
    */
   async articleCommentsReplies(options: WechatArticleCommentsRepliesOptions): Promise<Record<string, unknown>> {
     return this.send("article/comments/replies", options);
@@ -146,7 +146,8 @@ export class WechatNamespace {
 
   /**
    * Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read
-   * count above 100,000 as 100001. 4 credits; nothing found and failed calls are free.
+   * count above 100,000 as 100001. 4 credits (8 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async articleMetrics(options: WechatArticleMetricsOptions): Promise<Record<string, unknown>> {
     return this.send("article/metrics", options);
@@ -154,7 +155,8 @@ export class WechatNamespace {
 
   /**
    * Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover,
-   * account name and date. 6 credits; nothing found and failed calls are free.
+   * account name and date. 6 credits (12 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async search(options: WechatSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);

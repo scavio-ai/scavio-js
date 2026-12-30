@@ -48,7 +48,8 @@ export class MastodonNamespace {
 
   /**
    * Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and
-   * the bio are not included. 1 credit; nothing found and failed calls are free.
+   * the bio are not included. 1 credit (2 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async profile(options: MastodonProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
@@ -56,8 +57,8 @@ export class MastodonNamespace {
 
   /**
    * The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers,
-   * mastodon.social among them, keep this timeline closed and return nothing. 1 credit; nothing found
-   * and failed calls are free.
+   * mastodon.social among them, keep this timeline closed and return nothing. 1 credit (2 from January
+   * 31, 2027); nothing found and failed calls are free.
    */
   async timeline(options: MastodonTimelineOptions = {}): Promise<Record<string, unknown>> {
     return this.send("timeline", options);
@@ -65,7 +66,7 @@ export class MastodonNamespace {
 
   /**
    * Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. 1
-   * credit; nothing found and failed calls are free.
+   * credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async trending(options: MastodonTrendingOptions = {}): Promise<Record<string, unknown>> {
     return this.send("trending", options);
@@ -74,7 +75,8 @@ export class MastodonNamespace {
   /**
    * An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs
    * can be missing, and the list can end early for accounts that post many of them. A reblog is marked
-   * is_reblog and carries no text or counts. 1 credit; nothing found and failed calls are free.
+   * is_reblog and carries no text or counts. 1 credit (2 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async userPosts(options: MastodonUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

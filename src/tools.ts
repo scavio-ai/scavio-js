@@ -13,6 +13,7 @@
  * credits. The catalog is decoded once, on first use, so every method is async.
  */
 import { CATALOG_GZ_B64 } from "./catalog-data.js";
+import { creditsNow, creditsText } from "./credit-changes.js";
 import { ScavioError } from "./errors.js";
 import { ToolSearch, squash, type SearchEntry } from "./tool-search.js";
 
@@ -146,14 +147,14 @@ function summary(t: CatalogTool): ToolSummary {
     name: t.name,
     platform: t.platform,
     title: t.title,
-    credits: t.credits,
+    credits: creditsNow(t.path, t.credits),
     description: firstSentences(t.description, 300),
     inputs: inputs(t.input_schema),
   };
 }
 
 function toolDescription(t: CatalogTool): string {
-  const price = !t.credits ? "Free." : `Costs ${t.credits} credit${t.credits !== 1 ? "s" : ""}.`;
+  const price = !t.credits ? "Free." : `Costs ${creditsText(t.path, t.credits)}.`;
   return `${firstSentences(t.description, 900)} ${price}`;
 }
 
@@ -251,13 +252,14 @@ export class ToolCatalog {
     const only = platform ? scope(l, platform) : undefined;
     return l.catalog.tools
       .filter((t) => !only || only.has(squash(t.platform)))
-      .map((t) => ({ name: t.name, platform: t.platform, title: t.title, credits: t.credits }));
+      .map((t) => ({ name: t.name, platform: t.platform, title: t.title, credits: creditsNow(t.path, t.credits) }));
   }
 
   /** One tool in full: description, credits, HTTP method and path, its inputs as JSON Schema and its SDK method. */
   async describe(name: string): Promise<ToolDetails> {
     const l = await load();
-    const { locations: _locations, ...rest } = lookup(l, name);
+    const { locations: _locations, ...tool } = lookup(l, name);
+    const rest = { ...tool, credits: creditsNow(tool.path, tool.credits) };
     const method = l.catalog.sdk_methods?.[rest.name];
     return method ? { ...rest, sdk_method: method } : rest;
   }

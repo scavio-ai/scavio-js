@@ -91,7 +91,8 @@ export class LobstersNamespace {
 
   /**
    * Every tag on Lobsters in one answer: name, description, category, and whether it is active, for
-   * media, or limited to privileged users. 2 credits; nothing found and failed calls are free.
+   * media, or limited to privileged users. 2 credits (5 from January 31, 2027); nothing found and failed
+   * calls are free.
    */
   async tags(): Promise<Record<string, unknown>> {
     return this.send("tags", {});

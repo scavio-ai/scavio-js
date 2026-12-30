@@ -163,8 +163,8 @@ export class XiaohongshuNamespace {
   }
 
   /**
-   * A hashtag topic: name, description, view count and how many notes discuss it. 4 credits; nothing
-   * found and failed calls are free.
+   * A hashtag topic: name, description, view count and how many notes discuss it. 4 credits (8 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async hashtag(options: XiaohongshuHashtagOptions): Promise<Record<string, unknown>> {
     return this.send("hashtag", options);
@@ -172,8 +172,8 @@ export class XiaohongshuNamespace {
 
   /**
    * Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts
-   * and the text are often missing here: post has them. 4 credits; nothing found and failed calls are
-   * free.
+   * and the text are often missing here: post has them. 4 credits (8 from January 31, 2027); nothing
+   * found and failed calls are free.
    */
   async hashtagPosts(options: XiaohongshuHashtagPostsOptions): Promise<Record<string, unknown>> {
     return this.send("hashtag/posts", options);
@@ -181,7 +181,8 @@ export class XiaohongshuNamespace {
 
   /**
    * One note in full: text, images, topics, like, collect, comment and share counts, and author. For the
-   * video file use post/video. 4 credits; nothing found and failed calls are free.
+   * video file use post/video. 4 credits (8 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async post(options: XiaohongshuPostOptions): Promise<Record<string, unknown>> {
     return this.send("post", options);
@@ -190,7 +191,7 @@ export class XiaohongshuNamespace {
   /**
    * Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the
    * first replies. The default order changes between calls, so pages can repeat or miss a comment:
-   * newest is stable. 4 credits; nothing found and failed calls are free.
+   * newest is stable. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
    */
   async postComments(options: XiaohongshuPostCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("post/comments", options);
@@ -198,15 +199,16 @@ export class XiaohongshuNamespace {
 
   /**
    * Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors
-   * carry their red_id and name. 4 credits; nothing found and failed calls are free.
+   * carry their red_id and name. 4 credits (8 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async postCommentsReplies(options: XiaohongshuPostCommentsRepliesOptions): Promise<Record<string, unknown>> {
     return this.send("post/comments/replies", options);
   }
 
   /**
-   * A link to the video file of a video note, with its length. 4 credits; nothing found and failed
-   * calls are free.
+   * A link to the video file of a video note, with its length. 4 credits (8 from January 31, 2027);
+   * nothing found and failed calls are free.
    */
   async postVideo(options: XiaohongshuPostVideoOptions): Promise<Record<string, unknown>> {
     return this.send("post/video", options);
@@ -214,7 +216,8 @@ export class XiaohongshuNamespace {
 
   /**
    * One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the
-   * shop with its rating and sales. 4 credits; nothing found and failed calls are free.
+   * shop with its rating and sales. 4 credits (8 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async product(options: XiaohongshuProductOptions): Promise<Record<string, unknown>> {
     return this.send("product", options);
@@ -222,8 +225,8 @@ export class XiaohongshuNamespace {
 
   /**
    * Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images,
-   * tags and the variant bought. created_at is exact to the day. 4 credits; nothing found and failed
-   * calls are free.
+   * tags and the variant bought. created_at is exact to the day. 4 credits (8 from January 31, 2027);
+   * nothing found and failed calls are free.
    */
   async productReviews(options: XiaohongshuProductReviewsOptions): Promise<Record<string, unknown>> {
     return this.send("product/reviews", options);
@@ -231,7 +234,8 @@ export class XiaohongshuNamespace {
 
   /**
    * An account: name, bio, avatar, region, follower, following and post counts, and the likes and
-   * collects its notes received. 4 credits; nothing found and failed calls are free.
+   * collects its notes received. 4 credits (8 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async profile(options: XiaohongshuProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
@@ -239,8 +243,8 @@ export class XiaohongshuNamespace {
 
   /**
    * Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and
-   * share counts, images and author. The text can be cut short: post has it in full. 4 credits; nothing
-   * found and failed calls are free.
+   * share counts, images and author. The text can be cut short: post has it in full. 4 credits (8 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async search(options: XiaohongshuSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);
@@ -248,7 +252,7 @@ export class XiaohongshuNamespace {
 
   /**
    * Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units
-   * sold and shop. 4 credits; nothing found and failed calls are free.
+   * sold and shop. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
    */
   async searchProducts(options: XiaohongshuSearchProductsOptions): Promise<Record<string, unknown>> {
     return this.send("search/products", options);
@@ -256,15 +260,16 @@ export class XiaohongshuNamespace {
 
   /**
    * What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a
-   * suggested account and carries it in user. 4 credits; nothing found and failed calls are free.
+   * suggested account and carries it in user. 4 credits (8 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async searchSuggestions(options: XiaohongshuSearchSuggestionsOptions): Promise<Record<string, unknown>> {
     return this.send("search/suggestions", options);
   }
 
   /**
-   * Accounts that match a keyword, up to 20 a page, with their verification. 4 credits; nothing found
-   * and failed calls are free.
+   * Accounts that match a keyword, up to 20 a page, with their verification. 4 credits (8 from January
+   * 31, 2027); nothing found and failed calls are free.
    */
   async searchUsers(options: XiaohongshuSearchUsersOptions): Promise<Record<string, unknown>> {
     return this.send("search/users", options);
@@ -272,8 +277,8 @@ export class XiaohongshuNamespace {
 
   /**
    * Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and
-   * author name. Use post for the counts and the text. 4 credits; nothing found and failed calls are
-   * free.
+   * author name. Use post for the counts and the text. 4 credits (8 from January 31, 2027); nothing
+   * found and failed calls are free.
    */
   async trending(options: XiaohongshuTrendingOptions = {}): Promise<Record<string, unknown>> {
     return this.send("trending", options);
@@ -281,7 +286,8 @@ export class XiaohongshuNamespace {
 
   /**
    * The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site
-   * shows. The list can stay the same for a day. 4 credits; nothing found and failed calls are free.
+   * shows. The list can stay the same for a day. 4 credits (8 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async trendingSearches(): Promise<Record<string, unknown>> {
     return this.send("trending/searches", {});
@@ -289,7 +295,7 @@ export class XiaohongshuNamespace {
 
   /**
    * Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is
-   * then empty. 4 credits; nothing found and failed calls are free.
+   * then empty. 4 credits (8 from January 31, 2027); nothing found and failed calls are free.
    */
   async userFollowers(options: XiaohongshuUserFollowersOptions): Promise<Record<string, unknown>> {
     return this.send("user/followers", options);
@@ -297,7 +303,8 @@ export class XiaohongshuNamespace {
 
   /**
    * Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this
-   * list, and the answer is then empty. 4 credits; nothing found and failed calls are free.
+   * list, and the answer is then empty. 4 credits (8 from January 31, 2027); nothing found and failed
+   * calls are free.
    */
   async userFollowing(options: XiaohongshuUserFollowingOptions): Promise<Record<string, unknown>> {
     return this.send("user/following", options);
@@ -305,8 +312,8 @@ export class XiaohongshuNamespace {
 
   /**
    * An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count.
-   * Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits; nothing
-   * found and failed calls are free.
+   * Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits (8 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async userPosts(options: XiaohongshuUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

@@ -48,8 +48,8 @@ export class TruthSocialNamespace {
   }
 
   /**
-   * One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit;
-   * nothing found and failed calls are free.
+   * One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit (2
+   * from January 31, 2027); nothing found and failed calls are free.
    */
   async post(options: TruthSocialPostOptions): Promise<Record<string, unknown>> {
     return this.send("post", options);
@@ -57,7 +57,8 @@ export class TruthSocialNamespace {
 
   /**
    * A Truth Social account: name, bio, website, location, verification, follower, following and post
-   * counts, and when it joined. 1 credit; nothing found and failed calls are free.
+   * counts, and when it joined. 1 credit (2 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async profile(options: TruthSocialProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
@@ -65,7 +66,7 @@ export class TruthSocialNamespace {
 
   /**
    * Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts.
-   * 1 credit; nothing found and failed calls are free.
+   * 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async trending(options: TruthSocialTrendingOptions = {}): Promise<Record<string, unknown>> {
     return this.send("trending", options);
@@ -73,7 +74,7 @@ export class TruthSocialNamespace {
 
   /**
    * An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media
-   * links. 1 credit; nothing found and failed calls are free.
+   * links. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async userPosts(options: TruthSocialUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);
@@ -81,7 +82,8 @@ export class TruthSocialNamespace {
 
   /**
    * Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not
-   * the replies other people left on its posts. 1 credit; nothing found and failed calls are free.
+   * the replies other people left on its posts. 1 credit (2 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async userReplies(options: TruthSocialUserRepliesOptions): Promise<Record<string, unknown>> {
     return this.send("user/replies", options);

@@ -253,7 +253,10 @@ export class YouTubeNamespace {
     return this.client._post("/api/v2/youtube/channel", options, undefined, SOCIAL_TIMEOUT);
   }
 
-  /** A channel's uploaded videos, newest first, 100 a page. 1 credit; nothing found is free. */
+  /**
+   * A channel's uploaded videos, newest first, 100 a page. 1 credit (2 from January 31, 2027); nothing
+   * found is free.
+   */
   async channelVideos(
     options: YouTubeChannelVideosOptions,
   ): Promise<Record<string, unknown>> {
@@ -280,6 +283,7 @@ export class YouTubeNamespace {
     return this.client._post("/api/v2/youtube/channel/resolve", options, undefined, SOCIAL_TIMEOUT);
   }
 
+  /** Playable and downloadable stream links of a video. Costs 3 credits (6 from January 31, 2027). */
   async streams(
     options: YouTubeStreamsOptions,
   ): Promise<Record<string, unknown>> {

@@ -30,7 +30,8 @@ export class V2exNamespace {
 
   /**
    * The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full
-   * text, author and reply count. 6 credits; nothing found and failed calls are free.
+   * text, author and reply count. 6 credits (12 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async nodePosts(options: V2exNodePostsOptions): Promise<Record<string, unknown>> {
     return this.send("node/posts", options);
@@ -46,7 +47,8 @@ export class V2exNamespace {
 
   /**
    * A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location
-   * are filled only when the member gave them. 4 credits; nothing found and failed calls are free.
+   * are filled only when the member gave them. 4 credits (9 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async profile(options: V2exProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
@@ -54,7 +56,7 @@ export class V2exNamespace {
 
   /**
    * Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply
-   * count. 5 credits; nothing found and failed calls are free.
+   * count. 5 credits (11 from January 31, 2027); nothing found and failed calls are free.
    */
   async trending(): Promise<Record<string, unknown>> {
     return this.send("trending", {});

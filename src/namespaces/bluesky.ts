@@ -58,8 +58,8 @@ export class BlueskyNamespace {
   }
 
   /**
-   * A post and its replies. Each reply carries its depth and the post it answers. 1 credit; nothing
-   * found and failed calls are free.
+   * A post and its replies. Each reply carries its depth and the post it answers. 1 credit (3 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async postThread(options: BlueskyPostThreadOptions): Promise<Record<string, unknown>> {
     return this.send("post/thread", options);
@@ -67,32 +67,40 @@ export class BlueskyNamespace {
 
   /**
    * A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it
-   * joined. 1 credit; nothing found and failed calls are free.
+   * joined. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async profile(options: BlueskyProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
   }
 
-  /** Accounts that match a keyword, 20 a page. 1 credit; nothing found and failed calls are free. */
+  /**
+   * Accounts that match a keyword, 20 a page. 1 credit (2 from January 31, 2027); nothing found and
+   * failed calls are free.
+   */
   async searchUsers(options: BlueskySearchUsersOptions): Promise<Record<string, unknown>> {
     return this.send("search/users", options);
   }
 
   /**
-   * Accounts that follow an account, 30 a page. 1 credit; nothing found and failed calls are free.
+   * Accounts that follow an account, 30 a page. 1 credit (2 from January 31, 2027); nothing found and
+   * failed calls are free.
    */
   async userFollowers(options: BlueskyUserFollowersOptions): Promise<Record<string, unknown>> {
     return this.send("user/followers", options);
   }
 
-  /** Accounts an account follows, 30 a page. 1 credit; nothing found and failed calls are free. */
+  /**
+   * Accounts an account follows, 30 a page. 1 credit (2 from January 31, 2027); nothing found and failed
+   * calls are free.
+   */
   async userFollowing(options: BlueskyUserFollowingOptions): Promise<Record<string, unknown>> {
     return this.send("user/following", options);
   }
 
   /**
    * An account's own posts, newest first, 20 a page, without its reposts, with like, repost, reply,
-   * quote and bookmark counts. 1 credit; nothing found and failed calls are free.
+   * quote and bookmark counts. 1 credit (2 from January 31, 2027); nothing found and failed calls are
+   * free.
    */
   async userPosts(options: BlueskyUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

@@ -101,7 +101,7 @@ export class StackOverflowNamespace {
 
   /**
    * The answers to a question with their full text, 20 a page, highest score first unless sort says
-   * otherwise. 9 credits; nothing found and failed calls are free.
+   * otherwise. 9 credits (19 from January 31, 2027); nothing found and failed calls are free.
    */
   async postAnswers(options: StackOverflowPostAnswersOptions): Promise<Record<string, unknown>> {
     return this.send("post/answers", options);
@@ -109,7 +109,7 @@ export class StackOverflowNamespace {
 
   /**
    * A user: reputation, gold, silver and bronze badges, location, website and when the account was
-   * created. 4 credits; nothing found and failed calls are free.
+   * created. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.
    */
   async profile(options: StackOverflowProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
@@ -117,8 +117,8 @@ export class StackOverflowNamespace {
 
   /**
    * Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the
-   * other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits; nothing
-   * found and failed calls are free.
+   * other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits (6 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async search(options: StackOverflowSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);
@@ -126,7 +126,8 @@ export class StackOverflowNamespace {
 
   /**
    * Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20
-   * a page. Can be limited to tags. 3 credits; nothing found and failed calls are free.
+   * a page. Can be limited to tags. 3 credits (6 from January 31, 2027); nothing found and failed calls
+   * are free.
    */
   async trending(options: StackOverflowTrendingOptions = {}): Promise<Record<string, unknown>> {
     return this.send("trending", options);

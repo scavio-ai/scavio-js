@@ -81,7 +81,8 @@ export class NodeSeekNamespace {
 
   /**
    * A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and
-   * following counts, roles and join date. 4 credits; nothing found and failed calls are free.
+   * following counts, roles and join date. 4 credits (9 from January 31, 2027); nothing found and failed
+   * calls are free.
    */
   async profile(options: NodeSeekProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);

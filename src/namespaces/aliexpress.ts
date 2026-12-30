@@ -1,6 +1,6 @@
 import type { Scavio } from "../client.js";
 
-// AliExpress: 6 endpoints, 1 credit each. Every option and its doc mirrors the API's own request
+// AliExpress: 6 endpoints, 1 credit each (sellerProducts 2 from January 31, 2027). Every option and its doc mirrors the API's own request
 // schema. ship_to changes prices, VAT, delivery estimates and which items appear at all, so send it
 // explicitly. product(), seller() and sellerProducts() typically answer in 20-60 seconds: they raise
 // the request timeout to ALIEXPRESS_DETAIL_TIMEOUT, the listing endpoints to ALIEXPRESS_TIMEOUT, and
@@ -147,9 +147,9 @@ export class AliexpressNamespace {
   }
 
   /**
-   * A seller's catalogue, 30 items per page with total_products: per item the id, title, price,
-   * list price, currency, rating, order count and image. Storefronts that publish no catalogue
-   * return 404. Typically 20-60 seconds. Costs 1 credit.
+   * A seller's catalogue, 30 items per page with total_products: per item the id, title, price, list
+   * price, currency, rating, order count and image. Storefronts that publish no catalogue return 404.
+   * Typically 20-60 seconds. Costs 1 credit (2 from January 31, 2027).
    */
   async sellerProducts(options: AliexpressSellerProductsOptions): Promise<Record<string, unknown>> {
     return this.post("seller-products", options, ALIEXPRESS_DETAIL_TIMEOUT);

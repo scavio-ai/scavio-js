@@ -80,8 +80,8 @@ export class SubstackNamespace {
 
   /**
    * One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack
-   * counts, word count, author and publication. The full body is not included. 1 credit; nothing found
-   * and failed calls are free.
+   * counts, word count, author and publication. The full body is not included. 1 credit (2 from January
+   * 31, 2027); nothing found and failed calls are free.
    */
   async post(options: SubstackPostOptions): Promise<Record<string, unknown>> {
     return this.send("post", options);
@@ -89,8 +89,8 @@ export class SubstackNamespace {
 
   /**
    * Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty
-   * when a publication keeps its comments to subscribers. 1 credit; nothing found and failed calls are
-   * free.
+   * when a publication keeps its comments to subscribers. 1 credit (2 from January 31, 2027); nothing
+   * found and failed calls are free.
    */
   async postComments(options: SubstackPostCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("post/comments", options);
@@ -98,8 +98,8 @@ export class SubstackNamespace {
 
   /**
    * One Substack publication by link: name, description, language, own domain, author, images and
-   * whether it sells paid subscriptions. The subscriber count is often not shown. 1 credit; nothing
-   * found and failed calls are free.
+   * whether it sells paid subscriptions. The subscriber count is often not shown. 1 credit (2 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async publication(options: SubstackPublicationOptions): Promise<Record<string, unknown>> {
     return this.send("publication", options);
@@ -107,8 +107,8 @@ export class SubstackNamespace {
 
   /**
    * Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and
-   * restack counts and word count. Limit them to a date range with since and until. 1 credit; nothing
-   * found and failed calls are free.
+   * restack counts and word count. Limit them to a date range with since and until. 1 credit (2 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async publicationPosts(options: SubstackPublicationPostsOptions): Promise<Record<string, unknown>> {
     return this.send("publication/posts", options);
@@ -116,8 +116,8 @@ export class SubstackNamespace {
 
   /**
    * Substack publications and writers that match a keyword, 10 a page, with description, author and
-   * subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. 1 credit;
-   * nothing found and failed calls are free.
+   * subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. 1 credit
+   * (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async search(options: SubstackSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);
@@ -134,7 +134,7 @@ export class SubstackNamespace {
 
   /**
    * A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. 1
-   * credit; nothing found and failed calls are free.
+   * credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async userNotes(options: SubstackUserNotesOptions): Promise<Record<string, unknown>> {
     return this.send("user/notes", options);

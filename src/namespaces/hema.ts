@@ -1,7 +1,8 @@
 import type { Scavio } from "../client.js";
 
 // HEMA (hema.com, the Dutch variety store; not the chemical HEMA,
-// hydroxyethyl methacrylate): 13 endpoints, 1 credit each.
+// hydroxyethyl methacrylate): 13 endpoints, 1 credit each
+// (store 3 from January 31, 2027).
 //
 // Webshops: country nl (default, www.hema.nl), be (plus language nl or fr),
 // fr and de. HEMA also has stores in lu and at: only stores(), store() and
@@ -322,12 +323,11 @@ export class HemaNamespace {
   }
 
   /**
-   * One HEMA (hema.com, the Dutch variety store) store by id, in any HEMA
-   * country: address, hours, services, status, and with sku that article's
-   * stock {sellable_units, stock_level, shelf_locations, in_stock}. An
-   * unknown store id is a charged 404.
+   * One HEMA (hema.com, the Dutch variety store) store by id, in any HEMA country: address, hours,
+   * services, status, and with sku that article's stock {sellable_units, stock_level, shelf_locations,
+   * in_stock}. An unknown store id is a charged 404.
    *
-   * Costs 1 credit.
+   * Costs 1 credit (3 from January 31, 2027).
    */
   async store(options: HemaStoreOptions): Promise<Record<string, unknown>> {
     return this.post("store", options);

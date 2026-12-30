@@ -7,7 +7,8 @@ import { SOCIAL_TIMEOUT } from "./social.js";
 // answer in one schema; nothing found is free there. profile, userResolve, videoComments, commentReplies,
 // videosBatch, searchLive and tagFeed have no v2 and stay on v1.
 //
-// Credits are per endpoint: profile and the searches cost 10, video 2, videosBatch 40, the rest 1.
+// Credits are per endpoint: profile and the searches cost 10, video 2, videosBatch 40, the rest 1
+// (userPosts 2 from January 31, 2027).
 // videosBatch takes at most 20 photo ids.
 
 export interface KuaishouProfileOptions {
@@ -154,8 +155,8 @@ export class KuaishouNamespace {
   /**
    * An account's videos, newest first, 20 per page. Each video has its id, link, description, time,
    * duration, view and like counts, cover, play link and author; comment and share counts come from the
-   * video endpoint only. The author carries follower and video counts. 1 credit per page. Nothing found,
-   * refused inputs and failed calls are free.
+   * video endpoint only. The author carries follower and video counts. 1 credit (2 from January 31,
+   * 2027) per page. Nothing found, refused inputs and failed calls are free.
    */
   async userPosts(
     options: KuaishouUserPostsOptions,

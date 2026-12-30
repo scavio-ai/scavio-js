@@ -35,16 +35,16 @@ export class GabNamespace {
   }
 
   /**
-   * One Gab post: text, media, author, and like, repost and reply counts. 1 credit; nothing found and
-   * failed calls are free.
+   * One Gab post: text, media, author, and like, repost and reply counts. 1 credit (2 from January 31,
+   * 2027); nothing found and failed calls are free.
    */
   async post(options: GabPostOptions): Promise<Record<string, unknown>> {
     return this.send("post", options);
   }
 
   /**
-   * Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit; nothing found
-   * and failed calls are free.
+   * Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit (2 from January
+   * 31, 2027); nothing found and failed calls are free.
    */
   async postComments(options: GabPostCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("post/comments", options);
@@ -52,8 +52,8 @@ export class GabNamespace {
 
   /**
    * A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some
-   * accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit; nothing
-   * found and failed calls are free.
+   * accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit (2 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async profile(options: GabProfileOptions): Promise<Record<string, unknown>> {
     return this.send("profile", options);
@@ -61,7 +61,7 @@ export class GabNamespace {
 
   /**
    * An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not
-   * available. 1 credit; nothing found and failed calls are free.
+   * available. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.
    */
   async userPosts(options: GabUserPostsOptions): Promise<Record<string, unknown>> {
     return this.send("user/posts", options);

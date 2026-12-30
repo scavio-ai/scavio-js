@@ -47,16 +47,16 @@ export class HackerNewsNamespace {
   }
 
   /**
-   * Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits; nothing found and
-   * failed calls are free.
+   * Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits (6 from January 31,
+   * 2027); nothing found and failed calls are free.
    */
   async ask(options: HackerNewsAskOptions = {}): Promise<Record<string, unknown>> {
     return this.send("ask", options);
   }
 
   /**
-   * The stories on the Hacker News front page now, up to 30, most points first. 4 credits; nothing
-   * found and failed calls are free.
+   * The stories on the Hacker News front page now, up to 30, most points first. 4 credits (8 from
+   * January 31, 2027); nothing found and failed calls are free.
    */
   async frontPage(): Promise<Record<string, unknown>> {
     return this.send("front-page", {});
@@ -64,8 +64,8 @@ export class HackerNewsNamespace {
 
   /**
    * The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it
-   * answers. A story without comments answers an empty list. 10 credits; nothing found and failed calls
-   * are free.
+   * answers. A story without comments answers an empty list. 10 credits (21 from January 31, 2027);
+   * nothing found and failed calls are free.
    */
   async postComments(options: HackerNewsPostCommentsOptions): Promise<Record<string, unknown>> {
     return this.send("post/comments", options);
@@ -81,15 +81,15 @@ export class HackerNewsNamespace {
 
   /**
    * Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment
-   * count. Up to 50 pages. 3 credits; nothing found and failed calls are free.
+   * count. Up to 50 pages. 3 credits (6 from January 31, 2027); nothing found and failed calls are free.
    */
   async search(options: HackerNewsSearchOptions): Promise<Record<string, unknown>> {
     return this.send("search", options);
   }
 
   /**
-   * Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits; nothing found
-   * and failed calls are free.
+   * Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits (6 from January
+   * 31, 2027); nothing found and failed calls are free.
    */
   async show(options: HackerNewsShowOptions = {}): Promise<Record<string, unknown>> {
     return this.send("show", options);
