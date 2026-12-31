@@ -17251,6 +17251,45 @@ for (const v of item.data.variants) console.log(v.size, v.price, v.availability)
 
 Failed calls and refused inputs are free. A list with no products is a normal answer and is charged, and so is a 404 for a page the store no longer has. Calls usually take 2 to 60 seconds, so every method raises the request timeout to 100 seconds.
 
+### [Boot Barn](https://scavio.dev/boot-barn-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Boot Barn's US store: western and work boots, clothing and hats, with prices in USD. No other country. Scavio is not affiliated with Boot Barn. See the docs: [search](https://scavio.dev/docs/bootbarn-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/bootbarn-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/bootbarn-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [clearance](https://scavio.dev/docs/bootbarn-clearance?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [stores](https://scavio.dev/docs/bootbarn-stores?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [store stock](https://scavio.dev/docs/bootbarn-store-stock?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+```typescript
+import { Scavio } from "scavio";
+
+const client = new Scavio({ apiKey: "sk_live_your_key" });
+
+const sale: any = await client.bootbarn.clearance({ sort_by: "newest" });
+for (const p of sale.data.products) console.log(p.price, p.regular_price, p.name);
+
+const item: any = await client.bootbarn.product({ product_id: "2000293990" });
+for (const v of item.data.variants) console.log(v.sku, v.size, v.price, v.online_quantity);
+
+const stock: any = await client.bootbarn.storeStock({ sku: "36459600037", zip: "84045" });
+for (const s of stock.data.stores) console.log(s.name, s.quantity, s.distance_miles);
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `bootbarn.search` | Products for the words in `query`, 24 a page, with price, regular price, colors, image and link, and the total number of results. | 2 credits. |
+| `bootbarn.category` | One category by its link or path, 48 products a page, with its breadcrumb and subcategories. | 2 credits. |
+| `bootbarn.product` | One product by `url` or `product_id`: prices, availability, description, features, images, rating, and every size with its sku, price, availability and online quantity. | 2 credits. |
+| `bootbarn.clearance` | The website's clearance, 48 products a page, with the price now and the original price. | 2 credits. |
+| `bootbarn.stores` | Stores near a US ZIP, nearest first, within `radius_miles` (1 to 500, default 100): address, phone, coordinates, hours by day and distance. | 2 credits. |
+| `bootbarn.storeStock` | How many of one size a store has: up to 5 of the nearest stores that have it by `zip`, or one store by `store_id`. | 2 credits. |
+
+- `sort_by` takes `relevance` (the default), `best_sellers`, `newest`, `price_asc` or `price_desc`; `category` and `clearance` also take `featured` and `customer_favorites`. `page` goes up to 250.
+- `price` is what the store charges now. `regular_price` is the original price when there is a markdown, null otherwise.
+- Words that match nothing are answered with loose matches.
+- `clearance` is the website's clearance list. Markdowns made only inside one store are not on the website. For one kind of clearance send its `subcategories[].path` to `category`.
+- `variants[].online_quantity` is how many are left online in that size. `variants[].sku` is what `storeStock` takes, one sku a call.
+- `storeStock` takes `zip` or `store_id`, not both. Only stores that have the size are listed. `in_stock` false means no store was listed: Boot Barn does not tell a sold-out size from an unknown sku or store number.
+- Check the ZIP first: a ZIP that does not exist is answered with stores from somewhere else.
+- Not returned: review text, coupons, and stores of other countries.
+
+Failed calls and refused inputs are free. An empty list, `in_stock` false and a 404 for a page the store no longer has are charged. Calls usually take 2 to 13 seconds, so every method raises the request timeout to 100 seconds.
+
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
 Six endpoints, new in 0.20.0, 1 credit each. Docs: [search](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [property](https://scavio.dev/docs/realtor-property?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [locations](https://scavio.dev/docs/realtor-locations?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [market](https://scavio.dev/docs/realtor-market?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agents](https://scavio.dev/docs/realtor-agents?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agent](https://scavio.dev/docs/realtor-agent?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme); overview at the [Realtor.com API](https://scavio.dev/realtor-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) page.
@@ -18255,6 +18294,12 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.145.0
+
+New namespace `bootbarn`: `search`, `category`, `product`, `clearance`, `stores` and `storeStock` on Boot Barn's US store, prices in USD. 2 credits a call.
+`product` lists every size with how many are left online; `storeStock` tells how many of one size the stores near a ZIP have.
+Failed calls and refused inputs are free; an empty list, `in_stock` false and a 404 for a page the store no longer has are charged.
 
 ## Changed in 0.144.1
 

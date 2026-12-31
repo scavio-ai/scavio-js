@@ -4531,3 +4531,13 @@ export { RalphlaurenNamespace, RALPHLAUREN_TIMEOUT } from "./namespaces/ralphlau
 export type { RalphlaurenSearchOptions, RalphlaurenCategoryOptions, RalphlaurenProductOptions } from "./namespaces/ralphlauren.js";
 export { ColumbiaNamespace, COLUMBIA_TIMEOUT } from "./namespaces/columbia.js";
 export type { ColumbiaSearchOptions, ColumbiaCategoryOptions, ColumbiaProductOptions } from "./namespaces/columbia.js";
+export { BootbarnNamespace, BOOTBARN_TIMEOUT } from "./namespaces/bootbarn.js";
+export type {
+  BootbarnCategoryOptions,
+  BootbarnClearanceOptions,
+  BootbarnProductOptions,
+  BootbarnSearchOptions,
+  BootbarnSort,
+  BootbarnStoresOptions,
+  BootbarnStoreStockOptions,
+} from "./namespaces/bootbarn.js";
