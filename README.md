@@ -13529,7 +13529,7 @@ await client.redfin.property({ property_id: "185301234" });
 await client.redfin.market({ region_id: 30749, region_type: 6 });
 ```
 
-1 credit per call. **City names are not accepted** on `location` — pass a
+1 credit per call (2 from January 31, 2027). **City names are not accepted** on `location` — pass a
 redfin.com region URL (`/city/`, `/neighborhood/`, `/county/`, `/zipcode/`) or
 `region_id` plus `region_type`, which must be sent together. `region_id` is not
 a ZIP code. `sold_within_days` is only valid with `listing_status: "sold"`.
@@ -18332,6 +18332,10 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.145.1
+
+Redfin `search`, `property` and `market` cost 2 credits from January 31, 2027 (1 today).
 
 ## Changed in 0.145.0
 

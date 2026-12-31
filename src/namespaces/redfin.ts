@@ -1,6 +1,6 @@
 import type { Scavio } from "../client.js";
 
-// Redfin is 1 credit flat on all three endpoints. property() and market()
+// Redfin is 1 credit (2 from 2027-01-31) flat on all three endpoints. property() and market()
 // return the whole property / region page in one call, which is why they cost
 // the same as search().
 //
@@ -167,7 +167,7 @@ export class RedfinNamespace {
    * `sold_within_days` requires `listing_status: "sold"`, and
    * `max_days_on_market` / `min_days_on_market` cannot be combined.
    *
-   * Costs 1 credit.
+   * Costs 1 credit (2 from January 31, 2027).
    */
   async search(
     options: RedfinSearchOptions,
@@ -184,7 +184,7 @@ export class RedfinNamespace {
    * Returns the whole property page in one call, which is why it is the same
    * price as search().
    *
-   * Costs 1 credit. Single response, no pagination.
+   * Costs 1 credit (2 from January 31, 2027). Single response, no pagination.
    */
   async property(
     options: RedfinPropertyOptions,
@@ -202,7 +202,7 @@ export class RedfinNamespace {
    * Pass `location` (city NAMES are not accepted) or `region_id` AND
    * `region_type` together.
    *
-   * Costs 1 credit. Single response, no pagination.
+   * Costs 1 credit (2 from January 31, 2027). Single response, no pagination.
    */
   async market(
     options: RedfinMarketOptions,
