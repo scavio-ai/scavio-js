@@ -1014,7 +1014,9 @@
     "columbia",
     "columbia-sportswear-api",
     "bootbarn",
-    "boot-barn-api"
+    "boot-barn-api",
+    "sportsmans",
+    "sportsmans-warehouse-api"
   ],
   "license": "MIT",
   "author": "Scavio <support@scavio.dev>",

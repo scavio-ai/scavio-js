@@ -4541,3 +4541,13 @@ export type {
   BootbarnStoresOptions,
   BootbarnStoreStockOptions,
 } from "./namespaces/bootbarn.js";
+export { SportsmansNamespace, SPORTSMANS_TIMEOUT } from "./namespaces/sportsmans.js";
+export type {
+  SportsmansCategoryOptions,
+  SportsmansClearanceOptions,
+  SportsmansDepartment,
+  SportsmansProductOptions,
+  SportsmansSearchOptions,
+  SportsmansSort,
+  SportsmansStoresOptions,
+} from "./namespaces/sportsmans.js";

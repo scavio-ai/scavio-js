@@ -17290,6 +17290,44 @@ for (const s of stock.data.stores) console.log(s.name, s.quantity, s.distance_mi
 
 Failed calls and refused inputs are free. An empty list, `in_stock` false and a 404 for a page the store no longer has are charged. Calls usually take 2 to 13 seconds, so every method raises the request timeout to 100 seconds.
 
+### [Sportsman's Warehouse](https://scavio.dev/sportsmans-warehouse-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+Sportsman's Warehouse's US store: camping, fishing, hunting and shooting gear, clothing and footwear, with prices in USD. No other country. Scavio is not affiliated with Sportsman's Warehouse. See the docs: [search](https://scavio.dev/docs/sportsmans-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [category](https://scavio.dev/docs/sportsmans-category?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [product](https://scavio.dev/docs/sportsmans-product?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [clearance](https://scavio.dev/docs/sportsmans-clearance?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [stores](https://scavio.dev/docs/sportsmans-stores?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+```typescript
+import { Scavio } from "scavio";
+
+const client = new Scavio({ apiKey: "sk_live_your_key" });
+
+const tents: any = await client.sportsmans.category({ category: "camping-gear-supplies/tents-shelters/tents/c/cat100834" });
+for (const p of tents.data.products) console.log(p.price, p.regular_price, p.rating, p.name);
+
+const item: any = await client.sportsmans.product({ product_id: "p201543" });
+for (const v of item.data.variants) console.log(v.color, v.size, v.price, v.availability, v.clearance);
+
+const sale: any = await client.sportsmans.clearance({ department: "footwear", sort_by: "price_asc" });
+console.log(sale.data.total, "footwear clearance products");
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `sportsmans.search` | Products for the words in `query`, 46 a page, with price, regular price, rating, review count, colors, badges, image and link, and the total number of results. | 1 credit. |
+| `sportsmans.category` | One category by its link or path, 46 products a page, with its breadcrumb and subcategories. | 1 credit. |
+| `sportsmans.product` | One product by `url` or `product_id`: prices, availability, description, features, images, rating, and every size or choice with its sku, price, availability, UPC and clearance mark. | 1 credit. |
+| `sportsmans.clearance` | One `department` of the website's clearance, 46 products a page. | 1 credit. |
+| `sportsmans.stores` | The stores of a US `state` with city and link, or one store's address, ZIP, phone, coordinates and hours by `url`. | 1 credit. |
+
+- `sort_by` takes `relevance` (the default), `top_rated`, `price_asc`, `price_desc`, `sale` or `newest`. `page` goes up to 200.
+- `price` is what the store charges now, the lowest when sizes differ, and `price_max` the highest then. `regular_price` is the original price when the store shows a markdown for a single price, null otherwise.
+- A category path ends in `c/cat` and a number. A top category (`camping-gear-supplies/c/cat100829`) lists its subcategories and no products: send a `subcategories[].path`.
+- `department` is one of `ammo`, `guns`, `optics`, `gun_safes`, `shooting`, `hunting`, `archery`, `fishing`, `clothing`, `camo`, `footwear`, `camping`, `cooking`, `knives_tools`, `electronics`, `boating`. Markdowns made only inside one store are not on the website.
+- `product_id` is the product number (`p201543`) or one size's sku (`1526403`). `variants[].clearance` is true when the store marks that very size as clearance.
+- `stores` takes `state` or `url`, not both. There is no search by ZIP.
+- Words that match nothing are answered with loose matches.
+- Not returned: stock at a store, stock quantities, review text, coupons, and stores of other countries. `availability` is for the website.
+
+Failed calls and refused inputs are free. An empty list and a 404 for a page the store no longer has are charged. Calls usually take 4 to 20 seconds, at times 40 or more, so every method raises the request timeout to 100 seconds.
+
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
 Six endpoints, new in 0.20.0, 1 credit each. Docs: [search](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [property](https://scavio.dev/docs/realtor-property?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [locations](https://scavio.dev/docs/realtor-locations?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [market](https://scavio.dev/docs/realtor-market?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agents](https://scavio.dev/docs/realtor-agents?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agent](https://scavio.dev/docs/realtor-agent?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme); overview at the [Realtor.com API](https://scavio.dev/realtor-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) page.
@@ -18299,6 +18337,8 @@ matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` an
 
 New namespace `bootbarn`: `search`, `category`, `product`, `clearance`, `stores` and `storeStock` on Boot Barn's US store, prices in USD. 2 credits a call.
 `product` lists every size with how many are left online; `storeStock` tells how many of one size the stores near a ZIP have.
+New namespace `sportsmans`: `search`, `category`, `product`, `clearance` and `stores` on Sportsman's Warehouse's US store, prices in USD. 1 credit a call.
+`clearance` lists one department of the website's clearance; stock at a store is not available.
 Failed calls and refused inputs are free; an empty list, `in_stock` false and a 404 for a page the store no longer has are charged.
 
 ## Changed in 0.144.1
