@@ -17328,6 +17328,42 @@ console.log(sale.data.total, "footwear clearance products");
 
 Failed calls and refused inputs are free. An empty list and a 404 for a page the store no longer has are charged. Calls usually take 4 to 20 seconds, at times 40 or more, so every method raises the request timeout to 100 seconds.
 
+### [DoorDash](https://scavio.dev/doordash-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
+
+DoorDash restaurants in the US: the restaurants of a city, and one restaurant with its whole current menu, with prices in USD. No other country. Scavio is not affiliated with DoorDash. See the docs: [stores](https://scavio.dev/docs/doordash-stores?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [store](https://scavio.dev/docs/doordash-store?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme).
+
+```typescript
+import { Scavio } from "scavio";
+
+const client = new Scavio({ apiKey: "sk_live_your_key" });
+
+const found: any = await client.doordash.stores({ city: "Phoenix, AZ", cuisine: "mexican" });
+for (const s of found.data.stores) console.log(s.store_id, s.name, s.rating, s.review_count, s.address);
+
+const shop: any = await client.doordash.store({ store_id: "2160069" });
+console.log(shop.data.name, shop.data.open_now, shop.data.item_count);
+for (const section of shop.data.sections) {
+  for (const item of section.items) console.log(section.name, item.name, item.price);
+}
+```
+
+| Method | What it returns | Cost |
+|---|---|---|
+| `doordash.stores` | Up to 50 restaurants DoorDash lists for a US `city`, all cuisines or one `cuisine`: store_id, name, link, cuisine, rating, review count, price range, address and image. | 2 credits. |
+| `doordash.store` | One restaurant by `url` or `store_id` with its whole current menu by section: item name, description, price, regular price, offer, badge and image. Also rating, address, coordinates, phone, hours and whether it is open, delivers and takes pickup orders. | 2 credits. |
+
+- `city` takes a US city with its two-letter state (`Phoenix, AZ` or `phoenix-az`) or a DoorDash city link.
+- `stores` has no second page: ask for a `cuisine` to get others. `cuisines` in the answer lists the values the city's page links to. DoorDash can answer the same city with a different list on the next call.
+- The list can include nearby cities and a few grocery or convenience shops, which have no menu to read.
+- `price` is DoorDash's menu price before fees and can differ from the restaurant's own price. It is null for the few items shown without one. `price_from` is true for a starting price, such as $18.29+. `regular_price` is the struck price, null without one.
+- `offer` is an offer on several at once, such as 2 for $19.95. `price` is then what one costs.
+- An item can be in two sections, such as Most Ordered and its own. The `item_count` at the top counts it once.
+- `store` returns the menu DoorDash shows now. `other_menus` gives the name and hours of menus shown at other hours, without their items.
+- `store` takes `url` or `store_id`, not both.
+- Not returned: delivery fee, service fee, delivery time, item options and extras, review text, promo codes, and restaurants of other countries. There is no search by address.
+
+Failed calls, incomplete menus and refused inputs are free. A 404 for a city, cuisine or restaurant DoorDash does not have, or for a shop without a menu, is charged. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free. Calls usually take 2 to 25 seconds, so every method raises the request timeout to 100 seconds.
+
 ### [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme)
 
 Six endpoints, new in 0.20.0, 1 credit each. Docs: [search](https://scavio.dev/docs/realtor-search?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [property](https://scavio.dev/docs/realtor-property?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [locations](https://scavio.dev/docs/realtor-locations?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [market](https://scavio.dev/docs/realtor-market?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agents](https://scavio.dev/docs/realtor-agents?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme), [agent](https://scavio.dev/docs/realtor-agent?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme); overview at the [Realtor.com API](https://scavio.dev/realtor-api?utm_source=npm-scavio-js&utm_medium=package&utm_campaign=readme) page.
@@ -18332,6 +18368,12 @@ every platform. `e.statusCode` still reports whichever status the API sent.
 Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError) }`
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
+
+## Changed in 0.146.0
+
+New namespace `doordash`: `stores` and `store` on DoorDash, US restaurants only, prices in USD. 2 credits a call.
+`stores` lists up to 50 restaurants of a US city, all cuisines or one; `store` returns one restaurant with its whole current menu.
+Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged.
 
 ## Changed in 0.145.2
 

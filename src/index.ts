@@ -4551,3 +4551,5 @@ export type {
   SportsmansSort,
   SportsmansStoresOptions,
 } from "./namespaces/sportsmans.js";
+export { DoordashNamespace, DOORDASH_TIMEOUT } from "./namespaces/doordash.js";
+export type { DoordashStoreOptions, DoordashStoresOptions } from "./namespaces/doordash.js";
