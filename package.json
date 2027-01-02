@@ -1020,7 +1020,9 @@
     "doordash",
     "doordash-api",
     "ubereats",
-    "uber-eats-api"
+    "uber-eats-api",
+    "talabat",
+    "talabat-api"
   ],
   "license": "MIT",
   "author": "Scavio <support@scavio.dev>",

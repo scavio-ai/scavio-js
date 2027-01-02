@@ -4555,3 +4555,5 @@ export { DoordashNamespace, DOORDASH_TIMEOUT } from "./namespaces/doordash.js";
 export type { DoordashStoreOptions, DoordashStoresOptions } from "./namespaces/doordash.js";
 export { UbereatsNamespace, UBEREATS_TIMEOUT } from "./namespaces/ubereats.js";
 export type { UbereatsStoreOptions, UbereatsStoresOptions } from "./namespaces/ubereats.js";
+export { TalabatNamespace, TALABAT_TIMEOUT } from "./namespaces/talabat.js";
+export type { TalabatAreasOptions, TalabatLanguage, TalabatStoreOptions, TalabatStoresOptions } from "./namespaces/talabat.js";

@@ -333,6 +333,7 @@ import { BootbarnNamespace } from "./namespaces/bootbarn.js";
 import { SportsmansNamespace } from "./namespaces/sportsmans.js";
 import { DoordashNamespace } from "./namespaces/doordash.js";
 import { UbereatsNamespace } from "./namespaces/ubereats.js";
+import { TalabatNamespace } from "./namespaces/talabat.js";
 import { AdsNamespace } from "./namespaces/ads.js";
 import { MicroCenterNamespace } from "./namespaces/micro-center.js";
 import { WalgreensNamespace } from "./namespaces/walgreens.js";
@@ -825,6 +826,7 @@ export class Scavio extends ScavioCore {
   readonly sportsmans: SportsmansNamespace;
   readonly doordash: DoordashNamespace;
   readonly ubereats: UbereatsNamespace;
+  readonly talabat: TalabatNamespace;
   readonly ads: AdsNamespace;
   readonly microCenter: MicroCenterNamespace;
   readonly walgreens: WalgreensNamespace;
@@ -1244,6 +1246,7 @@ export class Scavio extends ScavioCore {
     this.sportsmans = new SportsmansNamespace(this);
     this.doordash = new DoordashNamespace(this);
     this.ubereats = new UbereatsNamespace(this);
+    this.talabat = new TalabatNamespace(this);
     this.ads = new AdsNamespace(this);
     this.microCenter = new MicroCenterNamespace(this);
     this.walgreens = new WalgreensNamespace(this);
