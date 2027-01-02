@@ -1018,7 +1018,9 @@
     "sportsmans",
     "sportsmans-warehouse-api",
     "doordash",
-    "doordash-api"
+    "doordash-api",
+    "ubereats",
+    "uber-eats-api"
   ],
   "license": "MIT",
   "author": "Scavio <support@scavio.dev>",
