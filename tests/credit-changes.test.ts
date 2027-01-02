@@ -15,6 +15,13 @@ describe("announced credit prices", () => {
     expect(creditsNow("/api/v1/etsy/search", 2, STARTS_AT)).toBe(2);
   });
 
+  it.each(["/api/v1/qvc/search", "/api/v1/sallybeauty/product"])("%s switches at its own date", (path) => {
+    const own = Date.UTC(2027, 0, 10);
+    expect(creditsText(path, 1, own - 1)).toBe("1 credit (2 from January 10, 2027)");
+    expect([creditsNow(path, 1, own - 1), creditsNow(path, 1, own)]).toEqual([1, 2]);
+    expect(creditsNow("/api/v1/redfin/search", 1, own)).toBe(1);
+  });
+
   it.each([
     [STARTS_AT - 1, 30, "Costs 30 credits (72 from January 31, 2027)."],
     [STARTS_AT, 72, "Costs 72 credits."],
@@ -27,7 +34,7 @@ describe("announced credit prices", () => {
   });
 
   it("every change is in the catalog, with both prices in the description", async () => {
-    vi.useFakeTimers({ toFake: ["Date"], now: STARTS_AT - 1 });
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2027, 0, 10) - 1 });
     for (const { name } of await toolCatalog.list()) {
       const t = await toolCatalog.describe(name);
       const next = CREDITS_FROM[t.path];

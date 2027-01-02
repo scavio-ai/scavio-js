@@ -18333,6 +18333,10 @@ Every class extends `ScavioError`, so `catch (e) { if (e instanceof ScavioError)
 matches all of them. All except `MissingAPIKeyError`, `ScavioConnectionError` and
 `ScavioTimeoutError` carry `.statusCode` and `.responseBody`.
 
+## Changed in 0.145.2
+
+QVC + HSN and Sally Beauty endpoints cost 2 credits from January 10, 2027 (1 today).
+
 ## Changed in 0.145.1
 
 Redfin `search`, `property` and `market` cost 2 credits from January 31, 2027 (1 today).

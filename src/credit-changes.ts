@@ -1,9 +1,13 @@
 /**
- * Announced credit price changes. `CREDITS_FROM` maps a path to its credits from `STARTS_AT` on;
+ * Announced credit price changes. `CREDITS_FROM` maps a path to its credits from its start date on;
  * the bundled catalog holds the credits before that date. After it, sync the catalog and empty the table.
  */
 export const STARTS_AT = Date.UTC(2027, 0, 31);
 const DATE = "January 31, 2027";
+/** The QVC + HSN and Sally Beauty changes start earlier than the rest. */
+const OWN_START = Date.UTC(2027, 0, 10);
+const own = (path: string) => /^\/api\/v1\/(qvc|sallybeauty)\//.test(path);
+const startsAt = (path: string) => (own(path) ? OWN_START : STARTS_AT);
 
 export const CREDITS_FROM: Readonly<Record<string, number>> = {
   "/api/v1/aliexpress/seller-products": 2,
@@ -44,9 +48,7 @@ export const CREDITS_FROM: Readonly<Record<string, number>> = {
   "/api/v1/hackernews/search": 6,
   "/api/v1/hackernews/show": 6,
   "/api/v1/hema/store": 3,
-  "/api/v2/instagram/user/reels": 2,
   "/api/v1/juejin/recommended": 21,
-  "/api/v2/kuaishou/user/posts": 2,
   "/api/v1/lemmy/community/comments": 2,
   "/api/v1/lemmy/community/posts": 2,
   "/api/v1/lemmy/feed": 2,
@@ -83,9 +85,28 @@ export const CREDITS_FROM: Readonly<Record<string, number>> = {
   "/api/v1/ptt/boards/directory": 5,
   "/api/v1/ptt/boards/trending": 5,
   "/api/v1/ptt/search": 19,
+  "/api/v1/qvc/category": 2,
+  "/api/v1/qvc/on-air": 2,
+  "/api/v1/qvc/product": 2,
+  "/api/v1/qvc/products": 2,
+  "/api/v1/qvc/program-guide": 2,
+  "/api/v1/qvc/recently-aired": 2,
+  "/api/v1/qvc/reviews": 2,
+  "/api/v1/qvc/search": 2,
+  "/api/v1/qvc/suggestions": 2,
+  "/api/v1/qvc/todays-special": 2,
   "/api/v1/redfin/market": 2,
   "/api/v1/redfin/property": 2,
   "/api/v1/redfin/search": 2,
+  "/api/v1/sallybeauty/brands": 2,
+  "/api/v1/sallybeauty/category": 2,
+  "/api/v1/sallybeauty/clearance": 2,
+  "/api/v1/sallybeauty/product": 2,
+  "/api/v1/sallybeauty/reviews": 2,
+  "/api/v1/sallybeauty/search": 2,
+  "/api/v1/sallybeauty/store-stock": 2,
+  "/api/v1/sallybeauty/stores": 2,
+  "/api/v1/sallybeauty/suggestions": 2,
   "/api/v1/snapchat/post": 2,
   "/api/v1/snapchat/profile": 2,
   "/api/v1/snapchat/user/posts": 2,
@@ -101,7 +122,6 @@ export const CREDITS_FROM: Readonly<Record<string, number>> = {
   "/api/v1/substack/publication/posts": 2,
   "/api/v1/substack/search": 2,
   "/api/v1/substack/user/notes": 2,
-  "/api/v2/tiktok-shop/search": 2,
   "/api/v1/toutiao/trending": 10,
   "/api/v1/truthsocial/post": 2,
   "/api/v1/truthsocial/profile": 2,
@@ -145,20 +165,23 @@ export const CREDITS_FROM: Readonly<Record<string, number>> = {
   "/api/v1/xiaohongshu/user/followers": 8,
   "/api/v1/xiaohongshu/user/following": 8,
   "/api/v1/xiaohongshu/user/posts": 8,
-  "/api/v2/youtube/channel/videos": 2,
   "/api/v1/youtube/streams": 6,
+  "/api/v2/instagram/user/reels": 2,
+  "/api/v2/kuaishou/user/posts": 2,
+  "/api/v2/tiktok-shop/search": 2,
+  "/api/v2/youtube/channel/videos": 2,
 };
 
 const plural = (n: number) => `${n} credit${n === 1 ? "" : "s"}`;
 
 /** Credits a call to this path costs now, given its credits before the change. */
 export function creditsNow(path: string, credits: number, now = Date.now()): number {
-  return now >= STARTS_AT ? (CREDITS_FROM[path] ?? credits) : credits;
+  return now >= startsAt(path) ? (CREDITS_FROM[path] ?? credits) : credits;
 }
 
 /** The price in words: both prices before the change, the new one after it. */
 export function creditsText(path: string, credits: number, now = Date.now()): string {
   const next = CREDITS_FROM[path];
-  if (next === undefined || now >= STARTS_AT) return plural(creditsNow(path, credits, now));
-  return `${plural(credits)} (${next} from ${DATE})`;
+  if (next === undefined || now >= startsAt(path)) return plural(creditsNow(path, credits, now));
+  return `${plural(credits)} (${next} from ${own(path) ? "January 10, 2027" : DATE})`;
 }

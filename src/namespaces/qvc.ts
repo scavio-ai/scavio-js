@@ -3,7 +3,7 @@ import type { Scavio } from "../client.js";
 // QVC (qvc.com, qvcuk.com, qvc.de, qvc.it, qvc.jp) and HSN (hsn.com), the video shopping networks,
 // chosen with site: search, product, products, todaysSpecial, onAir, programGuide, recentlyAired,
 // category, suggestions and reviews endpoints; QVC market us, uk, de, it or jp (local currency),
-// HSN US only, 1 credit each. Generated from the backend routes: every option and its doc mirrors
+// HSN US only, 1 credit each (2 from 2027-01-10). Generated from the backend routes: every option and its doc mirrors
 // the API's own request schema; an input the API only accepts to refuse (a 400 that says 'not
 // offered') is left out. The server enforces the value rules and the one-of rules (send one of an
 // id or a link). Every call raises the request timeout to QVC_TIMEOUT and never lowers a longer
@@ -185,7 +185,7 @@ export class QvcNamespace {
   /**
    * Search QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group. Scavio
    * fetches the public QVC or HSN page on request; neither has a public API. site picks qvc
-   * (default) or hsn; market picks the QVC storefront. Costs 1 credit.
+   * (default) or hsn; market picks the QVC storefront. Costs 1 credit (2 from January 10, 2027).
    */
   async search(options: QvcSearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -194,13 +194,13 @@ export class QvcNamespace {
   /**
    * One product of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group.
    * Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc
-   * (default) or hsn; market picks the QVC storefront. Costs 1 credit.
+   * (default) or hsn; market picks the QVC storefront. Costs 1 credit (2 from January 10, 2027).
    */
   async product(options: QvcProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);
   }
 
-  /** Up to 20 products of QVC (qvc.com, us; or qvc.it, it) in one call. Costs 1 credit. */
+  /** Up to 20 products of QVC (qvc.com, us; or qvc.it, it) in one call. Costs 1 credit (2 from January 10, 2027). */
   async products(options: QvcProductsOptions): Promise<Record<string, unknown>> {
     return this.post("products", options);
   }
@@ -208,13 +208,13 @@ export class QvcNamespace {
   /**
    * Today's special of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group.
    * Scavio fetches the public QVC or HSN page on request; neither has a public API. site picks qvc
-   * (default) or hsn; market picks the QVC storefront. Costs 1 credit.
+   * (default) or hsn; market picks the QVC storefront. Costs 1 credit (2 from January 10, 2027).
    */
   async todaysSpecial(options: QvcTodaysSpecialOptions = {}): Promise<Record<string, unknown>> {
     return this.post("todays-special", options);
   }
 
-  /** What is on air now on each QVC channel (QVC, QVC2, QVC3, QVC Home). Costs 1 credit. */
+  /** What is on air now on each QVC channel (QVC, QVC2, QVC3, QVC Home). Costs 1 credit (2 from January 10, 2027). */
   async onAir(options: QvcOnAirOptions = {}): Promise<Record<string, unknown>> {
     return this.post("on-air", options);
   }
@@ -222,23 +222,23 @@ export class QvcNamespace {
   /**
    * The TV program guide of QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC
    * Group. Scavio fetches the public QVC or HSN page on request; neither has a public API. site
-   * picks qvc (default) or hsn; market picks the QVC storefront. Costs 1 credit.
+   * picks qvc (default) or hsn; market picks the QVC storefront. Costs 1 credit (2 from January 10, 2027).
    */
   async programGuide(options: QvcProgramGuideOptions = {}): Promise<Record<string, unknown>> {
     return this.post("program-guide", options);
   }
 
-  /** The items HSN presented in one show hour (HSN or HSN2, Eastern time). Costs 1 credit. */
+  /** The items HSN presented in one show hour (HSN or HSN2, Eastern time). Costs 1 credit (2 from January 10, 2027). */
   async recentlyAired(options: QvcRecentlyAiredOptions): Promise<Record<string, unknown>> {
     return this.post("recently-aired", options);
   }
 
-  /** One category or collection grid of QVC (qvc.com, us). Costs 1 credit. */
+  /** One category or collection grid of QVC (qvc.com, us). Costs 1 credit (2 from January 10, 2027). */
   async category(options: QvcCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
   }
 
-  /** The QVC search-box suggestions for a partial query (us, uk, de). Costs 1 credit. */
+  /** The QVC search-box suggestions for a partial query (us, uk, de). Costs 1 credit (2 from January 10, 2027). */
   async suggestions(options: QvcSuggestionsOptions): Promise<Record<string, unknown>> {
     return this.post("suggestions", options);
   }
@@ -249,7 +249,7 @@ export class QvcNamespace {
    * public API. site picks qvc (default) or hsn; market picks the QVC storefront: us (qvc.com,
    * USD), uk (qvcuk.com, GBP), de (qvc.de, EUR), it (qvc.it, EUR) or jp (qvc.jp, JPY; QVC Japan is
    * a joint venture). HSN is US only. Data comes in each storefront's language and currency. As the
-   * product page shows it: qvc (us) the 8 newest, hsn the 12 highest rated. Costs 1 credit.
+   * product page shows it: qvc (us) the 8 newest, hsn the 12 highest rated. Costs 1 credit (2 from January 10, 2027).
    */
   async reviews(options: QvcReviewsOptions): Promise<Record<string, unknown>> {
     return this.post("reviews", options);

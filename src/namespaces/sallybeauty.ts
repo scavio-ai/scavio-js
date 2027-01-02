@@ -2,7 +2,7 @@ import type { Scavio } from "../client.js";
 
 // Sally Beauty (sallybeauty.com, the US and Canadian beauty supply chain) and CosmoProf (its
 // professional beauty distributor), chosen by site: search, category, clearance, product, stores,
-// store stock, suggestions, brands and reviews endpoints, 1 credit each. Generated from the backend
+// store stock, suggestions, brands and reviews endpoints, 1 credit each (2 from 2027-01-10). Generated from the backend
 // routes: every option and its doc mirrors the API's own request schema. The server enforces the
 // value rules and the one-of rules (send one of an id or a link). Every call raises the request
 // timeout to SALLYBEAUTY_TIMEOUT (reviews to SALLYBEAUTY_REVIEWS_TIMEOUT) and never lowers a longer
@@ -242,7 +242,7 @@ export class SallybeautyNamespace {
    * visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed
    * professionals, so they are null. By keyword, up to 24 per page, sorted and filtered by any
    * facet (brand, product type, benefits, color, rating, clearance) or a price range. Costs 1
-   * credit.
+   * credit (2 from January 10, 2027).
    */
   async search(options: SallybeautySearchOptions): Promise<Record<string, unknown>> {
     return this.post("search", options);
@@ -255,7 +255,7 @@ export class SallybeautyNamespace {
    * storefront and is not covered. Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown
    * to a visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed
    * professionals, so they are null. By category id, sorted and filtered like search, with
-   * category_name. Costs 1 credit.
+   * category_name. Costs 1 credit (2 from January 10, 2027).
    */
   async category(options: SallybeautyCategoryOptions): Promise<Record<string, unknown>> {
     return this.post("category", options);
@@ -269,7 +269,7 @@ export class SallybeautyNamespace {
    * CAD (sally-ca) as shown to a visitor who is not signed in; CosmoProf prices and stock are for
    * signed-in licensed professionals, so they are null. Sally Beauty by department (hair_care,
    * hair_color, nails, tools, beauty), CosmoProf in one list; sorted and filtered like search. On
-   * clearance items price is the clearance price and list_price the regular price. Costs 1 credit.
+   * clearance items price is the clearance price and list_price the regular price. Costs 1 credit (2 from January 10, 2027).
    */
   async clearance(options: SallybeautyClearanceOptions = {}): Promise<Record<string, unknown>> {
     return this.post("clearance", options);
@@ -281,7 +281,7 @@ export class SallybeautyNamespace {
    * site. Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate
    * storefront and is not covered. Sally Beauty prices in USD (sally-us) or CAD (sally-ca) as shown
    * to a visitor who is not signed in; CosmoProf prices and stock are for signed-in licensed
-   * professionals, so they are null. Sally Beauty. Costs 1 credit.
+   * professionals, so they are null. Sally Beauty. Costs 1 credit (2 from January 10, 2027).
    */
   async product(options: SallybeautyProductOptions): Promise<Record<string, unknown>> {
     return this.post("product", options);
@@ -292,7 +292,7 @@ export class SallybeautyNamespace {
    * licensed-professional arm CosmoProf (cosmoprofbeauty.com, cosmoprofbeauty.ca), chosen by site.
    * Scavio fetches the public page on request. Sally Beauty UK / Ireland is a separate storefront
    * and is not covered. near a ZIP / postal code or a point, within 15, 30, 50 or 100 miles,
-   * ordered by distance. Costs 1 credit.
+   * ordered by distance. Costs 1 credit (2 from January 10, 2027).
    */
   async stores(options: SallybeautyStoresOptions = {}): Promise<Record<string, unknown>> {
     return this.post("stores", options);
@@ -300,7 +300,7 @@ export class SallybeautyNamespace {
 
   /**
    * In-store stock of one product at the Sally Beauty stores near a ZIP / postal code or a point
-   * (sally-us, sally-ca). Costs 1 credit.
+   * (sally-us, sally-ca). Costs 1 credit (2 from January 10, 2027).
    */
   async storeStock(options: SallybeautyStoreStockOptions): Promise<Record<string, unknown>> {
     return this.post("store-stock", options);
@@ -311,7 +311,7 @@ export class SallybeautyNamespace {
    * sallybeauty.ca) or its licensed-professional arm CosmoProf (cosmoprofbeauty.com,
    * cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK
    * / Ireland is a separate storefront and is not covered. for what a shopper has typed. Costs 1
-   * credit.
+   * credit (2 from January 10, 2027).
    */
   async suggestions(options: SallybeautySuggestionsOptions): Promise<Record<string, unknown>> {
     return this.post("suggestions", options);
@@ -323,7 +323,7 @@ export class SallybeautyNamespace {
    * cosmoprofbeauty.ca), chosen by site. Scavio fetches the public page on request. Sally Beauty UK
    * / Ireland is a separate storefront and is not covered. brands [{name, slug, url}] (about 370 on
    * Sally Beauty, 140 on CosmoProf). List a brand's products with search filters (ValueBrand on
-   * Sally Beauty, brandcustom on CosmoProf). Costs 1 credit.
+   * Sally Beauty, brandcustom on CosmoProf). Costs 1 credit (2 from January 10, 2027).
    */
   async brands(options: SallybeautyBrandsOptions = {}): Promise<Record<string, unknown>> {
     return this.post("brands", options);
@@ -332,7 +332,7 @@ export class SallybeautyNamespace {
   /**
    * Customer reviews and questions of one product of Sally Beauty (sally-us, sally-ca; CosmoProf
    * sites are refused with a 400). Scavio fetches the public page on request. Page 1 as the product
-   * page shows it. Costs 1 credit.
+   * page shows it. Costs 1 credit (2 from January 10, 2027).
    */
   async reviews(options: SallybeautyReviewsOptions): Promise<Record<string, unknown>> {
     return this.post("reviews", options, SALLYBEAUTY_REVIEWS_TIMEOUT);
